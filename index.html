@@ -448,7 +448,7 @@ const CUSTOM = {
  simon:  {head:'curly', acc:'wizard',staff:1,S:'#e0a582',H:'#1c1410',D:'#6b5040',beard:'stubble',W:'#4a32a0',A:'#4a32a0',R:'#4a32a0',L:'#4a32a0',B:'#2a1d60'},
  ewout:  {head:'swoop', S:'#f2c6a8',H:'#b5481c',D:'#b5481c',beard:'full',W:'#2a2f38',A:HARN,R:'#2a2f38',L:SUIT,B:'#f2c6a8'},
  kay:    {head:'hood',  S:'#e8b08c',H:'#8a8a5a',C:'#8a8a5a',D:'#5a4030',beard:'full',W:'#8a8a5a',A:HARN,R:'#8a8a5a',L:SUIT,B:'#e8b08c'},
- jitske: {head:'long',  dreads:1,rainbow:1,S:'#e9b48f',H:'#b8925e',W:'#7d93b2',A:HARN,R:'#7d93b2',L:SUIT,B:'#e9b48f',smile:1},
+ jitske: {head:'long',  dreads:1,rainbow:1,S:'#e9b48f',H:'#ecc860',W:'#7d93b2',A:HARN,R:'#7d93b2',L:SUIT,B:'#e9b48f',smile:1},
  wander: {head:'long',curly:1,acc:'king',S:'#eab996',H:'#d8c48a',D:'#a08a60',beard:'stubble',W:'#c8102e',A:'#c8102e',R:'#c8102e',L:'#5a2a8a',B:'#3a1a10'},
  marc:   {head:'hood',open:1,acc:'swiss',S:'#e6b08e',C:'#1a1d20',O:'#1a1d20',D:'#3a2a20',beard:'goatee',W:'#d52b1e',A:'#d52b1e',R:'#d52b1e',L:SUIT,B:'#e6b08e'},
  marco:  {head:'spiky', acc:'horns', S:'#e2a986',H:'#1c1410',D:'#5a4232',beard:'stubble',W:SUIT,A:HARN,L:SUIT,B:'#e2a986'},
@@ -580,7 +580,6 @@ function sprite(a){
     S:a.S,H:a.H,C:a.C||a.H,W:a.W,A:a.A,B:a.B,D:a.D||a.H,R:a.R,L:a.L,T:'#fff4ec',O:a.O||'#ff7a1a',Q:a.shield?'#5b3fd0':'#e0314b',U:'#ffd23a',J:'#fff8ee',Y:'#ffd23a',N:'#9aa3a8',Z:'#ff6a1a',F:'#c89a5c',I:'#68a0f8',X:a.acc==='propeller'?'#e0314b':'#e0314b',P:a.acc==='propeller'?'#2b63ff':'#5b3fd0'};
   const RB=['#ff3b3b','#ff9a1f','#ffe23a','#3fd16a','#2b8fff','#9b5bff'],off=r.length-18;
   r.forEach((l,y)=>[...l].forEach((ch,i)=>{if(!pal[ch])return;let col=pal[ch];
-    if(a.dreads&&ch==='H')col=RB[i%6];
     if(a.rainbow&&'WARL'.includes(ch))col=RB[(y-off-10+6)%6];
     if(a.acc==='bermuda'&&ch==='L'){const q=(i*3+(y-off)*2)%7;col=q===0?'#ff4f8a':q===3?'#fff4f8':q===5?'#f8d030':'#1fa8c0';}
     if(a.acc==='belgium'&&'WAR'.includes(ch)&&y-off>=10&&y-off<=14)col=i<=5?'#111':i<=8?'#fdda24':'#ef3340';
