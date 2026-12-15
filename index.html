@@ -216,6 +216,8 @@ canvas{image-rendering:pixelated;display:block}
 .pt{font-family:var(--px);font-size:clamp(12px,3.2vw,17px);color:var(--lime);text-align:right;line-height:1.4}
 .pt small{display:block;font-family:var(--vt);font-size:17px;color:var(--dim)}
 .row.void .nm,.row.void .pt{color:#4a5a8a}
+.row.flash{animation:rowflash 2.4s ease-out}
+@keyframes rowflash{0%,30%{background:rgba(248,200,56,.35);box-shadow:inset 0 0 0 3px var(--gold)}100%{background:transparent;box-shadow:none}}
 .row.more{display:none}#list.open .row.more{display:grid}
 .vall{display:block;margin:18px auto 0;font-family:var(--px);font-size:12px;background:var(--lime);color:var(--deep);border:3px solid var(--deep);box-shadow:4px 4px 0 #000;padding:14px 18px;min-height:46px;cursor:pointer}
 .vall:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -272,9 +274,10 @@ canvas{image-rendering:pixelated;display:block}
 .mbtn>[hidden]{display:none}#shsave{background:var(--teal);color:var(--deep)}#shx{background:var(--deep);color:var(--ink);border-color:var(--teal)}
 .gbox{width:min(100%,520px)}
 .gtitle{font-family:var(--px);font-size:14px;color:var(--lime);margin:0 0 10px;text-shadow:3px 3px 0 var(--deep)}
-#gcv{display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid var(--teal);box-shadow:6px 6px 0 #000;background:#88c8f8;touch-action:manipulation;cursor:pointer}
+#gm,#gm *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#gcv{touch-action:none;display:block;width:100%;height:auto;image-rendering:pixelated;border:4px solid var(--teal);box-shadow:6px 6px 0 #000;background:#88c8f8;touch-action:manipulation;cursor:pointer}
 #gcv:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-#gmap{background:var(--lime);color:var(--deep)}#gshare{background:var(--gold);color:var(--deep)}#gpage{background:var(--teal);color:var(--deep)}#gx{background:var(--deep);color:var(--ink);border-color:var(--teal)}
+#gmap{background:var(--lime);color:var(--deep)}#gshare{background:var(--gold);color:var(--deep)}#grank{background:var(--teal);color:var(--deep)}#gpage{background:var(--teal);color:var(--deep)}#gx{background:var(--deep);color:var(--ink);border-color:var(--teal)}
 .mhint{font-size:19px;color:var(--dim);margin:10px 0 0}
 .prize{background:var(--lime);color:var(--deep);padding:36px 0;border-top:6px solid var(--deep)}
 .prize .wrap{text-align:center}
@@ -313,8 +316,8 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
   <div class="mbox gbox">
     <p class="gtitle" id="gmt">WAVE RIDER</p>
     <canvas id="gcv" width="240" height="150" tabindex="0" aria-label="Game: tap or press space to jump. Tap twice to clear big waves."></canvas>
-    <p class="mhint">Tap to hop, hold to jump higher. Grab the coins. Big wave? Jump twice and loop the kite! Watch out for sharks. The curly guy chasing you? Double jump over him to take him down! Ride far enough to reach Tarifa.</p>
-    <div class="mbtn"><button id="gshare">SHARE MY STATS</button></div>
+    <p class="mhint">Tap to hop, hold to jump higher. Grab the coins. Big wave? Jump twice and loop the kite! Watch out for sharks. Someone on your tail? Jump over him two or three times in a row to take him down! Ride far enough to reach Tarifa.</p>
+    <div class="mbtn"><button id="gshare">SHARE MY STATS</button><button id="grank">SEE RANKING</button></div>
     <div class="mbtn"><button id="gmap">FIND ON MAP</button><button id="gx">CLOSE</button></div>
   </div>
 </div>
@@ -736,7 +739,7 @@ const pod=document.getElementById('pod');
 const list=document.getElementById('list');
 const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]||'th');
 for(let i=0;i<Math.max(10,ranked.length);i++){
-  const p=ranked[i],r=document.createElement('div');r.className='row'+(p?'':' void')+(i>=10?' more':'');
+  const p=ranked[i],r=document.createElement('div');r.className='row'+(p?'':' void')+(i>=10?' more':'');if(p)r.dataset.n=p.name;
   r.innerHTML=`<span class="rk">${ord(i+1)}</span>`;r.appendChild(sprite(p?p.av:GHOST));
   let info='press start';
   if(p){const n=nextStop(p.m),med=[['g',p.first],['s',p.second],['b',p.third]].filter(([,v])=>v>0).map(([c,v])=>`<i class="md ${c}"></i>${v}`).join(' ');
@@ -955,7 +958,8 @@ const prof=(w,dx)=>{if(dx<0||dx>w.w)return 0;const u=dx/w.w;return w.h*Math.pow(
 function jump(){
   if(!st.started){st.started=true;}
   if(st.dead){reset();st.started=true;return;}
-  if(st.jumps<2){st.vy=-3.6;st.hold=1;st.jumps++;if(st.jumps===2){st.loop=1;}}
+  if(st.jumps<3){st.vy=-3.6;st.hold=1;st.jumps++;if(st.jumps>=2&&!st.loop){st.loop=1;}
+    if(st.jumps===3&&st.chaser&&!st.chaser.crash&&Math.abs(st.chaser.x-40)<44)st.chaser.zap=1;}
 }
 function release(){if(st&&st.hold){st.hold=0;if(st.vy<-1.3)st.vy=-1.3;}}
 function step(k){
@@ -997,7 +1001,7 @@ function step(k){
     if(!s.done&&s.leap===2){s.done=1;st.score+=2;st.msg='SHARK DODGED! +2';st.msgT=60;}}
   st.sharks=st.sharks.filter(s=>s.x>-30);
   if(st.chaser&&!st.chaser.crash){const c=st.chaser,cy=SEA-(c.lift||0);
-    if(st.jumps===2&&Math.abs(c.x-rx)<14&&feet<cy-12){c.crash=1;st.score+=5;st.msg='TAKEDOWN! +5';st.msgT=70;st.spark.push({x:c.x+6,y:cy-10,t:14});}
+    if(c.zap||(st.jumps>=2&&Math.abs(c.x-rx)<20&&feet<cy-8)){c.crash=1;st.score+=5;st.msg='TAKEDOWN! +5';st.msgT=70;st.spark.push({x:c.x+6,y:cy-10,t:14});}
     else if(hitBox(c.x+2,cy-14,8,14)){die();return;}
     else if(!c.done&&c.x>rx+16){c.done=1;st.score+=2;st.msg='ESCAPED! +2';st.msgT=60;}}
   st.coins=st.coins.filter(c=>{if(c.x<-8)return false;
@@ -1092,10 +1096,16 @@ function openGameImpl(p,mapFn){
 window.openGame=openGameImpl;
 function closeGame(){gm.hidden=true;cancelAnimationFrame(raf);if(lastFocus)lastFocus.focus();}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+['contextmenu','selectstart','touchstart','touchend'].forEach(n=>cv.addEventListener(n,e=>{if(e.cancelable)e.preventDefault();},{passive:false}));
 ['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,release));
 cv.addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter')release();});
 cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter'){e.preventDefault();if(!e.repeat)jump();}});
 document.getElementById('gx').addEventListener('click',closeGame);
+document.getElementById('grank').addEventListener('click',()=>{closeGame();const L=document.getElementById('list');
+  const row=[...L.querySelectorAll('.row')].find(r=>r.dataset.n===pname);if(!row)return;
+  if(row.classList.contains('more')&&!L.classList.contains('open')){const b=document.querySelector('.vall');if(b)b.click();}
+  setTimeout(()=>{row.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');},60);});
 document.getElementById('shcup').addEventListener('click',e=>sharePage(e.currentTarget));
 document.getElementById('gshare').addEventListener('click',()=>{const i=ranked.findIndex(r=>r.name===pname);closeGame();if(i>=0)openShare(i);});
 
