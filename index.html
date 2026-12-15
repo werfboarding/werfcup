@@ -239,7 +239,7 @@ canvas{image-rendering:pixelated;display:block}
 </style>
 <section class="hs">
   <div class="wrap">
-    <h2>HIGH SCORES</h2>
+    <h2>RANKING</h2>
     <div id="list"></div>
     <p class="upd" id="upd"></p>
   </div>
@@ -767,7 +767,7 @@ for(let i=0;i<Math.max(10,ranked.length);i++){
   let info='press start';
   if(p){const n=nextStop(p.m),med=[['g',p.first],['s',p.second],['b',p.third]].filter(([,v])=>v>0).map(([c,v])=>`<i class="md ${c}"></i>${v}`).join(' ');
     info=`<span class="nx">${n?`${n.mi-p.m} km to ${esc(n.name)}`:'Made it to Tarifa'}</span>`;
-    var stats=`<div class="st"><span>EVENTS <b>${p.event||0}</b></span>${p.down?`<span>DOWNWINDERS <b>${p.down}</b></span>`:''}${bestStreak(p)>=2?`<span>STREAK <b>${bestStreak(p)}🔥</b></span>`:''}<span>MEDALS <b>${med||'0'}</b></span><a class="gl" href="${GOALS_URL}" target="_blank" rel="noopener" aria-label="${p.set||0} goals. Set a new goal in the WĒRF goals sheet">GOALS <b>${p.set||0}</b> <i>+ SET GOAL</i></a><a class="gl" href="${GOALS_URL}" target="_blank" rel="noopener" aria-label="${p.hit||0} goals hit. Open the WĒRF goals sheet">GOALS HIT <b>${p.hit||0}</b></a><button class="shr" data-i="${i}" aria-label="Share ${esc(p.name)}'s card">SHARE ▸</button></div>`;}
+    var stats=`<div class="st"><span>EVENTS <b>${p.event||0}</b></span>${p.down?`<span>DOWNWINDERS <b>${p.down}</b></span>`:''}${bestStreak(p)>=2?`<span>STREAK <b>${bestStreak(p)}🔥</b></span>`:''}<span>MEDALS <b>${med||'0'}</b></span><a class="gl" href="${GOALS_URL}" target="_blank" rel="noopener" aria-label="${p.set||0} goals. Set a new goal in the WĒRF goals sheet">GOALS <b>${p.set||0}</b> <i>+ SET GOAL</i></a><a class="gl" href="${GOALS_URL}" target="_blank" rel="noopener" aria-label="${p.hit||0} goals hit. Open the WĒRF goals sheet">GOALS HIT <b>${p.hit||0}</b></a></div>`;}
   r.insertAdjacentHTML('beforeend',`<div><div class="nm">${p?esc(p.name):'---'}</div><div class="bd">${info}</div></div><span class="pt">${p?String(p.m).padStart(4,'0'):'0000'}<small>km</small></span>`+(p?stats:''));
   list.appendChild(r);
 }
