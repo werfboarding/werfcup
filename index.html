@@ -290,7 +290,7 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
   <div class="mbox gbox">
     <p class="gtitle" id="gmt">WAVE RIDER</p>
     <canvas id="gcv" width="240" height="150" tabindex="0" aria-label="Game: tap or press space to jump. Tap twice to clear big waves."></canvas>
-    <p class="mhint">Tap to jump. Big wave? Tap twice and loop the kite!</p>
+    <p class="mhint">Tap to hop, hold to jump higher. Big wave? Jump twice and loop the kite!</p>
     <div class="mbtn"><button id="gmap">FIND ON MAP</button><button id="gx">CLOSE</button></div>
   </div>
 </div>
@@ -875,15 +875,16 @@ const prof=(w,dx)=>{if(dx<0||dx>w.w)return 0;const u=dx/w.w;return w.h*Math.pow(
 function jump(){
   if(!st.started){st.started=true;}
   if(st.dead){reset();st.started=true;return;}
-  if(st.jumps<2){st.vy=-3.1;st.jumps++;if(st.jumps===2){st.loop=1;}}
+  if(st.jumps<2){st.vy=-3.6;st.hold=1;st.jumps++;if(st.jumps===2){st.loop=1;}}
 }
+function release(){if(st&&st.hold){st.hold=0;if(st.vy<-1.3)st.vy=-1.3;}}
 function step(k){
   if(!st.started||st.dead)return;
   st.t+=k;st.speed=Math.min(3.2,1.5+st.score*.05);
-  st.vy+=.17*k;st.y+=st.vy*k;if(st.y>=0){st.y=0;st.vy=0;st.jumps=0;}
+  st.vy+=(st.hold&&st.vy<0?.13:.2)*k;st.y+=st.vy*k;if(st.y>=0){st.y=0;st.vy=0;st.jumps=0;}
   if(st.loop>0){st.loop+=k/40;if(st.loop>=2)st.loop=0;}
   st.next-=st.speed*k;
-  if(st.next<=0){const big=st.score>=3&&Math.random()<.3;st.waves.push(big?{x:GW+4,w:40,h:34,big:1}:{x:GW+4,w:24,h:12});
+  if(st.next<=0){const big=st.score>=3&&Math.random()<.3;st.waves.push(big?{x:GW+4,w:46,h:46,big:1}:{x:GW+4,w:24,h:12});
     st.next=(big?110:70)+Math.random()*90;}
   st.waves.forEach(w=>w.x-=st.speed*k);
   st.clouds.forEach(c=>{c[0]-=st.speed*.15*k;if(c[0]<-30)c[0]=GW+20;});
@@ -938,7 +939,9 @@ function openGameImpl(p,mapFn){
 window.openGame=openGameImpl;
 function closeGame(){gm.hidden=true;cancelAnimationFrame(raf);if(lastFocus)lastFocus.focus();}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
-cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter'){e.preventDefault();jump();}});
+['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,release));
+cv.addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter')release();});
+cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter'){e.preventDefault();if(!e.repeat)jump();}});
 document.getElementById('gx').addEventListener('click',closeGame);
 document.getElementById('gmap').addEventListener('click',()=>{closeGame();if(onMap)onMap();});
 gm.addEventListener('click',e=>{if(e.target===gm)closeGame();});
