@@ -232,6 +232,8 @@ canvas{image-rendering:pixelated;display:block}
 .row.void .nm,.row.void .pt{color:#4a5a8a}
 .row.flash{animation:rowflash 2.4s ease-out}
 @keyframes rowflash{0%,30%{background:rgba(248,200,56,.35);box-shadow:inset 0 0 0 3px var(--gold)}100%{background:transparent;box-shadow:none}}
+.row[data-n]{cursor:pointer;transition:background .1s}.row[data-n]:hover{background:#1a2650}.row[data-n]:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.rtip{font-size:19px;color:var(--dim);margin:-8px 0 14px}
 .row.more{display:none}#list.open .row.more{display:grid}
 .vall{display:block;margin:18px auto 0;font-family:var(--px);font-size:12px;background:var(--lime);color:var(--deep);border:3px solid var(--deep);box-shadow:4px 4px 0 #000;padding:14px 18px;min-height:46px;cursor:pointer}
 .vall:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -240,6 +242,7 @@ canvas{image-rendering:pixelated;display:block}
 <section class="hs">
   <div class="wrap">
     <h2>RANKING</h2>
+    <p class="rtip">Tap a rider to open their profile.</p>
     <div id="list"></div>
     <p class="upd" id="upd"></p>
   </div>
@@ -296,6 +299,17 @@ canvas{image-rendering:pixelated;display:block}
 #gcv:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #gmap{background:var(--lime);color:var(--deep)}#gshare{background:var(--gold);color:var(--deep)}#grank{background:var(--teal);color:var(--deep)}#gpage{background:var(--teal);color:var(--deep)}#gx{background:var(--deep);color:var(--ink);border-color:var(--teal)}
 .mhint{font-size:19px;color:var(--dim);margin:10px 0 0}
+.tbox{background:#1a2650;border:4px solid var(--gold);box-shadow:6px 6px 0 #000;padding:22px 20px 18px;text-align:left}
+#tmimg canvas{display:block;width:120px;height:auto;margin:0 auto 10px;image-rendering:pixelated;animation:bob .9s steps(2) infinite}
+.tbox .gtitle{text-align:center;margin:0 0 6px}
+.trole{font-family:var(--px);font-size:10px;line-height:1.6;color:var(--gold);text-align:center;margin:0 0 14px}
+.tbio h3{font-family:var(--px);font-weight:400;font-size:12px;color:var(--lime);margin:18px 0 8px}
+.tbio p{font-size:21px;line-height:1.3;margin:0 0 10px;color:var(--ink)}
+.tbox .ig{display:block;text-align:center}
+#tmx{background:var(--deep);color:var(--ink);border-color:var(--teal)}
+.roster figure.hostc{border-color:var(--gold)}
+.roster figure.hostc figcaption{color:var(--gold)}
+#tito2{cursor:pointer}
 .prize{background:var(--lime);color:var(--deep);padding:36px 0;border-top:6px solid var(--deep)}
 .prize .wrap{text-align:center}
 .prize h2{color:var(--deep)}
@@ -338,9 +352,25 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
   <div class="mbox gbox">
     <p class="gtitle" id="gmt">WAVE RIDER</p>
     <canvas id="gcv" width="240" height="150" tabindex="0" aria-label="Game: tap or press space to jump. Tap twice to clear big waves."></canvas>
-    <p class="mhint">Tap to hop, hold to jump higher. Grab the coins. Big wave? Jump twice and loop the kite! Watch out for sharks. Someone on your tail? Jump over him two or three times in a row to take him down! Ride far enough to reach Tarifa.</p>
     <div class="mbtn"><button id="gshare">SHARE STATS</button><button id="grank">SEE RANKING</button></div>
     <div class="mbtn"><button id="gmap">FIND ON MAP</button><button id="gx">CLOSE</button></div>
+  </div>
+</div>
+<div class="modal" id="tm" hidden role="dialog" aria-modal="true" aria-labelledby="tmt">
+  <div class="mbox tbox">
+    <div id="tmimg"></div>
+    <p class="gtitle" id="tmt">Tito</p>
+    <p class="trole">Founder of WĒRF</p>
+    <div class="tbio">
+      <p>Ciao, I'm Tito. Born in Torino, kiting out of Amsterdam. I started WĒRF and I run the cup.</p>
+      <h3>WHAT IS WĒRF</h3>
+      <p>WĒRF started in Amsterdam as a training club for the obsessed: the riders who still go in when everyone else stays on the beach.</p>
+      <p>The name is surf + we. A session you share is a memory that stays.</p>
+      <p>We run trainings with our coaches, TRYBE test days, conditioning trainings and soon downwinders, from Wijk aan Zee to wherever the wind is good.</p>
+      <p>The idea is simple: show up, keep trying until you get better, and ride together. See you on the water.</p>
+    </div>
+    <a class="ig" href="https://www.instagram.com/kitewerf/" target="_blank" rel="noopener">FOLLOW @KITEWERF ▸</a>
+    <div class="mbtn"><button id="tmx">CLOSE</button></div>
   </div>
 </div>
 <div class="modal" id="shm" hidden role="dialog" aria-modal="true" aria-label="Share card">
@@ -630,6 +660,22 @@ const ro=document.getElementById('roster');
     f.addEventListener('click',play);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}});}
 });
 
+// Tito's profile: first card in PLAYERS, and the Tito next to the rules
+{
+  const tm=document.getElementById('tm');let back=null;
+  document.getElementById('tmimg').appendChild(makeTito());
+  const open=()=>{back=document.activeElement;tm.hidden=false;document.getElementById('tmx').focus();};
+  const close=()=>{tm.hidden=true;if(back)back.focus();};
+  const f=document.createElement('figure');f.className='hostc';f.appendChild(sprite({head:'cap',C:'#1b1f22',S:'#efb894',H:'#e9e4cf',D:'#b5622c',beard:'full',shield:1,W:'#f2f0ea',A:'#d8d4c8',L:'#2a2f38',B:'#2a2f38'}));
+  f.insertAdjacentHTML('beforeend','<figcaption>Tito</figcaption>');
+  f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label',"Open Tito's profile");
+  ro.prepend(f);
+  const t2=document.getElementById('tito2');t2.tabIndex=0;t2.setAttribute('role','button');t2.setAttribute('aria-label',"Open Tito's profile");
+  [f,t2].forEach(el=>{el.addEventListener('click',open);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});});
+  document.getElementById('tmx').addEventListener('click',close);
+  tm.addEventListener('click',e=>{if(e.target===tm)close();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!tm.hidden)close();});
+}
 // clock
 const now=new Date(),s0=new Date(2026,7,1),s1=new Date(2027,7,1);
 document.getElementById('days').textContent=String(Math.max(0,Math.ceil((s1-now)/864e5))).padStart(3,'0');
@@ -778,6 +824,13 @@ for(let i=0;i<Math.max(10,ranked.length);i++){
       if(!o)list.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
     list.after(b);}}
 document.getElementById('upd').textContent='Last update: '+UPDATED;
+// tap a ranking row to open that rider's profile (same as tapping them in PLAYERS)
+function openRow(r){const p=r&&ranked.find(q=>q.name===r.dataset.n);if(!p||!window.openGame)return;
+  openGame(p,()=>{document.getElementById('q').value=p.name;findRider(p.name);
+    document.querySelector('.map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
+list.querySelectorAll('.row[data-n]').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-label','Open '+r.dataset.n+"'s profile");});
+list.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openRow(e.target.closest('.row[data-n]'));});
+list.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.row[data-n]')){e.preventDefault();openRow(e.target);}});
 
 // ---- mileage table ----
 document.getElementById('score').innerHTML=[
@@ -950,7 +1003,7 @@ async function openShare(i){
 }
 window.openShare=openShare;
 
-async function makePodium(){
+async function makePodiumOld(){
   try{await Promise.all([document.fonts.load(`40px "Press Start 2P"`),document.fonts.load(`40px VT323`)]);}catch(e){}
   const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
   x.fillStyle=C.bg;x.fillRect(0,0,CW,CH);
@@ -987,6 +1040,126 @@ async function makePodium(){
   x.font=`36px ${F2}`;x.fillStyle=C.ink;x.fillText('cup.werfboarding.com',CW/2,CH-60);
   x.textAlign='left';return c;
 }
+function confetti(x,n,seed,area){
+  let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+  const cols=[C.lime,C.teal,C.gold,C.ink,C.red];
+  for(let i=0;i<n;i++){const [ax,ay,aw,ah]=area[i%area.length];const px=ax+r()*aw,py=ay+r()*ah,w=6+(r()*3|0)*4,h=r()<.5?w:w/2;
+    x.save();x.translate(px,py);x.rotate((r()*4|0)*Math.PI/4);x.globalAlpha=.55+r()*.45;x.fillStyle=cols[(r()*cols.length)|0];x.fillRect(-w/2,-h/2,w,h);x.restore();}
+  x.globalAlpha=1;
+}
+async function makeCupStory(){
+  try{await Promise.all([document.fonts.load(`40px "Press Start 2P"`),document.fonts.load(`40px VT323`)]);}catch(e){}
+  const SW=1080,SH=1920,MID=SW/2,c=document.createElement('canvas');c.width=SW;c.height=SH;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  x.fillStyle=C.bg;x.fillRect(0,0,SW,SH);
+  x.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<SH;y+=6)x.fillRect(0,y,SW,3);
+  x.strokeStyle=C.teal;x.lineWidth=8;x.strokeRect(24,24,SW-48,SH-48);
+  x.textBaseline='alphabetic';x.textAlign='center';
+  // header
+  let hb=290;
+  try{const svg=document.querySelector('.wm').outerHTML.replace('class="sh"','fill="'+C.deep+'"').replace('class="fg"','fill="'+C.lime+'"').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+    const w=560,h=w*im.height/im.width;x.drawImage(im,MID-w/2,130,w,h);hb=130+h;}
+  catch(e){x.font=`80px ${F1}`;x.fillStyle=C.lime;x.fillText('WĒRF',MID,260);}
+  x.font=`28px ${F1}`;x.fillStyle=C.gold;x.textAlign='left';spaced(x,'CUP',MID,hb+50,18);x.textAlign='center';
+  x.font=`36px ${F2}`;x.fillStyle=C.dim;x.fillText('THE ROAD TO LEGEND · AMSTERDAM TO TARIFA',MID,hb+104);
+  // map with every rider on the road
+  const k=880/W,mw=880,mh=H*k,mxp=MID-mw/2,myp=hb+140;
+  x.fillStyle=C.deep;x.fillRect(mxp+10,myp+10,mw,mh);
+  x.drawImage(document.getElementById('eu'),0,0,W,H,mxp,myp,mw,mh);
+  x.strokeStyle=C.teal;x.lineWidth=6;x.strokeRect(mxp,myp,mw,mh);
+  x.save();x.beginPath();x.rect(mxp,myp,mw,mh);x.clip();
+  const lead=ranked.length?ranked[0].m:0;
+  STOPS.forEach((s,i)=>{if(!s.major)return;const X=mxp+pts[i].x*k,Y=myp+pts[i].y*k,last=i===STOPS.length-1;
+    x.fillStyle=last?C.gold:C.deep;x.fillRect(X-10,Y-10,20,20);x.strokeStyle=last?C.deep:C.lime;x.lineWidth=4;x.strokeRect(X-10,Y-10,20,20);
+    if(s.mi<=lead+150&&i<STOPS.length-1)return;x.font=`32px ${F2}`;const lw=x.measureText(s.name).width+16,right=s.side.includes('r'),lx=right?X+18:X-18-lw;
+    x.fillStyle=C.deep;x.fillRect(lx,Y-18,lw,34);x.fillStyle=C.ink;x.textAlign='left';x.fillText(s.name,lx+8,Y+8);x.textAlign='center';});
+  // riders, grouped where they stand
+  const grp={};ranked.forEach(p=>{(grp[p.m]=grp[p.m]||[]).push(p);});
+  // same sunflower cloud as the map on the page, drawn back to front
+  const toks=[];Object.values(grp).forEach(g=>{const q=posAt(g[0].m),X=mxp+q.x*k,Y=myp+q.y*k;
+    g.forEach((p,j)=>{const rr=j?15*Math.sqrt(j):0,an=j*2.39996;toks.push({p,X:X+Math.cos(an)*rr*1.25,Y:Y+Math.sin(an)*rr*.8});});});
+  toks.sort((a,b)=>a.Y-b.Y).forEach(t=>{const sp=sprite(t.p.av),sk=2.5;
+    x.drawImage(sp,0,0,sp.width,sp.height,t.X-sp.width*sk/2,t.Y-sp.height*sk,sp.width*sk,sp.height*sk);});
+  x.restore();
+  // call to action
+  const ty=myp+mh+90;
+  x.font=`28px ${F1}`;x.fillStyle=C.lime;x.fillText(ranked.length+' RIDERS ON THE ROAD',MID,ty);
+  x.font=`48px ${F1}`;x.fillStyle=C.ink;x.fillText('JOIN THE RIDE',MID,ty+90);
+  x.font=`44px ${F2}`;x.fillStyle=C.dim;x.fillText('cup.werfboarding.com · @kitewerf',MID,ty+150);
+  x.textAlign='left';return c;
+}
+async function openCupStory(){
+  lastFocus=document.activeElement;shm.hidden=false;img.removeAttribute('src');img.alt='Making the story…';document.getElementById('shx').focus();
+  const c=await makeCupStory();const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+  const fname='werf-cup-story.png';curFile=new File([blob],fname,{type:'image/png'});
+  curText="I'm riding in the WĒRF CUP: our kite club's season challenge. Show up, set goals and race from Amsterdam to Tarifa. Join the ride!\nhttps://cup.werfboarding.com/\nFollow @kitewerf on Instagram";
+  img.src=url;img.alt='WĒRF CUP story: the map from Amsterdam to Tarifa with every rider on the road';curName=fname;curBlob=blob;save.hidden=!dl;
+  const ok=!!(navigator.canShare&&navigator.canShare({files:[curFile]}));
+  go.hidden=!ok;document.getElementById('shhint').textContent=ok?'Tap SHARE and pick Instagram to post it as a story, or WhatsApp.':'Long-press the image to save it, then post it as a story.';
+}
+window.openCupStory=openCupStory;
+async function makePodium(){
+  try{await Promise.all([document.fonts.load(`40px "Press Start 2P"`),document.fonts.load(`40px VT323`)]);}catch(e){}
+  const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  const MID=CW/2;
+  // background: flat navy, soft scanlines, one frame
+  x.fillStyle=C.bg;x.fillRect(0,0,CW,CH);
+  x.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<CH;y+=6)x.fillRect(0,y,CW,3);
+  x.strokeStyle=C.teal;x.lineWidth=8;x.strokeRect(24,24,CW-48,CH-48);
+  x.textBaseline='alphabetic';x.textAlign='center';
+  // header: wordmark + CUP
+  let hb=200;
+  try{const svg=document.querySelector('.wm').outerHTML.replace('class="sh"','fill="'+C.deep+'"').replace('class="fg"','fill="'+C.lime+'"').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+    const w=520,h=w*im.height/im.width;x.drawImage(im,MID-w/2,70,w,h);hb=70+h;}
+  catch(e){x.font=`72px ${F1}`;x.fillStyle=C.lime;x.fillText('WĒRF',MID,170);}
+  x.font=`28px ${F1}`;x.fillStyle=C.gold;x.textAlign='left';spaced(x,'CUP',MID,hb+50,18);x.textAlign='center';
+  // Tito with megaphone + speech bubble, centred as one group
+  const m=document.createElement('canvas');m.width=24;m.height=18;const mx=m.getContext('2d');mx.imageSmoothingEnabled=false;
+  const t=document.querySelector('#tito2 canvas')||document.querySelector('#tito canvas');
+  if(t)mx.drawImage(t,0,0,Math.min(t.width,14),Math.min(t.height,18),0,0,Math.min(t.width,14),Math.min(t.height,18));
+  const MEGA=["......KK","....KKRK","KKKKRRRK","KWWRRRRK","KKKKRRRK","....KKRK","......KK"],mp={K:'#0a0d0d',R:C.red,W:'#f2f0ea'};
+  MEGA.forEach((l,yy)=>[...l].forEach((ch,ii)=>{if(mp[ch]){mx.fillStyle=mp[ch];mx.fillRect(12+ii,8+yy,1,1);}}));
+  mx.fillStyle=C.lime;[[21,8],[22,7],[21,11],[22,11],[21,14],[22,15]].forEach(([a,b])=>mx.fillRect(a,b,1,1));
+  const k=8,TW=24*k,TH=18*k,gap=40,BW=540,BH=124,gx=MID-(TW+gap+BW)/2,ty=hb+96;
+  x.drawImage(m,0,0,24,18,gx,ty,TW,TH);
+  const bx=gx+TW+gap,by=ty+(TH-BH)/2;
+  x.fillStyle=C.deep;x.fillRect(bx+8,by+8,BW,BH);
+  x.fillStyle=C.ink;x.fillRect(bx,by,BW,BH);
+  x.beginPath();x.moveTo(bx+1,by+BH/2-16);x.lineTo(bx-24,by+BH/2);x.lineTo(bx+1,by+BH/2+16);x.closePath();x.fill();
+  x.strokeStyle=C.deep;x.lineWidth=6;x.strokeRect(bx,by,BW,BH);
+  x.beginPath();x.moveTo(bx,by+BH/2-16);x.lineTo(bx-24,by+BH/2);x.lineTo(bx,by+BH/2+16);x.stroke();
+  x.fillStyle=C.ink;x.fillRect(bx-3,by+BH/2-13,6,26);
+  x.fillStyle=C.deep;fitFont(x,'CURRENT PODIUM',F1,30,BW-48);x.fillText('CURRENT PODIUM',bx+BW/2,by+56);
+  x.font=`38px ${F2}`;x.fillStyle=C.bg;x.fillText('UPDATED '+UPDATED.toUpperCase(),bx+BW/2,by+98);
+  confetti(x,60,3,[[40,ty+TH+24,CW-80,110],[40,40,CW-80,60],[60,1150,CW-120,40]]);
+  // podium: three equal blocks, centred, one colour family
+  const base=1130,bw=280,bg=20,left=MID-(3*bw+2*bg)/2;
+  const slots=[{i:1,place:2,h:210,col:C.teal},{i:0,place:1,h:290,col:C.lime},{i:2,place:3,h:170,col:'#4a64a8'}];
+  slots.forEach((s,j)=>{const p=ranked[s.i],cx=left+j*(bw+bg)+bw/2,top=base-s.h;
+    x.fillStyle=C.deep;x.fillRect(cx-bw/2+10,top+10,bw,s.h);
+    x.fillStyle=s.col;x.fillRect(cx-bw/2,top,bw,s.h);
+    x.strokeStyle=C.deep;x.lineWidth=6;x.strokeRect(cx-bw/2,top,bw,s.h);
+    x.fillStyle=C.deep;x.font=`64px ${F1}`;x.fillText(String(s.place),cx,top+92);
+    if(!p)return;
+    x.font=`40px ${F2}`;x.fillText(p.m+' KM',cx,top+140);
+    const sp=sprite(p.av),sk=s.place===1?12:10,sw=sp.width*sk,sh=sp.height*sk;
+    x.drawImage(sp,0,0,sp.width,sp.height,cx-sw/2,top-58-sh,sw,sh);
+    if(s.place===1){const u=Math.round(sk*.7),hx=cx-sw/2+13*sk+2.5*u,hy=top-58-sh+12*sk;
+      const B=[".YYY.",".YYY.",".KGK.",".KGK.","KGGGK","KGGGK","KLLLK","KLYLK","KGGGK","KGGGK","KKKKK"],bc={K:C.deep,G:'#2f7a4a',L:C.ink,Y:C.gold};
+      const bx0=hx-2.5*u,by0=hy+2*u-B.length*u;
+      B.forEach((l,r)=>[...l].forEach((ch,q)=>{if(bc[ch]){x.fillStyle=bc[ch];x.fillRect(bx0+q*u,by0+r*u,u,u);}}));
+      [[0,-3,C.ink],[-2,-5,C.gold],[2,-5,C.gold],[-1,-7,C.ink],[3,-8,C.ink],[-4,-8,C.gold],[1,-10,C.gold],[-2,-11,C.ink],[4,-11,C.gold],[0,-13,C.ink]].forEach(([dx,dy,col])=>{x.fillStyle=col;x.fillRect(hx-u/2+dx*u,by0+dy*u,u,u);});}
+    x.fillStyle=s.place===1?C.gold:C.ink;fitFont(x,p.name.toUpperCase(),F1,s.place===1?28:22,bw-16);x.fillText(p.name.toUpperCase(),cx,top-20);
+  });
+  // ground line under the podium
+  x.fillStyle=C.deep;x.fillRect(left-20,base,3*bw+2*bg+40,8);
+  // footer
+  x.font=`22px ${F1}`;x.fillStyle=C.lime;x.fillText('FOLLOW @KITEWERF',MID,CH-110);
+  x.font=`36px ${F2}`;x.fillStyle=C.dim;x.fillText('cup.werfboarding.com',MID,CH-66);
+  x.textAlign='left';return c;
+}
 async function openPodium(){
   lastFocus=document.activeElement;shm.hidden=false;img.removeAttribute('src');img.alt='Making the podium…';document.getElementById('shx').focus();
   const c=await makePodium();const blob=await new Promise(r=>c.toBlob(r,'image/png'));
@@ -1013,6 +1186,7 @@ document.getElementById('fshr').addEventListener('click',()=>{if(foundIdx>=0)ope
 const gm=document.getElementById('gm'),cv=document.getElementById('gcv'),x=cv.getContext('2d');
 const GW=240,GH=150,SEA=118;x.imageSmoothingEnabled=false;
 let raf=0,st=null,rider=null,pname='',onMap=null,lastFocus=null,last=0;
+let intro=-1,introSeen=false;const IP=[["HOW TO RIDE", "TAP TO HOP.", "HOLD TO JUMP HIGHER."], ["COINS", "GRAB THEM ALL", "FOR EXTRA POINTS."], ["BIG WAVE?", "JUMP TWICE", "AND LOOP THE KITE!"], ["SHARKS!", "DODGE THEM.", "ONE BITE AND YOU WIPE OUT."], ["MR. Z ON YOUR TAIL?", "JUMP OVER MR. Z 2-3 TIMES", "IN A ROW TO TAKE HIM DOWN!"], ["THE GOAL", "RIDE FAR ENOUGH", "TO REACH TARIFA."]];
 const SITE='https://cup.werfboarding.com/';
 window.sharePage=async function(btn){
   const text="I'm riding in the WERF CUP 🪁 our kite club's season challenge: show up, set goals and race from Amsterdam to Tarifa. Check it out and join me on the ride!";
@@ -1023,13 +1197,30 @@ window.sharePage=async function(btn){
   try{if(navigator.share){await navigator.share(data);return;}}catch(e){if(e.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(SITE);say('LINK COPIED!');}catch(e){say('cup.werfboarding.com');}
 };
-const CHASER=sprite({head:'curly',S:'#f0c4a4',H:'#f4d468',W:'#e0314b',A:'#2b3236',R:'#e0314b',L:'#15191b',B:'#f0c4a4',smile:1});
+// Mr. Z: blue wetsuit with a red Z on the chest
+const CHASER=(()=>{const c=sprite({head:'curly',S:'#f0c4a4',H:'#f4d468',W:'#2457c9',A:'#2457c9',R:'#2457c9',L:'#1a3a8a',B:'#f0c4a4',smile:1}),z=c.getContext('2d'),o=c.height-18;
+  z.fillStyle='#e0314b';[[5,11],[6,11],[7,11],[8,11],[7,12],[6,13],[5,14],[6,14],[7,14],[8,14]].forEach(([i,j])=>z.fillRect(i,j+o,1,1));return c;})();
 const bestKey=n=>'werf-wave-best-'+n;
 const getBest=n=>{try{return +localStorage.getItem(bestKey(n))||0;}catch(e){return 0;}};
 const setBest=(n,v)=>{try{localStorage.setItem(bestKey(n),v);}catch(e){}};
 function reset(){st={y:0,vy:0,jumps:0,waves:[],next:60,speed:1.5,score:0,dead:false,started:false,t:0,loop:0,msg:'',msgT:0,best:getBest(pname),clouds:[[30,22],[120,14],[200,30]],coins:[],coinNext:80,nc:0,dist:0,lands:[],landNext:220,li:0,spark:[],sharks:[],sharkCD:500,chaser:null,chaseCD:900};}
-const prof=(w,dx)=>{if(dx<0||dx>w.w)return 0;const u=dx/w.w;return w.h*Math.pow(Math.sin(Math.PI*Math.min(1,u*1.15)),.9)*(u<.87?1:Math.max(0,1-(u-.87)*6));};
+// pixel waves shaped like the wave icon, mirrored so the curl faces the kiter
+const WMASK=["............#########...........................","........################........................","......####################......................",".....#######################....................","....#########################...................","...###########################..................","..#############################.................","..##############################................",".################################...............",".################################...............",".#################################..............","###################################.............","###################################.............","####################################............","##########.....#####################............","##########.......####################...........","#########.........###################...........","#########.........####################..........","##########.........###################..........",".##########.......#####################.........",".#############....#####################.........","..#############...#####################.........","...############...######################........","....##########....######################........","......########....#######################.......",".................########################.......",".................#########################......","................##########################......","...............############################.....","..............#############################.....",".............###############################....","............################################....","...........##################################...",".........####################################...","........######################################..",".......#######################################..",".....##########################################.","....###########################################.","..##############################################","...#############################################"];
+const WMH=WMASK.length,WMW=WMASK[0].length;
+const WCOLH=[...Array(WMW)].map((_,i)=>{for(let y=0;y<WMH;y++)if(WMASK[y][i]==='#')return (WMH-y)/WMH;return 0;});
+const prof=(w,dx)=>{if(dx<0||dx>w.w)return 0;return w.h*WCOLH[Math.min(WMW-1,Math.floor(dx/(w.w+1)*WMW))];};
+function drawWave(w){
+  const X0=Math.round(w.x);x.fillStyle='#4878e0';
+  for(let dx=0;dx<=w.w;dx++){const c=Math.min(WMW-1,Math.floor(dx/(w.w+1)*WMW));
+    for(let v=0;v<w.h;v++){const r=Math.min(WMH-1,Math.floor((1-(v+.5)/w.h)*WMH));if(WMASK[r][c]==='#')x.fillRect(X0+dx,SEA-1-v,1,1);}}
+}
+// background colours change with the country you ride through
+const REG={'Amsterdam':'NL','Wijk aan Zee':'NL','Scheveningen':'NL','Brouwersdam':'NL','Knokke':'BE','Somo':'ES','Razo':'ES','Tarifa':'ES','Viana do Castelo':'PT','Lagoa de Óbidos':'PT','Guincho':'PT','Lagos':'PT'};
+const SKY={NL:['#68707e','#808896','#98a0ae','#b0b8c4','#c8ced6'],BE:['#3456c4','#4c74dc','#6c98ee','#94bcf8','#bcd8fc'],
+  FR:['#c89030','#dca848','#ecc068','#f6d690','#fce8b8'],ES:['#c85a30','#dc7848','#ec9a64','#f6bc8c','#fcdab8'],PT:['#2e8a7c','#48a294','#68bcae','#94d4c8','#c0e8e0']};
+const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function jump(){
+  if(!st.started&&intro>=0){if(intro<IP.length-1){intro++;return;}intro=-1;introSeen=true;}
   if(!st.started){st.started=true;}
   if(st.dead){reset();st.started=true;return;}
   if(st.jumps<3){st.vy=-3.6;st.hold=1;st.jumps++;if(st.jumps>=2&&!st.loop){st.loop=1;}
@@ -1043,7 +1234,8 @@ function step(k){
   if(st.loop>0){st.loop+=k/40;if(st.loop>=2)st.loop=0;}
   st.next-=st.speed*k;
   if(st.next<=0&&st.sharks.some(s=>s.x>-20))st.next=30;
-  if(st.next<=0){const big=st.score>=5&&Math.random()<.2;st.waves.push(big?{x:GW+4,w:46,h:46,big:1}:{x:GW+4,w:24,h:12});
+  if(st.next<=0){const big=st.score>=5&&Math.random()<.2;if(big){const h=40+(Math.random()*9|0);st.waves.push({x:GW+4,w:Math.round(h*1.25+Math.random()*8),h,big:1});}
+    else{const h=7+(Math.random()*10|0);st.waves.push({x:GW+4,w:Math.round(h*1.3+Math.random()*5),h});}
     st.next=(big?140:95)+Math.random()*100;}
   st.waves.forEach(w=>w.x-=st.speed*k);
   st.dist+=st.speed*k;
@@ -1075,9 +1267,9 @@ function step(k){
     if(!s.done&&s.leap===2){s.done=1;st.score+=2;st.msg='SHARK DODGED! +2';st.msgT=60;}}
   st.sharks=st.sharks.filter(s=>s.x>-30);
   if(st.chaser&&!st.chaser.crash){const c=st.chaser,cy=SEA-(c.lift||0);
-    if(c.zap||(st.jumps>=2&&Math.abs(c.x-rx)<20&&feet<cy-8)){c.crash=1;st.score+=5;st.msg='TAKEDOWN! +5';st.msgT=70;st.spark.push({x:c.x+6,y:cy-10,t:14});}
+    if(c.zap||(st.jumps>=2&&Math.abs(c.x-rx)<20&&feet<cy-8)){c.crash=1;st.score+=5;st.msg='MR. Z DOWN! +5';st.msgT=70;st.spark.push({x:c.x+6,y:cy-10,t:14});}
     else if(hitBox(c.x+2,cy-14,8,14)){die();return;}
-    else if(!c.done&&c.x>rx+16){c.done=1;st.score+=2;st.msg='ESCAPED! +2';st.msgT=60;}}
+    else if(!c.done&&c.x>rx+16){c.done=1;st.score+=2;st.msg='ESCAPED MR. Z! +2';st.msgT=60;}}
   st.coins=st.coins.filter(c=>{if(c.x<-8)return false;
     if(c.x+3>rx&&c.x-3<rx+14&&c.y+3>feet-RH0&&c.y-3<feet+2){st.nc++;st.score++;st.spark.push({x:c.x,y:c.y,t:14});return false;}return true;});
   for(const w of st.waves){
@@ -1100,14 +1292,18 @@ function drawLand(l){
   if(kind===4){hump(X,w,8,'#f0d898');[[30,30],[62,24],[84,34]].forEach(([o,h])=>{x.fillStyle='#8a5a30';for(let j=0;j<h;j++)x.fillRect(X+o+Math.round(Math.sin(j/9)*2),B-6-j,2,1);
     const tx=X+o+Math.round(Math.sin(h/9)*2),ty=B-6-h;x.fillStyle='#48a040';[[-8,1],[-5,-1],[2,-1],[5,1]].forEach(([dx,dy])=>x.fillRect(tx+Math.min(dx,0),ty+dy,Math.abs(dx)+2,2));x.fillRect(tx-1,ty-2,4,2);});}
   // haze so it sits far away
-  x.fillStyle='rgba(208,224,248,.35)';x.fillRect(X-2,B-44,w+4,44);
+  x.fillStyle=st.haze||'rgba(208,224,248,.35)';x.fillRect(X-2,B-44,w+4,44);
   x.font='6px "Press Start 2P",monospace';x.textAlign='center';x.fillStyle='rgba(40,56,104,.85)';x.fillText(l.name.toUpperCase(),X+w/2,B-48);
 }
 function px(t,X,Y,c,s=8,al='left'){x.font=`${s}px "Press Start 2P",monospace`;x.textAlign=al;x.fillStyle='#101830';x.fillText(t,X+1,Y+1);x.fillStyle=c;x.fillText(t,X,Y);}
 function draw(){
   // sky bands
-  const sky=['#5870c8','#7090e0','#90b0f0','#b0c8f8','#d0e0f8'];sky.forEach((c,i)=>{x.fillStyle=c;x.fillRect(0,i*20,GW,20);});
-  x.fillStyle='#d0e0f8';x.fillRect(0,100,GW,SEA-100);
+  st.lands.forEach(l=>{if(l.x+l.w/2<GW*.8)st.reg=REG[l.name]||'FR';});
+  const tgt=SKY[st.reg||'NL'].map(hexRgb);if(!st.skyc)st.skyc=tgt.map(c=>c.slice());
+  st.skyc.forEach((c,i)=>c.forEach((v,j)=>c[j]=v+(tgt[i][j]-v)*.03));
+  const rgb=c=>`rgb(${c.map(Math.round).join(',')})`;
+  st.skyc.forEach((c,i)=>{x.fillStyle=rgb(c);x.fillRect(0,i*20,GW,20);});
+  x.fillStyle=rgb(st.skyc[4]);x.fillRect(0,100,GW,SEA-100);st.haze=`rgba(${st.skyc[4].map(Math.round).join(',')},.35)`;
   x.fillStyle='#f8e070';x.fillRect(186,18,16,16);x.fillStyle='#f8f0a8';x.fillRect(190,22,8,8);
   st.clouds.forEach(([cx,cy])=>{x.fillStyle='#f8f8f8';x.fillRect(cx,cy,22,5);x.fillRect(cx+5,cy-4,12,4);});
   st.lands.forEach(drawLand);
@@ -1116,10 +1312,7 @@ function draw(){
   x.fillStyle='#5888f0';for(let i=0;i<GW;i+=16){const o=(i+Math.floor(st.t*st.speed))%16;x.fillRect(i-o+8,SEA+8,6,1);x.fillRect(i-o,SEA+18,8,1);}
   x.fillStyle='#3060c0';x.fillRect(0,GH-8,GW,8);
   // waves
-  for(const w of st.waves){for(let dx=0;dx<=w.w;dx++){const h=Math.round(prof(w,dx));if(h<=0)continue;const X=Math.round(w.x+dx);
-      x.fillStyle=w.big?'#3868d0':'#4878e0';x.fillRect(X,SEA-h,1,h);x.fillStyle='#78a8f8';x.fillRect(X,SEA-h,1,2);
-      if(h>w.h*.6){x.fillStyle='#f8f8f8';x.fillRect(X,SEA-h,1,1);}}
-    if(w.big){x.fillStyle='#f8f8f8';const cx=Math.round(w.x+w.w*.7);x.fillRect(cx,SEA-w.h-2,6,3);x.fillRect(cx+5,SEA-w.h+1,2,3);}}
+  for(const w of st.waves)drawWave(w);
   // coins
   st.coins.forEach(c=>{const ph=Math.floor((st.t/6+c.x/20))%4,ww=[6,4,2,4][ph],X=Math.round(c.x-ww/2),Y=Math.round(c.y-3);
     x.fillStyle='#101830';x.fillRect(X-1,Y-1,ww+2,8);x.fillStyle='#f8c838';x.fillRect(X,Y,ww,6);if(ww>2){x.fillStyle='#fff0a0';x.fillRect(X+1,Y+1,1,3);}});
@@ -1157,7 +1350,11 @@ function draw(){
   // hud
   px('SCORE '+st.score,6,12,'#f8f8f8');x.fillStyle='#101830';x.fillRect(7,17,8,8);x.fillStyle='#f8c838';x.fillRect(8,18,6,6);px(String(st.nc),19,25,'#f8c838');px('BEST '+Math.max(st.best,st.score),GW-6,12,'#f8c838',8,'right');
   if(st.msgT>0)px(st.msg,GW/2,40,'#f8c838',8,'center');
-  if(!st.started){x.fillStyle='rgba(16,24,48,.6)';x.fillRect(0,52,GW,40);px(pname.toUpperCase(),GW/2,68,'#98e8f8',8,'center');px('TAP TO RIDE',GW/2,84,'#f8f8f8',8,'center');}
+  if(!st.started&&intro>=0){const pg=IP[intro];x.fillStyle='rgba(16,24,48,.88)';x.fillRect(16,22,GW-32,110);x.strokeStyle='#98e8f8';x.lineWidth=2;x.strokeRect(17,23,GW-34,108);
+    px(pg[0],GW/2,44,'#f8c838',8,'center');px(pg[1],GW/2,66,'#f8f8f8',6,'center');px(pg[2],GW/2,80,'#f8f8f8',6,'center');
+    for(let i=0;i<IP.length;i++){x.fillStyle=i===intro?'#98e8f8':'#4a5a8a';x.fillRect(GW/2-IP.length*5+i*10,98,6,6);}
+    if(((st.t+=1)/20|0)%2)px(intro<IP.length-1?'TAP TO CONTINUE':'TAP TO RIDE!',GW/2,122,'#98e8f8',6,'center');}
+  else if(!st.started){x.fillStyle='rgba(16,24,48,.6)';x.fillRect(0,52,GW,40);px(pname.toUpperCase(),GW/2,68,'#98e8f8',8,'center');px('TAP TO RIDE',GW/2,84,'#f8f8f8',8,'center');}
   if(st.dead){x.fillStyle='rgba(16,24,48,.7)';x.fillRect(0,48,GW,48);px('WIPEOUT!',GW/2,66,'#f85858',10,'center');px(st.score+' POINTS · '+st.nc+' COINS',GW/2,82,'#f8f8f8',6,'center');px('TAP TO RETRY',GW/2,92,'#98e8f8',6,'center');}
 }
 function frame(now){const k=Math.min(3,last?(now-last)/16.67:1);last=now;step(k);draw();raf=requestAnimationFrame(frame);}
@@ -1165,11 +1362,13 @@ function openGameImpl(p,mapFn){
   lastFocus=document.activeElement;pname=p.name||'';onMap=mapFn;rider=sprite(p.av);
 
   document.getElementById('gmt').textContent='WAVE RIDER · '+pname.toUpperCase();
-  reset();gm.hidden=false;cv.focus();last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
+  intro=introSeen?-1:0;reset();gm.hidden=false;cv.focus();last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);
 }
 window.openGame=openGameImpl;
 function closeGame(){gm.hidden=true;cancelAnimationFrame(raf);if(lastFocus)lastFocus.focus();}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
+gm.addEventListener('pointerdown',e=>{if(gm.hidden||e.target===cv||e.target===gm||e.target.closest('button,a'))return;e.preventDefault();jump();});
+addEventListener('pointerup',()=>{if(st)release();});
 ['contextmenu','selectstart','touchstart','touchend'].forEach(n=>cv.addEventListener(n,e=>{if(e.cancelable)e.preventDefault();},{passive:false}));
 ['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,release));
 cv.addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter')release();});
@@ -1180,7 +1379,7 @@ document.getElementById('grank').addEventListener('click',()=>{closeGame();const
   if(row.classList.contains('more')&&!L.classList.contains('open')){const b=document.querySelector('.vall');if(b)b.click();}
   setTimeout(()=>{row.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     row.classList.remove('flash');void row.offsetWidth;row.classList.add('flash');},60);});
-document.getElementById('shcup').addEventListener('click',e=>sharePage(e.currentTarget));
+document.getElementById('shcup').addEventListener('click',e=>{if(window.openCupStory)window.openCupStory();else sharePage(e.currentTarget);});
 document.getElementById('gshare').addEventListener('click',()=>{const i=ranked.findIndex(r=>r.name===pname);closeGame();if(i>=0)openShare(i);});
 
 document.getElementById('gmap').addEventListener('click',()=>{closeGame();if(onMap)onMap();});
