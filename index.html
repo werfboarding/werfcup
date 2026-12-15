@@ -263,7 +263,7 @@ canvas{image-rendering:pixelated;display:block}
 <section class="rules">
   <div class="wrap">
     <div class="join"><h2>HOW TO JOIN</h2>
-      <p>Ride at least <b>one WĒRF event</b>: an event, a class, a TRYBE test day or a downwinder. From that moment you are in the cup and on the map.</p>
+      <p>Ride at least <b>one WĒRF event</b>: an event, a TRYBE test day, a conditioning training or (soon) a downwinder. From that moment you are in the cup and on the map.</p>
       <p class="sm">Setting goals without riding an event does not put you in the cup. We still back you all the way on your journey!</p></div>
     <h2>KM TABLE</h2>
     <p class="hint">Tap a line to see how it works.</p>
@@ -353,7 +353,7 @@ const UPDATED = '15 Dec 2026';
 const MI = {set:50, hit:250, event:125, down:250, first:500, second:300, third:200};
 // end-of-season penalties (applied after 1 Aug 2027): per goal set but not hit, and for no goal set at all
 const PEN = {missed:25, nogoal:125};
-// streak multiplier: events in a row (events, classes, TRYBE, downwinders). From the 3rd in a row the event counts x1.5, from the 5th x2.
+// streak multiplier: events in a row (events, TRYBE, conditioning trainings, downwinders). From the 3rd in a row the event counts x1.5, from the 5th x2.
 // add streaks:[3,2] to a player = one run of 3 events in a row and one run of 2
 const STREAK = [{from:3, x:1.5}, {from:5, x:2}];
 // stops are on the coastal route; mi = km from Amsterdam. major stops show their label at every zoom.
@@ -777,7 +777,7 @@ document.getElementById('upd').textContent='Last update: '+UPDATED;
 document.getElementById('score').innerHTML=[
  ['Set a season goal',MI.set,`Write your goal for the season in the <a href="${GOALS_URL}" target="_blank" rel="noopener">WĒRF goals sheet</a>: your name and the trick or skill you are going for. The km are added at the next update.`],
  ['Hit a goal',MI.hit,'Land it, then prove it: send a video in the WĒRF group, or make sure Tito or a coach sees it at an event. Once it is confirmed, the km are yours.'],
- ['Ride a WĒRF event',MI.event,'Sign up for any of our events, classes or TRYBE test days, and show up on the beach. Every event you ride counts.'],
+ ['Ride a WĒRF event',MI.event,'Sign up for any of our events, TRYBE test days or conditioning trainings, and show up on the beach. Every event you ride counts.'],
  ['Events in a row',null,`Keep the streak alive! From your ${STREAK[0].from}rd event in a row each event counts ×${STREAK[0].x} (+${Math.round(MI.event*(STREAK[0].x-1))} km), from the ${STREAK[1].from}th in a row ×${STREAK[1].x} (+${Math.round(MI.event*(STREAK[1].x-1))} km). Miss one and the streak starts again.`],
  ['Ride a downwinder',MI.down,'Join a WĒRF downwinder from start to finish. A long ride down the coast is worth double.'],
  ['1st place',MI.first,'Win the challenge at a WĒRF event. The judges of that event decide the podium.'],
@@ -793,11 +793,11 @@ document.getElementById('score').innerHTML=[
 const PAGES=[
  `Hello there! Welcome to the world of <em>WĒRF</em>! My name is <em>TITO</em>.`,
  `The season runs from <em>1 AUG 2026</em> to <em>1 AUG 2027</em>. Your quest: ride from Amsterdam all the way to <em>TARIFA</em>!`,
- `How do you join? Ride <em>ONE WĒRF EVENT</em> (event, class, TRYBE or downwinder) and you are in the cup!`,
+ `How do you join? Ride <em>ONE WĒRF EVENT</em> (event, TRYBE, conditioning training or downwinder) and you are in the cup!`,
  `Only setting goals does not get you in the cup. But don't worry: we back you on your journey anyway!`,
  `You move down the coast in <em>KM</em>. The more you ride, the further you go.`,
  `Write a season goal in the WĒRF goals sheet: <em>+${MI.set} KM</em>. Land it and prove it on video: <em>+${MI.hit} KM</em>!`,
- `Show up at our events, classes and TRYBE: <em>+${MI.event} KM</em>.`,
+ `Show up at our events, TRYBE and conditioning trainings: <em>+${MI.event} KM</em>.`,
  `Ride a <em>DOWNWINDER</em> with us and you get double: <em>+${MI.down} KM</em>!`,
  `Keep a <em>STREAK</em>! ${STREAK[0].from} events in a row and each one counts <em>×${STREAK[0].x}</em>. ${STREAK[1].from} in a row? <em>×${STREAK[1].x}</em>!`,
  `Podium in an event challenge? 1st <em>+${MI.first}</em>, 2nd <em>+${MI.second}</em>, 3rd <em>+${MI.third}</em> KM!`,
