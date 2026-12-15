@@ -495,7 +495,7 @@ function rows(a){
     r.unshift(".........Y....",".........K....");put(12,5,'N');put(12,8,'I');put(13,6,'Y');}
   if(a.acc==='dutch'){r[0]="....JJJJJJ....";r[1]="..JJJJJJJJJJ..";put(2,1,'J');put(2,0,'J');put(3,0,'J');put(2,12,'J');put(2,13,'J');put(3,13,'J');
     for(let y=12;y<=15;y++)for(let i=5;i<=8;i++)if('WAL'.includes(r[y][i]))put(y,i,'J');put(11,6,'X');put(11,7,'X');}
-  if(a.acc==='bermuda'){put(15,4,'Y');put(15,9,'Y');put(16,5,'Y');put(15,7,'P');put(16,8,'P');}
+  if(a.acc==='bermuda'){for(let y=13;y<=16;y++)for(let i=3;i<=10;i++)if('WAS'.includes(r[y][i]))put(y,i,'L');}
   if(a.acc==='pirate'){r[0]="....KKKKKK....";r[1]="..KKKKKKKKKK..";r[2]=".KKKKJKKKKKKK.";r.unshift(".....KKKK.....");
     put(6,8,'K');put(7,8,'K');put(6,7,'K');put(6,9,'K');put(5,10,'K');
     for(let y=11;y<=15;y++)if(y%2)for(let i=3;i<=10;i++)if(r[y][i]==='W')put(y,i,'X');}
@@ -535,6 +535,7 @@ function sprite(a){
   r.forEach((l,y)=>[...l].forEach((ch,i)=>{if(!pal[ch])return;let col=pal[ch];
     if(a.dreads&&ch==='H')col=RB[i%6];
     if(a.rainbow&&'WARL'.includes(ch))col=RB[(y-off-10+6)%6];
+    if(a.acc==='bermuda'&&ch==='L'){const q=(i*3+(y-off)*2)%7;col=q===0?'#ff4f8a':q===3?'#fff4f8':q===5?'#f8d030':'#1fa8c0';}
     if(a.acc==='belgium'&&'WAR'.includes(ch)&&y-off>=10&&y-off<=14)col=i<=5?'#111':i<=8?'#fdda24':'#ef3340';
     x.fillStyle=col;x.fillRect(i,y,1,1);
     if(a.dreads&&ch==='H'&&i%2===0){x.fillStyle='rgba(0,0,0,.28)';x.fillRect(i,y,1,1);}}));
