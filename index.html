@@ -255,6 +255,9 @@ canvas{image-rendering:pixelated;display:block}
 </style>
 <section class="rules">
   <div class="wrap">
+    <div class="join"><h2>HOW TO JOIN</h2>
+      <p>Ride at least <b>one WĒRF event</b>: an event, a class, a TRYBE test day or a downwinder. From that moment you are in the cup and on the map.</p>
+      <p class="sm">Setting goals without riding an event does not put you in the cup. We still back you all the way on your journey!</p></div>
     <h2>KM TABLE</h2>
     <p class="hint">Tap a line to see how it works.</p>
     <div class="score" id="score"></div>
@@ -289,6 +292,8 @@ canvas{image-rendering:pixelated;display:block}
 .prize ol{list-style:none;margin:22px auto 0;padding:0;max-width:440px;display:grid;gap:10px;text-align:left;counter-reset:p}
 .prize li{counter-increment:p;display:flex;align-items:center;gap:14px;font-size:24px;line-height:1.1;background:rgba(16,24,48,.08);border:3px solid var(--deep);padding:8px 12px 8px 8px}
 .prize li::before{content:counter(p);flex:none;display:grid;place-items:center;width:36px;height:36px;font-family:var(--px);font-size:15px;background:var(--deep);color:var(--gold)}
+.join{border:4px solid var(--gold);background:#1a2650;box-shadow:6px 6px 0 #000;padding:18px 18px 16px;margin:0 0 34px}
+.join h2{color:var(--gold);margin:0 0 10px}.join p{margin:0;font-size:22px}.join b{font-weight:400;color:var(--gold)}.join .sm{margin-top:10px;font-size:19px;color:var(--dim)}
 .scup{text-align:center;margin:26px 0 4px}.scup p{font-size:19px;color:var(--dim);margin:12px 0 0}
 .shine{position:relative;overflow:hidden;font-family:var(--px);font-size:clamp(12px,3.4vw,15px);color:var(--deep);background:linear-gradient(180deg,#fff0a0,var(--gold) 45%,#e0a020);border:4px solid var(--deep);box-shadow:0 0 0 3px var(--gold),6px 6px 0 3px #000,0 0 24px rgba(248,200,56,.55);padding:16px 22px;min-height:54px;cursor:pointer;animation:glow 1.6s ease-in-out infinite}
 .shine::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:sweep 2.4s ease-in-out infinite}
@@ -582,7 +587,8 @@ const streakBonus=p=>(p.streaks||[]).reduce((s,n)=>{for(let k=1;k<=n;k++)s+=Math
 const bestStreak=p=>Math.max(0,...(p.streaks||[]));
 const miles=p=>Math.max(0,['set','hit','event','down','first','second','third'].reduce((s,k)=>s+(p[k]||0)*MI[k],0)+streakBonus(p)
   -(SEASON_OVER?((p.set||0)?Math.max(0,(p.set||0)-(p.hit||0))*PEN.missed:PEN.nogoal):0));
-const ranked=PLAYERS.map((p,i)=>({...p,m:miles(p),av:CUSTOM[p.avatar]||ROSTER[(+p.avatar||i)%ROSTER.length]}))
+// only riders with at least one event or downwinder are in the cup
+const ranked=PLAYERS.filter(p=>(p.event||0)+(p.down||0)>0).map((p,i)=>({...p,m:miles(p),av:CUSTOM[p.avatar]||ROSTER[(+p.avatar||i)%ROSTER.length]}))
   .sort((a,b)=>b.m-a.m||((b.event||0)+(b.down||0))-((a.event||0)+(a.down||0)));
 const END=STOPS[STOPS.length-1].mi;
 const nextStop=m=>STOPS.find(s=>s.mi>m);
@@ -780,6 +786,8 @@ document.getElementById('score').innerHTML=[
 const PAGES=[
  `Hello there! Welcome to the world of <em>WĒRF</em>! My name is <em>TITO</em>.`,
  `The season runs from <em>1 AUG 2026</em> to <em>1 AUG 2027</em>. Your quest: ride from Amsterdam all the way to <em>TARIFA</em>!`,
+ `How do you join? Ride <em>ONE WĒRF EVENT</em> (event, class, TRYBE or downwinder) and you are in the cup!`,
+ `Only setting goals does not get you in the cup. But don't worry: we back you on your journey anyway!`,
  `You move down the coast in <em>KM</em>. The more you ride, the further you go.`,
  `Write a season goal in the WĒRF goals sheet: <em>+${MI.set} KM</em>. Land it and prove it on video: <em>+${MI.hit} KM</em>!`,
  `Show up at our events, classes and TRYBE: <em>+${MI.event} KM</em>.`,
