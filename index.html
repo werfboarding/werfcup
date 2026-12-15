@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WĒRF CUP – The Road to Legend</title>
+<title>WERF CUP – The Road to Legend</title>
 <meta name="description" content="The WĒRF kite club season: ride events, set goals, win podiums and race from Amsterdam to Tarifa.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WĒRF CUP">
-<meta property="og:title" content="WĒRF CUP – The Road to Legend">
+<meta property="og:title" content="WERF CUP – The Road to Legend">
 <meta property="og:description" content="Ride, set goals, win podiums and race from Amsterdam to Tarifa. Who becomes WĒRF Rider of the Year?">
 <meta property="og:url" content="https://cup.werfboarding.com/">
 <meta property="og:image" content="https://cup.werfboarding.com/og.png">
@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#04201f">
 <meta name="claude:search" content="An arcade-style season leaderboard for a kitesurf club. Riders earn km for goals, events and podiums and travel across a pixel-art map of Western Europe from Amsterdam past kite spots to Tarifa. Pixel rider sprites, a podium, a high-score list, a season countdown and a km table, styled like a retro arcade cabinet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#283868;--deep:#101830;--teal:#68a0f8;--lime:#98e8f8;--blue:#a070e0;--ink:#f8f8f8;--dim:#a8b8e0;--red:#f85858;--gold:#f8c838;--px:"Press Start 2P",monospace;--vt:"VT323",monospace}
 *{box-sizing:border-box;min-width:0}
@@ -38,13 +38,10 @@ canvas{image-rendering:pixelated;display:block}
 .hero{position:relative;background:var(--bg);border-bottom:6px solid var(--deep);padding:40px 0 34px;text-align:center;overflow:hidden}
 .hero>*:not(.ht){position:relative}
 .hero .ht{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.logo{margin:0;font:500 clamp(40px,12.5vw,104px)/1 Jost,"Futura","Century Gothic",sans-serif;color:#e4e44c;white-space:nowrap;text-shadow:.06em .06em 0 var(--deep)}
-.lg{display:inline-flex;align-items:flex-end;padding:.1em .1em .05em}
-.lw{height:1.15em;width:auto;fill:#e4e44c;overflow:visible;filter:drop-shadow(.06em .06em 0 var(--deep));margin-right:.04em;transform:translateY(.06em)}
-.l{display:inline-block;margin-left:.15em;transform-origin:50% 80%}
-.l1{transform:rotate(-15deg)}.l2{transform:rotate(-25deg) translateY(.02em)}.l3{transform:rotate(-29deg) translateY(-.02em)}
-.cup{display:inline-flex;margin-left:.42em;color:var(--ink);font-size:.8em}
-.c1{transform:rotate(-12deg)}.c2{transform:rotate(-4deg) translateY(.03em)}.c3{transform:rotate(6deg)}
+.logo{margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:620px}
+.wm{display:block;width:min(92%,560px);height:auto;overflow:visible}
+.wm .fg{fill:var(--lime)}.wm .sh{fill:var(--deep)}
+.cupx{font-family:var(--px);font-size:clamp(16px,4.6vw,28px);color:var(--gold);letter-spacing:.5em;padding-left:.5em;text-shadow:3px 3px 0 var(--deep)}
 .sub{display:flex;align-items:center;gap:clamp(10px,3vw,22px);font-family:var(--px);font-size:clamp(9px,2.5vw,18px);color:var(--lime);letter-spacing:.28em;margin:26px 0 14px;line-height:1.6}
 .sub span{flex:0 1 auto;padding-left:.28em}
 .sub::before,.sub::after{content:"";flex:1 1 0;min-width:18px;height:10px;border-top:3px solid var(--teal);border-bottom:3px solid var(--teal)}
@@ -69,7 +66,7 @@ canvas{image-rendering:pixelated;display:block}
 <header class="hero" id="hero">
   <canvas class="ht" id="ht" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1 class="logo" aria-label="WERF CUP"><span class="lg" aria-hidden="true"><svg class="lw" viewBox="0 0 1147 934"><path fill-rule="evenodd" d="M1146,97 L1140,95 L1120,57 L1025,102 L1044,31 L948,0 L892,174 L668,290 L660,290 L659,281 L717,163 L628,118 L570,233 L560,235 L522,156 L430,199 L508,372 L318,471 L309,471 L165,1 L70,29 L215,523 L0,633 L0,640 L8,646 L49,724 L238,626 L249,625 L293,767 L293,778 L270,823 L318,849 L342,931 L440,903 L405,780 L554,487 L564,485 L697,765 L656,902 L752,933 L783,838 L832,814 L809,756 L973,250 L1146,160Z M406,544 L407,553 L367,632 L358,633 L342,573 L397,544Z M841,319 L840,335 L749,615 L739,616 L648,424 L648,415 L833,319Z"/></svg><span class="l l1">E</span><span class="l l2">R</span><span class="l l3">F</span><span class="cup"><span class="l c1">C</span><span class="l c2">U</span><span class="l c3">P</span></span></span></h1>
+    <h1 class="logo" aria-label="WERF CUP"><svg class="wm" viewBox="-10 -10 1210 338" aria-hidden="true"><path class="sh" fill-rule="evenodd" transform="translate(16,16)" d="M812,43 L795,43 L781,47 L672,110 L779,297 L811,279 L764,199 L763,193 L811,164 L821,163 L904,223 L909,223 L940,205 L850,141 L850,137 L859,122 L862,109 L862,94 L859,82 L851,67 L842,57 L826,47ZM815,83 L825,98 L825,108 L822,115 L807,127 L748,161 L743,161 L723,128 L722,122 L794,80 L806,79ZM509,32 L384,103 L491,290 L620,216 L605,190 L601,187 L512,239 L505,240 L477,193 L477,189 L552,146 L557,141 L540,113 L462,158 L458,158 L435,121 L434,114 L526,61ZM1110,29 L985,101 L1093,288 L1124,270 L1085,204 L1082,193 L1169,143 L1169,141 L1166,140 L1150,113 L1068,161 L1062,162 L1035,117 L1035,113 L1127,59ZM266,13 L253,28 L249,28 L241,0 L235,0 L234,3 L206,19 L219,70 L181,115 L177,115 L155,94 L124,110 L137,169 L114,196 L110,196 L35,118 L0,136 L0,141 L87,225 L86,231 L68,252 L91,271 L108,250 L112,250 L157,295 L196,274 L173,178 L173,171 L178,165 L183,165 L260,237 L297,216 L260,74 L260,66 L288,31ZM143,208 L147,208 L153,228 L152,235 L148,235 L135,222 L135,217ZM226,107 L230,107 L250,174 L249,180 L245,180 L203,139 L205,132Z"/><path class="fg" fill-rule="evenodd" d="M812,43 L795,43 L781,47 L672,110 L779,297 L811,279 L764,199 L763,193 L811,164 L821,163 L904,223 L909,223 L940,205 L850,141 L850,137 L859,122 L862,109 L862,94 L859,82 L851,67 L842,57 L826,47ZM815,83 L825,98 L825,108 L822,115 L807,127 L748,161 L743,161 L723,128 L722,122 L794,80 L806,79ZM509,32 L384,103 L491,290 L620,216 L605,190 L601,187 L512,239 L505,240 L477,193 L477,189 L552,146 L557,141 L540,113 L462,158 L458,158 L435,121 L434,114 L526,61ZM1110,29 L985,101 L1093,288 L1124,270 L1085,204 L1082,193 L1169,143 L1169,141 L1166,140 L1150,113 L1068,161 L1062,162 L1035,117 L1035,113 L1127,59ZM266,13 L253,28 L249,28 L241,0 L235,0 L234,3 L206,19 L219,70 L181,115 L177,115 L155,94 L124,110 L137,169 L114,196 L110,196 L35,118 L0,136 L0,141 L87,225 L86,231 L68,252 L91,271 L108,250 L112,250 L157,295 L196,274 L173,178 L173,171 L178,165 L183,165 L260,237 L297,216 L260,74 L260,66 L288,31ZM143,208 L147,208 L153,228 L152,235 L148,235 L135,222 L135,217ZM226,107 L230,107 L250,174 L249,180 L245,180 L203,139 L205,132Z"/></svg><span class="cupx" aria-hidden="true">CUP</span></h1>
     <p class="sub"><span>THE ROAD TO LEGEND</span></p>
     <p class="tag">FROM AMSTERDAM TO TARIFA</p>
   </div>
