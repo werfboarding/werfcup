@@ -410,7 +410,7 @@ const RASH='#0f8f96', SUIT='#15191b', HARN='#2b3236';
 const CUSTOM = {
  dominic:{head:'swoop', acc:'hero',S:'#eab38e',H:'#9a5a2c',D:'#6e4428',beard:'stubble',W:'#1f4fd6',A:'#d52b1e',R:'#1f4fd6',L:'#1f4fd6',B:'#d52b1e'},
  mirko:  {head:'fringe',acc:'farmer',glasses:1,gl:'#3fe0e0',S:'#f0c3a3',H:'#1e1612',D:'#3a2a20',beard:'mustache',W:'#3a6ea5',A:'#3a6ea5',R:'#c0392b',L:'#3a6ea5',B:'#5a3a1e'},
- alia:   {head:'long', acc:'unicorn', S:'#f0bd9c',H:'#8a3f22',W:RASH,A:HARN,R:SUIT,L:SUIT,B:'#f0bd9c',smile:1},
+ alia:   {head:'long', acc:'persian', S:'#e6b08a',H:'#6a3a1e',W:'#7a2a8a',A:'#5a1a6a',R:'#7a2a8a',L:'#7a2a8a',B:'#c89a30',smile:1},
  evelien:{head:'long',  acc:'dutch',S:'#f3b99a',H:'#c98a4b',W:'#2b5fb8',A:'#2b5fb8',R:'#2b5fb8',L:'#2b5fb8',B:'#e8c070',smile:1},
  simon:  {head:'curly', acc:'wizard',staff:1,S:'#e0a582',H:'#1c1410',D:'#6b5040',beard:'stubble',W:'#4a32a0',A:'#4a32a0',R:'#4a32a0',L:'#4a32a0',B:'#2a1d60'},
  ewout:  {head:'swoop', S:'#f2c6a8',H:'#b5481c',D:'#b5481c',beard:'full',W:'#2a2f38',A:HARN,R:'#2a2f38',L:SUIT,B:'#f2c6a8'},
@@ -511,6 +511,8 @@ function rows(a){
   if(a.acc==='pirate'){r[0]="....KKKKKK....";r[1]="..KKKKKKKKKK..";r[2]=".KKKKJKKKKKKK.";r.unshift(".....KKKK.....");
     put(6,8,'K');put(7,8,'K');put(6,7,'K');put(6,9,'K');put(5,10,'K');
     for(let y=11;y<=15;y++)if(y%2)for(let i=3;i<=10;i++)if(r[y][i]==='W')put(y,i,'X');}
+  if(a.acc==='persian'){put(2,4,'Y');put(2,5,'Y');put(2,6,'X');put(2,7,'Y');put(2,8,'Y');put(2,9,'Y');put(7,2,'Y');put(7,11,'Y');
+    for(let i=3;i<=10;i++)if('WA'.includes(r[11][i]))put(11,i,'Y');for(let y=12;y<=16;y++)if('WAL'.includes(r[y][6]))put(y,6,'Y');put(14,4,'Y');put(14,9,'Y');}
   if(a.acc==='knight'){r[0]="....KKKKKK....";r[1]="...KNNNNNNK...";r[2]="..KNNNNNNNNK..";r[3]="..KNNNNNNNNK..";r[4]="..KKKKKKKKKK..";
     put(5,6,'N');put(5,7,'N');put(6,6,'N');put(6,7,'N');put(12,6,'J');put(12,7,'J');put(13,6,'J');put(13,7,'J');put(12,5,'J');put(12,8,'J');
     for(let y=4;y<=9;y++)put(y,13,'J');put(10,12,'U');put(10,13,'U');put(11,13,'U');
