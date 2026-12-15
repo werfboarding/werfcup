@@ -215,6 +215,9 @@ canvas{image-rendering:pixelated;display:block}
 .pt{font-family:var(--px);font-size:clamp(12px,3.2vw,17px);color:var(--lime);text-align:right;line-height:1.4}
 .pt small{display:block;font-family:var(--vt);font-size:17px;color:var(--dim)}
 .row.void .nm,.row.void .pt{color:#4a5a8a}
+.row.more{display:none}#list.open .row.more{display:grid}
+.vall{display:block;margin:18px auto 0;font-family:var(--px);font-size:12px;background:var(--lime);color:var(--deep);border:3px solid var(--deep);box-shadow:4px 4px 0 #000;padding:14px 18px;min-height:46px;cursor:pointer}
+.vall:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .upd{font-size:19px;color:var(--dim);margin:18px 0 0}
 </style>
 <section class="hs">
@@ -316,7 +319,7 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
 <script>
 {
 // ===== EDIT HERE =====
-const UPDATED = '14 Dec 2026';
+const UPDATED = '15 Dec 2026';
 const MI = {set:50, hit:250, event:125, down:250, first:500, second:300, third:200};
 // end-of-season penalties (applied after 1 Aug 2027): per goal set but not hit, and for no goal set at all
 const PEN = {missed:25, nogoal:125};
@@ -719,7 +722,7 @@ const pod=document.getElementById('pod');
 const list=document.getElementById('list');
 const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]||'th');
 for(let i=0;i<Math.max(10,ranked.length);i++){
-  const p=ranked[i],r=document.createElement('div');r.className='row'+(p?'':' void');
+  const p=ranked[i],r=document.createElement('div');r.className='row'+(p?'':' void')+(i>=10?' more':'');
   r.innerHTML=`<span class="rk">${ord(i+1)}</span>`;r.appendChild(sprite(p?p.av:GHOST));
   let info='press start';
   if(p){const n=nextStop(p.m),med=[['g',p.first],['s',p.second],['b',p.third]].filter(([,v])=>v>0).map(([c,v])=>`<i class="md ${c}"></i>${v}`).join(' ');
@@ -728,6 +731,12 @@ for(let i=0;i<Math.max(10,ranked.length);i++){
   r.insertAdjacentHTML('beforeend',`<div><div class="nm">${p?esc(p.name):'---'}</div><div class="bd">${info}</div></div><span class="pt">${p?String(p.m).padStart(4,'0'):'0000'}<small>km</small></span>`+(p?stats:''));
   list.appendChild(r);
 }
+{const n=ranked.length;
+  if(n>10){const b=document.createElement('button');b.className='vall';b.setAttribute('aria-expanded','false');
+    const lbl=()=>b.textContent=list.classList.contains('open')?'SHOW TOP 10 ▴':`VIEW ALL ${n} RIDERS ▾`;lbl();
+    b.addEventListener('click',()=>{const o=list.classList.toggle('open');b.setAttribute('aria-expanded',o);lbl();
+      if(!o)list.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
+    list.after(b);}}
 document.getElementById('upd').textContent='Last update: '+UPDATED;
 
 // ---- mileage table ----
