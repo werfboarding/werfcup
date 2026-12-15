@@ -69,7 +69,6 @@ canvas{image-rendering:pixelated;display:block}
     <h1 class="logo" aria-label="WERF CUP"><svg class="wm" viewBox="-10 -10 1210 338" aria-hidden="true"><path class="sh" fill-rule="evenodd" transform="translate(16,16)" d="M812,43 L795,43 L781,47 L672,110 L779,297 L811,279 L764,199 L763,193 L811,164 L821,163 L904,223 L909,223 L940,205 L850,141 L850,137 L859,122 L862,109 L862,94 L859,82 L851,67 L842,57 L826,47ZM815,83 L825,98 L825,108 L822,115 L807,127 L748,161 L743,161 L723,128 L722,122 L794,80 L806,79ZM509,32 L384,103 L491,290 L620,216 L605,190 L601,187 L512,239 L505,240 L477,193 L477,189 L552,146 L557,141 L540,113 L462,158 L458,158 L435,121 L434,114 L526,61ZM1110,29 L985,101 L1093,288 L1124,270 L1085,204 L1082,193 L1169,143 L1169,141 L1166,140 L1150,113 L1068,161 L1062,162 L1035,117 L1035,113 L1127,59ZM266,13 L253,28 L249,28 L241,0 L235,0 L234,3 L206,19 L219,70 L181,115 L177,115 L155,94 L124,110 L137,169 L114,196 L110,196 L35,118 L0,136 L0,141 L87,225 L86,231 L68,252 L91,271 L108,250 L112,250 L157,295 L196,274 L173,178 L173,171 L178,165 L183,165 L260,237 L297,216 L260,74 L260,66 L288,31ZM143,208 L147,208 L153,228 L152,235 L148,235 L135,222 L135,217ZM226,107 L230,107 L250,174 L249,180 L245,180 L203,139 L205,132Z"/><path class="fg" fill-rule="evenodd" d="M812,43 L795,43 L781,47 L672,110 L779,297 L811,279 L764,199 L763,193 L811,164 L821,163 L904,223 L909,223 L940,205 L850,141 L850,137 L859,122 L862,109 L862,94 L859,82 L851,67 L842,57 L826,47ZM815,83 L825,98 L825,108 L822,115 L807,127 L748,161 L743,161 L723,128 L722,122 L794,80 L806,79ZM509,32 L384,103 L491,290 L620,216 L605,190 L601,187 L512,239 L505,240 L477,193 L477,189 L552,146 L557,141 L540,113 L462,158 L458,158 L435,121 L434,114 L526,61ZM1110,29 L985,101 L1093,288 L1124,270 L1085,204 L1082,193 L1169,143 L1169,141 L1166,140 L1150,113 L1068,161 L1062,162 L1035,117 L1035,113 L1127,59ZM266,13 L253,28 L249,28 L241,0 L235,0 L234,3 L206,19 L219,70 L181,115 L177,115 L155,94 L124,110 L137,169 L114,196 L110,196 L35,118 L0,136 L0,141 L87,225 L86,231 L68,252 L91,271 L108,250 L112,250 L157,295 L196,274 L173,178 L173,171 L178,165 L183,165 L260,237 L297,216 L260,74 L260,66 L288,31ZM143,208 L147,208 L153,228 L152,235 L148,235 L135,222 L135,217ZM226,107 L230,107 L250,174 L249,180 L245,180 L203,139 L205,132Z"/></svg><span class="cupx" aria-hidden="true">CUP</span></h1>
     <p class="sub"><span>THE ROAD TO LEGEND</span></p>
     <p class="tag">FROM AMSTERDAM TO TARIFA</p>
-    <button class="spage" onclick="sharePage(this)">SHARE THE CUP ▸</button>
   </div>
 <style>
 .howto{padding:34px 0 10px;text-align:left}
@@ -174,6 +173,7 @@ canvas{image-rendering:pixelated;display:block}
       <div class="lay" id="lay"></div>
     </div></div>
     <div class="legend"><span style="--c:var(--lime)">stop reached</span><span style="--c:var(--gold)">finish</span><span style="--c:#78c050">countries on the route</span><span style="--c:#5880e8">sea</span></div>
+    <div class="scup"><button class="shine" id="shcup">✦ SHARE THE CUP ✦</button><p>Invite your crew to join the ride</p></div>
   </div>
 </section>
 
@@ -283,6 +283,13 @@ canvas{image-rendering:pixelated;display:block}
 .prize ol{list-style:none;margin:22px auto 0;padding:0;max-width:440px;display:grid;gap:10px;text-align:left;counter-reset:p}
 .prize li{counter-increment:p;display:flex;align-items:center;gap:14px;font-size:24px;line-height:1.1;background:rgba(16,24,48,.08);border:3px solid var(--deep);padding:8px 12px 8px 8px}
 .prize li::before{content:counter(p);flex:none;display:grid;place-items:center;width:36px;height:36px;font-family:var(--px);font-size:15px;background:var(--deep);color:var(--gold)}
+.scup{text-align:center;margin:26px 0 4px}.scup p{font-size:19px;color:var(--dim);margin:12px 0 0}
+.shine{position:relative;overflow:hidden;font-family:var(--px);font-size:clamp(12px,3.4vw,15px);color:var(--deep);background:linear-gradient(180deg,#fff0a0,var(--gold) 45%,#e0a020);border:4px solid var(--deep);box-shadow:0 0 0 3px var(--gold),6px 6px 0 3px #000,0 0 24px rgba(248,200,56,.55);padding:16px 22px;min-height:54px;cursor:pointer;animation:glow 1.6s ease-in-out infinite}
+.shine::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:sweep 2.4s ease-in-out infinite}
+.shine:focus-visible{outline:3px solid var(--lime);outline-offset:6px}
+@keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--gold),6px 6px 0 3px #000,0 0 38px rgba(248,200,56,.9)}}
+@media (prefers-reduced-motion:reduce){.shine,.shine::after{animation:none}}
 .spage{font-family:var(--px);font-size:11px;background:var(--gold);color:var(--deep);border:3px solid var(--deep);box-shadow:4px 4px 0 #000;padding:11px 14px;min-height:44px;cursor:pointer;margin:16px 6px 0}
 .spage:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 footer .spage{margin:0 6px 16px}
@@ -307,7 +314,7 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
     <p class="gtitle" id="gmt">WAVE RIDER</p>
     <canvas id="gcv" width="240" height="150" tabindex="0" aria-label="Game: tap or press space to jump. Tap twice to clear big waves."></canvas>
     <p class="mhint">Tap to hop, hold to jump higher. Grab the coins. Big wave? Jump twice and loop the kite! Watch out for sharks. The curly guy chasing you? Double jump over him to take him down! Ride far enough to reach Tarifa.</p>
-    <div class="mbtn"><button id="gshare">SHARE STATS</button><button id="gpage">SHARE PAGE</button></div>
+    <div class="mbtn"><button id="gshare">SHARE MY STATS</button></div>
     <div class="mbtn"><button id="gmap">FIND ON MAP</button><button id="gx">CLOSE</button></div>
   </div>
 </div>
@@ -319,7 +326,7 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
     <p class="mhint" id="shhint">Tap SHARE and pick Instagram or WhatsApp. Or save the image and post it as a story.</p>
   </div>
 </div>
-<footer><button class="spage" onclick="sharePage(this)">SHARE THE CUP ▸</button> <a class="ig" href="https://www.instagram.com/kitewerf/" target="_blank" rel="noopener">FOLLOW @KITEWERF ▸</a><span class="px">GAME OVER IS NEVER</span>WĒRF crew · Amsterdam · Wijk aan Zee</footer>
+<footer><a class="ig" href="https://www.instagram.com/kitewerf/" target="_blank" rel="noopener">FOLLOW @KITEWERF ▸</a><span class="px">GAME OVER IS NEVER</span>WĒRF crew · Amsterdam · Wijk aan Zee</footer>
 
 <script>
 {
@@ -931,7 +938,10 @@ const GW=240,GH=150,SEA=118;x.imageSmoothingEnabled=false;
 let raf=0,st=null,rider=null,pname='',onMap=null,lastFocus=null,last=0;
 const SITE='https://cup.werfboarding.com/';
 window.sharePage=async function(btn){
-  const data={title:'WERF CUP – The Road to Legend',text:'WERF CUP: ride, set goals and race from Amsterdam to Tarifa. Who reaches Tarifa first? 🏄',url:SITE};
+  const text="I'm taking part in the WERF CUP 🏄 From Amsterdam to Tarifa, the road to legend. Check it out and join me on the ride!";
+  const data={title:'WERF CUP – The Road to Legend',text,url:SITE};
+  try{const r=await fetch(SITE+'og.png',{mode:'cors'});if(r.ok){const f=new File([await r.blob()],'werf-cup.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:text+' '+SITE,title:data.title});return;}}}catch(e){if(e.name==='AbortError')return;}
   const say=m=>{if(btn){const o=btn.dataset.lbl||btn.textContent;btn.dataset.lbl=o;btn.textContent=m;setTimeout(()=>btn.textContent=o,1800);}};
   try{if(navigator.share){await navigator.share(data);return;}}catch(e){if(e.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(SITE);say('LINK COPIED!');}catch(e){say('cup.werfboarding.com');}
@@ -1086,8 +1096,9 @@ cv.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
 cv.addEventListener('keyup',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter')release();});
 cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='Enter'){e.preventDefault();if(!e.repeat)jump();}});
 document.getElementById('gx').addEventListener('click',closeGame);
+document.getElementById('shcup').addEventListener('click',e=>sharePage(e.currentTarget));
 document.getElementById('gshare').addEventListener('click',()=>{const i=ranked.findIndex(r=>r.name===pname);closeGame();if(i>=0)openShare(i);});
-document.getElementById('gpage').addEventListener('click',e=>sharePage(e.currentTarget));
+
 document.getElementById('gmap').addEventListener('click',()=>{closeGame();if(onMap)onMap();});
 gm.addEventListener('click',e=>{if(e.target===gm)closeGame();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!gm.hidden)closeGame();});
