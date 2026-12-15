@@ -881,12 +881,13 @@ function jump(){
 function release(){if(st&&st.hold){st.hold=0;if(st.vy<-1.3)st.vy=-1.3;}}
 function step(k){
   if(!st.started||st.dead)return;
-  st.t+=k;st.speed=Math.min(3.2,1.5+st.score*.05);
+  st.t+=k;st.speed=Math.min(2.6,1.3+st.score*.025);
   st.vy+=(st.hold&&st.vy<0?.13:.2)*k;st.y+=st.vy*k;if(st.y>=0){st.y=0;st.vy=0;st.jumps=0;}
   if(st.loop>0){st.loop+=k/40;if(st.loop>=2)st.loop=0;}
   st.next-=st.speed*k;
-  if(st.next<=0){const big=st.score>=3&&Math.random()<.3;st.waves.push(big?{x:GW+4,w:46,h:46,big:1}:{x:GW+4,w:24,h:12});
-    st.next=(big?110:70)+Math.random()*90;}
+  if(st.next<=0&&st.sharks.some(s=>s.x>-20))st.next=30;
+  if(st.next<=0){const big=st.score>=5&&Math.random()<.2;st.waves.push(big?{x:GW+4,w:46,h:46,big:1}:{x:GW+4,w:24,h:12});
+    st.next=(big?140:95)+Math.random()*100;}
   st.waves.forEach(w=>w.x-=st.speed*k);
   st.dist+=st.speed*k;
   st.coinNext-=st.speed*k;
@@ -900,7 +901,7 @@ function step(k){
   st.spark=st.spark.filter(s=>(s.t-=k)>0);
   // shark: a fin swims in, then the shark leaps out of the water
   st.sharkCD-=st.speed*k;
-  if(st.sharkCD<=0&&st.score>=10){st.sharks.push({x:GW+10,t:0,leap:0});st.sharkCD=650+Math.random()*600;}
+  if(st.sharkCD<=0&&st.score>=10){if(st.waves.some(w=>w.x+w.w>20)){st.sharkCD=40;}else{st.sharks.push({x:GW+10,t:0,leap:0});st.sharkCD=650+Math.random()*600;st.next=Math.max(st.next,260);}}
   st.sharks.forEach(s=>{s.x-=st.speed*k;if(!s.leap&&s.x<95)s.leap=1;if(s.leap&&s.leap<2){s.t+=k/60;if(s.t>=1)s.leap=2;}});
   // chaser: a curly blond rider sneaks up from behind and overtakes you
   st.chaseCD-=st.speed*k;
@@ -920,7 +921,7 @@ function step(k){
     if(c.x+3>rx&&c.x-3<rx+14&&c.y+3>feet-RH0&&c.y-3<feet+2){st.nc++;st.score++;st.spark.push({x:c.x,y:c.y,t:14});return false;}return true;});
   for(const w of st.waves){
     const h=Math.max(prof(w,rx+3-w.x),prof(w,rx+8-w.x),prof(w,rx+12-w.x));
-    if(h>0&&feet>SEA-h+2){st.dead=true;if(st.score>st.best){st.best=st.score;setBest(pname,st.score);}return;}
+    if(h>0&&feet>SEA-h+4){st.dead=true;if(st.score>st.best){st.best=st.score;setBest(pname,st.score);}return;}
     if(!w.done&&w.x+w.w<rx){w.done=1;st.score+=w.big?3:1;if(w.big){st.msg='KITELOOP! +3';st.msgT=60;}}
   }
   st.waves=st.waves.filter(w=>w.x>-50);if(st.msgT>0)st.msgT-=k;
