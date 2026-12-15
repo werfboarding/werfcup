@@ -299,7 +299,7 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
   <div class="mbox gbox">
     <p class="gtitle" id="gmt">WAVE RIDER</p>
     <canvas id="gcv" width="240" height="150" tabindex="0" aria-label="Game: tap or press space to jump. Tap twice to clear big waves."></canvas>
-    <p class="mhint">Tap to hop, hold to jump higher. Grab the coins. Big wave? Jump twice and loop the kite! Watch out for sharks and the curly guy chasing you. Ride far enough to reach Tarifa.</p>
+    <p class="mhint">Tap to hop, hold to jump higher. Grab the coins. Big wave? Jump twice and loop the kite! Watch out for sharks. The curly guy chasing you? Double jump over him to take him down! Ride far enough to reach Tarifa.</p>
     <div class="mbtn"><button id="gmap">FIND ON MAP</button><button id="gx">CLOSE</button></div>
   </div>
 </div>
@@ -951,7 +951,9 @@ function step(k){
   // chaser: a curly blond rider sneaks up from behind and overtakes you
   st.chaseCD-=st.speed*k;
   if(!st.chaser&&st.chaseCD<=0&&st.score>=8){st.chaser={x:-90,bob:0};st.chaseCD=700+Math.random()*700;}
-  if(st.chaser){st.chaser.x+=.75*k;st.chaser.bob+=k;if(st.chaser.x>GW+20){st.chaser=null;}}
+  if(st.chaser){const c=st.chaser;c.bob+=k;
+    if(c.crash){c.crash+=k;c.x+=(st.speed*-.3)*k;if(c.crash>70)st.chaser=null;}
+    else{c.x+=.45*k;c.lift=Math.max(0,...st.waves.map(w=>prof(w,c.x+6-w.x)));if(c.x>GW+20)st.chaser=null;}}
   st.clouds.forEach(c=>{c[0]-=st.speed*.15*k;if(c[0]<-30)c[0]=GW+20;});
   const rx=40,feet=SEA+st.y,RH0=rider?rider.height:18;
   const hitBox=(ax,ay,aw,ah)=>ax<rx+12&&ax+aw>rx+2&&ay<feet-2&&ay+ah>feet-RH0+3;
@@ -960,8 +962,10 @@ function step(k){
     if(s.leap===1&&hitBox(s.x-7,sy-4,14,8)){die();return;}
     if(!s.done&&s.leap===2){s.done=1;st.score+=2;st.msg='SHARK DODGED! +2';st.msgT=60;}}
   st.sharks=st.sharks.filter(s=>s.x>-30);
-  if(st.chaser){const c=st.chaser;if(hitBox(c.x,SEA-16,12,16)){die();return;}
-    if(!c.done&&c.x>rx+16){c.done=1;st.score+=2;st.msg='ESCAPED! +2';st.msgT=60;}}
+  if(st.chaser&&!st.chaser.crash){const c=st.chaser,cy=SEA-(c.lift||0);
+    if(st.jumps===2&&Math.abs(c.x-rx)<14&&feet<cy-12){c.crash=1;st.score+=5;st.msg='TAKEDOWN! +5';st.msgT=70;st.spark.push({x:c.x+6,y:cy-10,t:14});}
+    else if(hitBox(c.x+2,cy-14,8,14)){die();return;}
+    else if(!c.done&&c.x>rx+16){c.done=1;st.score+=2;st.msg='ESCAPED! +2';st.msgT=60;}}
   st.coins=st.coins.filter(c=>{if(c.x<-8)return false;
     if(c.x+3>rx&&c.x-3<rx+14&&c.y+3>feet-RH0&&c.y-3<feet+2){st.nc++;st.score++;st.spark.push({x:c.x,y:c.y,t:14});return false;}return true;});
   for(const w of st.waves){
@@ -1017,9 +1021,14 @@ function draw(){
     x.fillStyle='#8898b0';x.fillRect(-2,-8,4,4);x.fillRect(8,-6,3,4);x.fillRect(8,2,3,4);x.fillStyle='#101830';x.fillRect(-7,-2,2,2);
     x.fillStyle='#d04848';x.fillRect(-9,1,5,2);x.fillStyle='#f8f8f8';x.fillRect(-9,1,1,1);x.fillRect(-7,1,1,1);x.fillRect(-8,2,1,1);x.fillRect(-6,2,1,1);x.restore();});
   // chaser
-  if(st.chaser){const c=st.chaser,X=Math.round(c.x),Y=SEA-18+Math.round(Math.sin(c.bob/6));
+  if(st.chaser){const c=st.chaser,X=Math.round(c.x),Y=SEA-18-Math.round(c.lift||0)+Math.round(Math.sin(c.bob/6));
     if(X<-14){if(((st.t/8)|0)%2){px('!',8,SEA-24,'#f85858',10);px('<',4,SEA-10,'#f85858',8);}}
-    else{const kx=X+30,ky=Y-34;x.strokeStyle='rgba(16,24,48,.7)';x.beginPath();x.moveTo(X+11,Y+11);x.lineTo(kx-4,ky);x.moveTo(X+11,Y+11);x.lineTo(kx+4,ky);x.stroke();
+    else if(c.crash){const p=Math.min(1,c.crash/50);x.save();x.translate(X+7,Y+10+p*16);x.rotate(p*4);x.globalAlpha=1-p*.7;
+      x.drawImage(CHASER,-7,-10);x.restore();x.globalAlpha=1;
+      x.fillStyle='#101830';x.fillRect(X+18,SEA-14+p*10,16,4);x.fillStyle='#a070e0';x.fillRect(X+19,SEA-13+p*10,14,2);
+      x.fillStyle='#f8f8f8';for(let i=0;i<5;i++)x.fillRect(X-2+i*4,SEA-2-((c.crash+i*7)%12)/3,2,2);
+      if(c.crash<50)px('SPLASH!',Math.max(30,X+8),SEA-30,'#f8f8f8',6,'center');}
+    else{const kx=X+26,ky=Y-20;x.strokeStyle='rgba(16,24,48,.7)';x.beginPath();x.moveTo(X+11,Y+11);x.lineTo(kx-4,ky);x.moveTo(X+11,Y+11);x.lineTo(kx+4,ky);x.stroke();
       x.fillStyle='#101830';x.fillRect(kx-9,ky-3,18,5);x.fillStyle='#a070e0';x.fillRect(kx-8,ky-2,16,3);
       x.drawImage(CHASER,X,Y+18-CHASER.height);x.fillStyle='#101830';x.fillRect(X-3,Y+18,20,3);x.fillStyle='#f85858';x.fillRect(X-2,Y+18,18,1);}}
   // rider + kite
