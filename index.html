@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WĒRF CUP – The Road to Legend</title>
+<meta name="description" content="The WĒRF kite club season: ride events, set goals, win podiums and race from Amsterdam to Tarifa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WĒRF CUP">
+<meta property="og:title" content="WĒRF CUP – The Road to Legend">
+<meta property="og:description" content="Ride, set goals, win podiums and race from Amsterdam to Tarifa. Who becomes WĒRF Rider of the Year?">
+<meta property="og:url" content="https://cup.werfboarding.com/">
+<meta property="og:image" content="https://cup.werfboarding.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04201f">
+<meta name="claude:search" content="An arcade-style season leaderboard for a kitesurf club. Riders earn km for goals, events and podiums and travel across a pixel-art map of Western Europe from Amsterdam past kite spots to Tarifa. Pixel rider sprites, a podium, a high-score list, a season countdown and a km table, styled like a retro arcade cabinet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04201f;--deep:#021312;--teal:#0aa39a;--lime:#b6ff3b;--blue:#2b63ff;--ink:#e9fff6;--dim:#7fbfb6;--red:#ff4f5a;--gold:#ffd23a;--px:"Press Start 2P",monospace;--vt:"VT323",monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:22px/1.2 var(--vt);overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);z-index:9}
+h1,h2,.px{font-family:var(--px);font-weight:400}
+h2{font-size:clamp(13px,3.2vw,18px);color:var(--lime);margin:0 0 18px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+canvas{image-rendering:pixelated;display:block}
+@keyframes bob{50%{transform:translateY(-12%)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;background:var(--bg);border-bottom:6px solid var(--deep);padding:40px 0 34px;text-align:center;overflow:hidden}
+.hero>*:not(.ht){position:relative}
+.hero .ht{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.logo{font-family:var(--px);font-size:clamp(30px,10.5vw,72px);color:var(--ink);margin:0;line-height:1.1;letter-spacing:.02em;text-shadow:.09em .09em 0 var(--teal);white-space:nowrap}
+.sub{display:flex;align-items:center;gap:clamp(10px,3vw,22px);font-family:var(--px);font-size:clamp(9px,2.5vw,18px);color:var(--lime);letter-spacing:.28em;margin:26px 0 14px;line-height:1.6}
+.sub span{flex:0 1 auto;padding-left:.28em}
+.sub::before,.sub::after{content:"";flex:1 1 0;min-width:18px;height:10px;border-top:3px solid var(--teal);border-bottom:3px solid var(--teal)}
+.tag{font-family:var(--vt);font-size:clamp(17px,5.2vw,34px);letter-spacing:.08em;text-wrap:balance;color:var(--dim);margin:0}
+.roster{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin-left:auto;margin-right:auto;margin-top:22px;padding:0 8px}
+.ptitle{color:var(--lime);text-align:center;margin:22px 0 0}
+.ptip{font-size:19px;color:var(--dim);text-align:center;margin:4px 0 0}
+.roster figure{margin:0;text-align:center;padding:8px 4px 6px;border:3px solid var(--teal);background:rgba(2,19,18,.72);box-shadow:4px 4px 0 var(--deep);width:clamp(74px,20.5vw,100px)}
+.roster canvas{width:clamp(36px,10vw,60px);height:auto;margin:0 auto;animation:bob 1s steps(2) infinite}
+.roster figure:nth-child(even) canvas{animation-delay:.5s}
+.roster figure[role=button]{cursor:pointer;transition:transform .1s}
+.roster figure[role=button]:hover{border-color:var(--lime);transform:translateY(-2px)}
+.roster figure:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.roster figcaption{font-family:var(--px);font-size:8px;overflow-wrap:anywhere;line-height:1.4;color:var(--ink);margin-top:8px}
+.host{position:relative;display:flex;flex-direction:column;align-items:center;margin:26px auto 4px}
+.host canvas{width:clamp(110px,30vw,170px);height:auto;animation:bob .7s steps(2) infinite;filter:drop-shadow(4px 4px 0 var(--deep))}
+.bubble{position:relative;font-family:var(--px);font-size:clamp(10px,2.8vw,14px);line-height:1.4;background:var(--ink);color:var(--deep);border:3px solid var(--deep);padding:8px 12px;margin-bottom:12px;box-shadow:4px 4px 0 var(--deep)}
+.bubble::after{content:"";position:absolute;left:58%;top:100%;border:9px solid transparent;border-top-color:var(--deep)}
+.hname{font-family:var(--px);font-size:10px;color:var(--deep);background:var(--lime);padding:4px 8px;border:2px solid var(--deep);margin-top:8px}
+.ground{height:22px;background:repeating-linear-gradient(90deg,var(--blue) 0 16px,#2453d6 16px 32px);border-top:4px solid var(--deep);margin-top:8px}
+</style>
+<header class="hero" id="hero">
+  <canvas class="ht" id="ht" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1 class="logo">WĒRF CUP</h1>
+    <p class="sub"><span>THE ROAD TO LEGEND</span></p>
+    <p class="tag">FROM AMSTERDAM TO TARIFA</p>
+  </div>
+<style>
+.howto{padding:34px 0 10px;text-align:left}
+.howto .wrap{position:relative}
+.howto h2{text-align:center;margin:0;color:var(--lime)}
+.hr{display:block;width:min(100%,320px);height:6px;margin:12px auto 22px;background:repeating-linear-gradient(90deg,var(--lime) 0 12px,transparent 12px 18px);box-shadow:0 4px 0 var(--deep)}
+.prof{display:flex;justify-content:center;margin-bottom:-4px}
+.prof canvas{width:clamp(96px,26vw,140px);height:auto;animation:bob .9s steps(2) infinite;filter:drop-shadow(4px 4px 0 var(--deep))}
+.dlg{position:relative;max-width:640px;margin:0 auto;background:#f8f8f0;color:#283038;border:4px solid #283038;border-radius:12px;box-shadow:inset 0 0 0 3px #f8f8f0,inset 0 0 0 7px var(--teal),6px 6px 0 var(--deep);padding:22px 24px 26px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.dlg:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.dlg p{font-family:var(--px);font-size:clamp(11px,3vw,15px);line-height:2.1;margin:0;min-height:6.3em}
+.dlg p em{font-style:normal;color:#d0383f}
+.dlg .arw{position:absolute;right:20px;bottom:12px;font-size:16px;color:#d0383f;animation:blink .6s steps(1) infinite}
+.dlg .pg{position:absolute;left:24px;bottom:10px;font-size:17px;color:#7a8288}
+.dlg.typing .arw{visibility:hidden}
+.howto .tap{text-align:center;font-size:19px;color:var(--ink);text-shadow:2px 2px 0 var(--deep);margin:14px 0 0}
+</style>
+<div class="howto" id="howto">
+  <div class="wrap">
+    <div class="prof" id="tito2"></div>
+    <div class="dlg" id="dlg" role="button" tabindex="0" aria-label="Rules, tap to continue"><p id="dtext" aria-live="polite"></p><span class="pg" id="dpg"></span><span class="arw" aria-hidden="true">▼</span></div>
+    <p class="tap">Tap the box to continue.</p>
+  </div>
+</div>
+  <h2 class="ptitle">PLAYERS</h2>
+  <p class="ptip">Tap a player to find them on the map.</p>
+  <div class="roster" id="roster"></div>
+</header>
+
+<style>
+.clock{background:var(--deep);padding:18px 0}
+.clock .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.days{font-family:var(--px);font-size:clamp(18px,5vw,28px);color:var(--lime)}
+.bar{flex:1 1 220px;height:22px;border:3px solid var(--teal);background:#011;position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--lime) 0 10px,#8fd12c 10px 12px)}
+.clock small{font-size:20px;color:var(--dim)}
+</style>
+<section class="clock">
+  <div class="wrap">
+    <div><div class="days" id="days"></div><small>days left in the season</small></div>
+    <div class="bar" aria-label="Season progress"><i id="prog"></i></div>
+  </div>
+</section>
+
+<style>
+.map{padding:34px 0 30px}
+.map p{margin:0 0 16px;max-width:60ch}
+.board{position:relative;isolation:isolate;max-width:640px;margin:0 auto;border:4px solid var(--teal);box-shadow:0 0 0 4px var(--deep),8px 8px 0 4px #000;overflow:auto;aspect-ratio:var(--ar);background:#0b1f4d;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab}
+.zoom{position:relative;width:calc(100% * var(--z,1));overflow:hidden}
+.zoom canvas{width:100%;height:auto}
+.zoom #hi{position:absolute;inset:0;width:100%;height:100%;display:none}
+.z4 #hi{display:block}
+.find{display:flex;gap:8px;max-width:640px;margin:0 auto 8px}
+.find input{flex:1;font:20px var(--vt);height:44px;padding:0 12px;background:var(--deep);color:var(--ink);border:3px solid var(--teal)}
+.find input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.find button{font-family:var(--px);font-size:13px;min-width:64px;height:44px;background:var(--lime);color:var(--deep);border:3px solid var(--deep);cursor:pointer}
+.found{max-width:640px;margin:0 auto 12px;min-height:1.2em;color:var(--lime);font-size:20px}
+.tok .tag{display:none;position:absolute;left:0;bottom:calc(100% + 30px);transform:translateX(-50%);white-space:nowrap;font-family:var(--px);font-weight:400;font-size:11px;background:var(--gold);color:var(--deep);padding:5px 7px;border:2px solid var(--deep);z-index:3}
+.tok .tag::after{content:"▼";position:absolute;left:50%;top:100%;transform:translateX(-50%);color:var(--gold);font-size:14px;animation:blink .6s steps(1) infinite}
+.tok.hl{z-index:5}.tok.hl .tag{display:block}
+.tok.hl canvas{width:clamp(26px,6.5vw,38px);filter:drop-shadow(2px 0 0 var(--gold)) drop-shadow(-2px 0 0 var(--gold)) drop-shadow(0 2px 0 var(--gold)) drop-shadow(0 -2px 0 var(--gold))}
+.board.dim .tok:not(.hl){opacity:.35}
+.row.hl{background:#0d3b38;outline:2px solid var(--gold)}
+.ctl{display:flex;gap:8px;align-items:center;justify-content:center;max-width:640px;margin:0 auto 12px}
+.ctl button{font-family:var(--px);font-size:14px;min-width:44px;height:44px;padding:0 12px;background:var(--deep);color:var(--lime);border:3px solid var(--teal);cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ctl button:disabled{opacity:.35}
+.ctl span{font-family:var(--px);font-size:12px;min-width:3em;text-align:center}
+.stop.minor i{left:-4px;top:-4px;width:8px;height:8px;border-width:2px}
+.stop.minor b{display:none}.z2 .stop.minor b,.z4 .stop.minor b{display:block}
+.z4 .stop b{font-size:15px}
+.lay{position:absolute;inset:0}
+.stop{position:absolute;width:0;height:0}
+.stop i{position:absolute;left:-6px;top:-6px;width:12px;height:12px;background:var(--deep);border:3px solid var(--lime)}
+.stop.fin i{left:-9px;top:-9px;width:18px;height:18px;background:var(--gold);border-color:var(--deep)}
+.stop.hit i{background:var(--lime)}
+.stop b{position:absolute;white-space:nowrap;font-weight:400;font-size:clamp(13px,3.3vw,19px);line-height:1;background:var(--deep);color:var(--ink);padding:2px 5px;border:2px solid var(--teal);top:-11px}
+.stop b em{font-style:normal;color:var(--lime)}
+.stop.l b{right:14px}.stop.r b{left:14px}
+.stop.d b{top:12px}.stop.u b{top:-40px}
+.tok{position:absolute;width:0;height:0}
+.tok canvas{position:absolute;width:clamp(18px,4.6vw,28px);height:auto;left:0;bottom:0;transform:translateX(-50%);animation:bob .9s steps(2) infinite;filter:drop-shadow(2px 2px 0 #000)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:19px;color:var(--dim);margin:14px auto 0;max-width:640px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<section class="map">
+  <div class="wrap">
+    <h2>THE ROUTE</h2>
+    <p>Km take you down the coast, spot by spot, from Amsterdam to Tarifa. Zoom in to see who is ahead.</p>
+    <div class="ctl"><button id="zout" aria-label="Zoom out">−</button><span id="zl">1x</span><button id="zin" aria-label="Zoom in">+</button><button id="zfind">ALL</button></div>
+    <form class="find" id="find" autocomplete="off"><input id="q" type="search" list="names" placeholder="Find a rider" aria-label="Find a rider"><datalist id="names"></datalist><button>GO</button></form>
+    <p class="found" id="found" aria-live="polite"></p>
+    <div class="fshare"><button class="shr big" id="fshr" hidden>SHARE CARD ▸</button></div>
+    <div class="board" id="board"><div class="zoom" id="zoom">
+      <canvas id="eu"></canvas><canvas id="hi"></canvas>
+      <div class="lay" id="lay"></div>
+    </div></div>
+    <div class="legend"><span style="--c:var(--lime)">stop reached</span><span style="--c:var(--gold)">finish</span><span style="--c:#0aa39a">countries on the route</span><span style="--c:#0b1f4d">sea</span></div>
+  </div>
+</section>
+
+<style>
+.podium{padding:10px 0 0;border-top:6px solid var(--teal);background:var(--bg)}
+.podium .wrap{padding-top:30px}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;text-align:center}
+.pod canvas{width:min(70%,84px);height:auto;margin:0 auto 6px}
+.pod .p1 canvas{animation:bob .8s steps(2) infinite}
+.pname{font-family:var(--px);font-size:clamp(9px,2.4vw,13px);line-height:1.5;margin:0 0 4px;overflow-wrap:anywhere}
+.ppts{font-size:24px;color:var(--lime);margin:0 0 8px}
+.block{font-family:var(--px);color:var(--deep);border:4px solid var(--deep);border-bottom:0;display:grid;place-items:center;font-size:clamp(18px,5vw,30px)}
+.p1 .block{height:130px;background:var(--lime)}
+.p2 .block{height:95px;background:var(--teal)}
+.p3 .block{height:70px;background:var(--blue);color:var(--ink)}
+.empty .pname{color:var(--dim);animation:blink 1.2s steps(1) infinite}
+</style>
+<section class="podium">
+  <div class="wrap">
+    <h2>TOP RIDERS</h2>
+    <div class="pod" id="pod"></div>
+  </div>
+</section>
+
+<style>
+.hs{background:var(--deep);padding:36px 0 40px;border-top:6px solid var(--teal)}
+.row{display:grid;grid-template-columns:3.2em 40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 10px;border-bottom:2px dashed #0d3b38}
+.row:nth-child(1) .rk{color:var(--lime)}.row:nth-child(2) .rk{color:var(--teal)}.row:nth-child(3) .rk{color:#7fa0ff}
+.rk{font-family:var(--px);font-size:13px;color:var(--dim)}
+.row canvas{width:40px;height:auto}
+.nm{font-family:var(--px);font-size:clamp(10px,2.6vw,13px);line-height:1.5;overflow-wrap:anywhere}
+.bd{font-size:19px;color:var(--dim)}
+.st{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:17px;line-height:1.1;margin-top:-2px}
+.st span{background:#062a28;border:2px solid #0d3b38;padding:2px 7px;color:var(--dim)}
+.st span{white-space:nowrap}
+.st b{font-weight:400;color:var(--ink)}
+.nx{display:block;font-size:18px;color:var(--dim)}
+.md{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:0;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
+.md.g{background:var(--gold)}.md.s{background:#cfd8dc}.md.b{background:#d0814a}
+.pt{font-family:var(--px);font-size:clamp(12px,3.2vw,17px);color:var(--lime);text-align:right;line-height:1.4}
+.pt small{display:block;font-family:var(--vt);font-size:17px;color:var(--dim)}
+.row.void .nm,.row.void .pt{color:#2f5f5a}
+.upd{font-size:19px;color:var(--dim);margin:18px 0 0}
+</style>
+<section class="hs">
+  <div class="wrap">
+    <h2>HIGH SCORES</h2>
+    <div id="list"></div>
+    <p class="upd" id="upd"></p>
+  </div>
+</section>
+
+
+<style>
+.rules{padding:40px 0}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+.sc{border:3px solid var(--teal);background:#062a28;align-self:start}
+.sc[open]{border-color:var(--lime)}
+.sc summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;list-style:none;min-height:44px}
+.sc summary::-webkit-details-marker{display:none}
+.sc summary span::after{content:" ▸";color:var(--teal)}
+.sc[open] summary span::after{content:" ▾";color:var(--lime)}
+.sc summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sc.neg b{color:var(--red)}
+.sc b{font-family:var(--px);font-weight:400;font-size:14px;color:var(--lime);white-space:nowrap}
+.sc span{font-size:23px}
+.sc div{padding:0 14px 14px;font-size:20px;line-height:1.25;color:var(--dim)}
+.sc div a{color:var(--gold)}
+.hint{font-size:19px;color:var(--dim);margin:0 0 12px}
+.rules p{font-size:22px;max-width:62ch;margin:18px 0 0}
+</style>
+<section class="rules">
+  <div class="wrap">
+    <h2>KM TABLE</h2>
+    <p class="hint">Tap a line to see how it works.</p>
+    <div class="score" id="score"></div>
+    <p>Km stack all season. The first rider to reach Tarifa is WĒRF Rider of the Year. If nobody gets there by 1 August 2027, the rider with the most km wins. A tie goes to the rider with more events. Penalties for missed goals are taken off at the end of the season.</p>
+  </div>
+</section>
+
+<style>
+.shr{font-family:var(--px);font-size:10px;background:var(--lime);color:var(--deep);border:2px solid var(--deep);padding:5px 8px;cursor:pointer;min-height:32px}
+.shr:focus-visible,.modal button:focus-visible,.modal a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.shr.big{font-size:12px;padding:10px 14px;min-height:44px}
+.fshare{max-width:640px;margin:-4px auto 12px;text-align:center}
+.modal{position:fixed;inset:0;z-index:1000;background:rgba(1,10,10,.96);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{width:min(100%,430px);max-height:100%;overflow:auto;text-align:center}
+.mbox img{display:block;width:100%;height:auto;border:4px solid var(--teal);box-shadow:6px 6px 0 #000;background:var(--bg);min-height:120px}
+.mbtn{display:flex;gap:8px;margin-top:14px}
+.mbtn>*{flex:1;font-family:var(--px);font-size:12px;min-height:46px;display:grid;place-items:center;border:3px solid var(--deep);cursor:pointer;text-decoration:none}
+#shgo{background:var(--lime);color:var(--deep)}
+.mbtn>[hidden]{display:none}#shsave{background:var(--teal);color:var(--deep)}#shx{background:var(--deep);color:var(--ink);border-color:var(--teal)}
+.mhint{font-size:19px;color:var(--dim);margin:10px 0 0}
+.prize{background:var(--lime);color:var(--deep);padding:36px 0;border-top:6px solid var(--deep)}
+.prize .wrap{text-align:center}
+.prize h2{color:var(--deep)}
+.prize canvas{width:clamp(150px,44vw,230px);height:auto;margin:0 auto;background:radial-gradient(circle at 50% 45%,rgba(255,250,215,.9) 0 22%,rgba(255,250,215,0) 60%);filter:drop-shadow(5px 5px 0 rgba(2,19,18,.35))}
+.prize ol{list-style:none;margin:22px auto 0;padding:0;max-width:440px;display:grid;gap:10px;text-align:left;counter-reset:p}
+.prize li{counter-increment:p;display:flex;align-items:center;gap:14px;font-size:24px;line-height:1.1;background:rgba(2,19,18,.08);border:3px solid var(--deep);padding:8px 12px 8px 8px}
+.prize li::before{content:counter(p);flex:none;display:grid;place-items:center;width:36px;height:36px;font-family:var(--px);font-size:15px;background:var(--deep);color:var(--gold)}
+a.ig{display:inline-block;font-family:var(--px);font-size:12px;background:var(--lime);color:var(--deep);text-decoration:none;padding:12px 16px;border:3px solid var(--deep);box-shadow:4px 4px 0 #000;margin:0 0 16px}
+.mbox a.ig{margin:14px 0 0}
+footer{background:var(--deep);text-align:center;padding:22px 16px 30px;font-size:19px;color:var(--dim)}
+footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line-height:1.6}
+</style>
+<section class="prize">
+  <div class="wrap">
+    <h2>THE PRIZE</h2>
+    <canvas id="cup" width="26" height="24" role="img" aria-label="Shining trophy"></canvas>
+    <ol>
+      <li>The title WĒRF Rider of the Year</li>
+      <li>A special prize</li>
+      <li>All the honours of the club</li>
+    </ol>
+  </div>
+</section>
+<div class="modal" id="shm" hidden role="dialog" aria-modal="true" aria-label="Share card">
+  <div class="mbox">
+    <img id="shimg" alt="">
+    <div class="mbtn"><button id="shgo">SHARE</button><button id="shsave" hidden>SAVE</button><button id="shx">CLOSE</button></div>
+    <a class="ig" href="https://www.instagram.com/kitewerf/" target="_blank" rel="noopener">FOLLOW @KITEWERF ▸</a>
+    <p class="mhint" id="shhint">Tap SHARE and pick Instagram or WhatsApp. Or save the image and post it as a story.</p>
+  </div>
+</div>
+<footer><a class="ig" href="https://www.instagram.com/kitewerf/" target="_blank" rel="noopener">FOLLOW @KITEWERF ▸</a><span class="px">GAME OVER IS NEVER</span>WĒRF crew · Amsterdam · Wijk aan Zee</footer>
+
+<script>
+{
+// ===== EDIT HERE =====
+const UPDATED = '14 Dec 2026';
+const MI = {set:50, hit:250, event:125, down:250, first:500, second:300, third:200};
+// end-of-season penalties (applied after 1 Aug 2027): per goal set but not hit, and for no goal set at all
+const PEN = {missed:25, nogoal:125};
+// streak multiplier: events in a row (events, classes, TRYBE, downwinders). From the 3rd in a row the event counts x1.5, from the 5th x2.
+// add streaks:[3,2] to a player = one run of 3 events in a row and one run of 2
+const STREAK = [{from:3, x:1.5}, {from:5, x:2}];
+// stops are on the coastal route; mi = km from Amsterdam. major stops show their label at every zoom.
+// label side: l/r = left/right of the dot, u/d = up/down
+const STOPS = [
+  {name:"Amsterdam", mi:0, lat:52.37, lon:4.90, major:1, side:'r d'},
+  {name:"Wijk aan Zee", mi:15, lat:52.49, lon:4.59, major:1, side:'l u'},
+  {name:"Scheveningen", mi:45, lat:52.11, lon:4.27, major:0, side:'l'},
+  {name:"Brouwersdam", mi:75, lat:51.76, lon:3.85, major:1, side:'l'},
+  {name:"Knokke", mi:115, lat:51.35, lon:3.27, major:0, side:'u'},
+  {name:"Wissant", mi:190, lat:50.88, lon:1.66, major:1, side:'l d'},
+  {name:"Berck", mi:225, lat:50.41, lon:1.56, major:0, side:'l'},
+  {name:"Ouistreham", mi:345, lat:49.29, lon:-0.25, major:0, side:'u'},
+  {name:"Saint-Malo", mi:520, lat:48.65, lon:-2.02, major:0, side:'u'},
+  {name:"La Torche", mi:710, lat:47.84, lon:-4.35, major:1, side:'l'},
+  {name:"Quiberon", mi:775, lat:47.48, lon:-3.12, major:0, side:'l'},
+  {name:"Île de Ré", mi:900, lat:46.20, lon:-1.45, major:0, side:'l'},
+  {name:"Lacanau", mi:985, lat:45.00, lon:-1.20, major:0, side:'l'},
+  {name:"Hossegor", mi:1075, lat:43.66, lon:-1.44, major:1, side:'r'},
+  {name:"Somo", mi:1200, lat:43.45, lon:-3.73, major:0, side:'u'},
+  {name:"Razo", mi:1455, lat:43.29, lon:-8.70, major:0, side:'u'},
+  {name:"Viana do Castelo", mi:1580, lat:41.69, lon:-8.85, major:0, side:'l'},
+  {name:"Lagoa de Óbidos", mi:1745, lat:39.41, lon:-9.22, major:0, side:'l'},
+  {name:"Guincho", mi:1795, lat:38.73, lon:-9.47, major:1, side:'r'},
+  {name:"Lagos", mi:1940, lat:37.10, lon:-8.67, major:0, side:'d'},
+  {name:"Tarifa", mi:2150, lat:36.01, lon:-5.60, major:1, side:'r'}
+];
+const PLAYERS = [
+  // set = goals declared, hit = goals reached, event = events ridden, down = downwinders ridden, first/second/third = podiums
+  {name:'Dominic S', avatar:'dominic', set:0, hit:0, event:1, first:1, second:0, third:0},
+  {name:'Mirko',   avatar:'mirko',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Alia',    avatar:'alia',    set:1, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Evelien', avatar:'evelien', set:0, hit:0, event:1, first:1, second:0, third:0},
+  {name:'Simon',   avatar:'simon',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Ewout',   avatar:'ewout',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Kay',     avatar:'kay',     set:2, hit:0, event:1, first:0, second:0, third:1},
+  {name:'Jitske',  avatar:'jitske',  set:0, hit:0, event:1, first:1, second:0, third:0},
+  {name:'Wander',  avatar:'wander',  set:3, hit:0, event:2, first:0, second:0, third:0},
+  {name:'Marc',    avatar:'marc',    set:0, hit:0, event:2, first:0, second:0, third:0},
+  {name:'Marco',   avatar:'marco',   set:0, hit:0, event:2, first:0, second:0, third:1},
+  {name:'Zsombor', avatar:'zsombor', set:0, hit:0, event:2, first:0, second:0, third:0},
+  {name:'Pavel',   avatar:'pavel',   set:0, hit:0, event:1, first:0, second:1, third:0},
+  {name:'Roy',     avatar:'roy',     set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Jasper',  avatar:'jasper',  set:0, hit:0, event:2, first:0, second:0, third:0},
+  {name:'Giovanni', avatar:'giovannone', set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Jan',     avatar:'jan',     set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Camille', avatar:'camille', set:0, hit:0, event:1, first:1, second:0, third:0},
+  {name:'Samuel',  avatar:'samuel',  set:0, hit:0, event:1, first:1, second:0, third:0},
+  {name:'Lukas',   avatar:'lukas',   set:0, hit:0, event:2, first:0, second:1, third:0},
+  {name:'Loi',     avatar:'loi',     set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Elizabete', avatar:'elizabete', set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Aleksey', avatar:'aleksey', set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Timur',   avatar:'timur',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Marthe',  avatar:'marthe',  set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Dominic D', avatar:'dominicd', set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'James',   avatar:'james',   set:3, hit:1, event:1, first:0, second:0, third:1},
+  {name:'Frank',   avatar:'frank',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Rob',     avatar:'rob',     set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Rebecca', avatar:'rebecca', set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Wieke',   avatar:'wieke',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Jorge',   avatar:'jorge',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Wiktor',  avatar:'wiktor',  set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Steph',   avatar:'steph',   set:0, hit:0, event:1, first:0, second:0, third:0},
+  {name:'Saïd',    avatar:'said',    set:0, hit:0, event:1, first:0, second:0, third:0},
+];
+// =====================
+
+const MAP = {"W":240,"H":280,"LON0":-11,"LON1":13,"LAT0":35,"LAT1":54.6,"names":["Vatican","Jersey","Guernsey","Isle of Man","United Kingdom","Tunisia","Switzerland","Spain","San Marino","Portugal","Netherlands","Morocco","Monaco","Luxembourg","Liechtenstein","Italy","Ireland","Germany","France","Czechia","Belgium","Austria","Andorra","Algeria"],"route":["Netherlands","Belgium","France","Spain","Portugal"],"rows":["............................QQQQEEEEEEEEEEEEEEEEEEEEEEE...................EEEEEEEEEEEEEEEEEEEEEEEEEEE..................................................................................................RRRRRRRRRRR..............................","............................QQEEEEEEEEEEEEEEEEEEEEEEE.E...................EEEEEEEEEEEEEEEEEEEEEEEEEEEEE.................................................................................................RRRRRRRRR...........RR..................","..........................QQQEEEEEEEEEEEEEEEEEEEEEEEEE....................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...............................................................................................RRRRRRRRRRRRR.........RR.............R...","........................QQQQQEEEEEEEEEEQEEEEEEEEEEEEE............D.........EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...........................................................................................RRRRRRRRRRRRRRRRRRR....................RRRRR","........................QQQQQQEEEEEEEEQQQEEEEEEEEEEEEE...........D..........EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..........................................................................................RRRRRRRRRRRRRRRRRRRRR.RR..............RRRRRR","............QQQQQ...Q...QQQQQQQEEEEEEEQQQEEEEEEEEEEEEE..........DDD.........EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................................................................................RRRRRRRRRRRRRRRRRRRRRR............RRRRRRR",".........QQQQQQQQQ.QQQQQQQQQQQQEEEEEEEQQQQEEEEEEEEEE...........DDD...........EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................................................................................RRRRRRRRRRRRRRRRRRRRR............RRRRRRRR","..........QQQQQQQQQQQQQQQQQQQQQQQQEEEQQQQQQQEEEEEEE............DDD............EE.EEEEEEEEEEEEEEEEEEEEEEEEEEE...........................................................................................RRRRRRRRRRRRRRRRRRRRR..........RRRRRRRRRR","...........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQEEEEEEEE...........DDD................EEEEEEEEEEEEEEEEEEEEEEEEEEEE..........................................................................................RRRRRRRRRRRRRRRRRRRR........RRRRRRRRRRRRR","............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.................................EEEEEEEEEEEEEEEEEEEEEEEEEEE...........................................................................................RRRRRRRRRRRRRRRRRRR........RRRRRRRRRRRRRR","........QQ.QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ..................................EEEEEEEEEEEEEEEEEEEEEEEEEEE...........................................................................................RRRRRRRRRRRRRRRRRRRRRRR...RRRRRRRRRRRRRRR","...........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.................................EEEEEEEEEEEEEEEEEEEEEEEEEEEE............................................................................................RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEE.......................................................................................R......RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEE.......................................................................................RRRRRRR.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.....................................................................................RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ................................EEEEEEEEEEEEEEEEEEEEEEEEEEE.EEE..........................................................................RRRRR.....RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ................................EEEEEEEEEEEEEEEEEEEEEEEEEEEE..........................................................................RRRRRRRRR....RRRRRRRRRR.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ..............................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE........................................................................RRRRRRRRRR..R.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ..............................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.......................................................................RRRRRRRRRR..RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ...............................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE........................................................KK............RRRRRRRRRR.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ................EE...........EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..................................................KK......KKKKKKKKK..RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........QQ.QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ...............EEEE.......EE..E.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE......................................................KKKKKKKKKKKKK.RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ...............EEEEE..EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....................................................KKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","....................QQQQQQQQQQQQQQQQQQQQQQQQQQQQQ................EEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...................................................KKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","....................QQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.................E.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................................K.....KKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".................QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................................KK.....KKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................................K....KKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ...............EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE......E...........................................KKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ..............EEEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....EEEEEEEE..................................KKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ..............EE....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..EEEEEEEEEEE................................KKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ....................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...............................KKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.....................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..............................KKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".............QQQQQQ...QQQQQQQQQQQQQQQQQQQQQQQQQQ.....................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................KKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","............Q......QQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.....................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................KKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ......................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................KKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.......................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................KKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ......................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............................KKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.......................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................KKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","............QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ......................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................KKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".......QQQ.QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ....................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................KKKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","......QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ.Q........................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................KKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........QQQQQQQQQQQQQQQQQQQQQQQQQ............................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...........................KKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..........QQQQQQQQQQQQQQQQQQQQQQQQ............................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...........................KKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","........QQQQQQQQQQQQQQQQQQQQQQQQQQ.........................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...........................KKKKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".......QQQQQQQQQQQQQQQQQQQQQQQQ...........................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................KKKKKKKKKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","......QQQQQQQQQQQQQQQQQQQQ..QQQ...........................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...........................KKKKKKKKKKKKKKKKKKKKKRKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".......QQQQ.QQQQQQQQQQQQQQQ...............................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...........................KKKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........QQQQQQQQQQQQQQQQ...............................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE................................KKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..........QQQQQQQQQQQQQQQ..................................EEEE....EEEEEEEEEEEEEEEEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE............................KKK.KKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".........Q....QQQQQQQQ..............................................EEEEEEEEEEEEEEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.................................KKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","............QQQQQQQQQ...................................................EEEEEEEEEE.EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..........................KKKK..KKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","............QQ...........................................................EEEEEE....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..............................KKKKK..KKKKKKKKKKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..........................................................................EEEE....EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...............................KKKKKKKUUKUKKUKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".................................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.........................KKKK...K.UKUUUUUUUKKKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.................UUUKKKKKKKKUUUUUUUUUUKKKKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE...............UUUUUKUUUKKKUUUUUUUUUUUUUUKKKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","....................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..............UUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","....................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.............SUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE..........SSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE........SSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.EEEEEEEEEEEEEEEEEEE...........SSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE....EEEEEE..EEEEEE............SSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUKKKRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................................................................EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE.EE............................SSSSSSSSSSSSUUSSUUUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...............................................................EEEEEEEEEEEEEEE.....EEEEEEE.....EEEE...........................SSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............................................................EEEEEEEEEEEEEE........EE..EE......EE............................SSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",".............................................................EEEEEEEEEEEEEE...................................................SSSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","............................................................EEEEEEEEEEEEEEE...................................................SSSSSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........................................................EEEEEEEEEEEEEEEE...................................................SSSSSSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..........................................................EEEEEEEEE..EEEEE....................................................SSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTT",".........................................................EEEEEE.......EEEE....................................................SSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTTT","........................................................EEEEE...........E.....................................................SSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTRTTTTTTT","......................................................EEEEEE.................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUUUUUUUUUUUURRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTTTTT",".....................................................EEEEEE.................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUSSUUUUUUUUUUNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTTTTT",".........................................................EE................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUSUUUUUUUUUUNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTTTT","..........................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUSSUUUUUUUUUUNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTTT",".......................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUNNNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTT","....................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUNNNNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTT","..................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUUUNNNNNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTTT","................................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUUNNNNNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTTT","...........................................................................................SSSSSS...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUUUNNNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTT","...........................................................................................SSSSSS..............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUUUUNNNNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTTT","............................................................................................SSSSSS.............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSUSSNNNNNNRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTT","....................................................................................C.......SSSSSS................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSNNSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTTT",".............................................................................................SSSSSS............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTTT",".............................................................................................SSSSSSSSSSSSS....SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRTT","..............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","........................................................................................BB....SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........................................................................SSSS...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..........................................................................SSSSSS...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","....................................................................SSSSSSSSSSSSS...............SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................................................................SSSSSSSSSSSSSSSSSS...SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...............................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...............................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..............................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","..................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRV","..................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRVV","................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRVV","................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRVV","..................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRV","..................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","........................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR","...........................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRRGGRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRV","...............................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRGGGGGRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRVVRRRRRR","................................................................................S..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSRRRRRRRRRGGGGGGGGRRRRRRRRRRRRRRRRRRRRRRRRRRRVVVVVVVVRR","..................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGRRVVRRRRRVVVRRRRRRRRRVVVVVVVVVVVVRR","......................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGSSGGGGGGGGGGGGGGGGGGGGGGVVVVRRRRVVVVVRRRRRVVVVVVVVVVVVVVVV",".....................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGVVVVVRRRVVVVVVRVVVVVVVVVVVVVVVVVVV",".....................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGVVVVVVRVVVVVVVVVVVVVVVVVVVVVVVVVVV",".........................................................................................S.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV","........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGOVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV","........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGOVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV","..........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGOVVVVVVVVVVVVVVVVVVVVVVVVVPVVVVVVVV","..........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGVVVVVVVVVVVVVVVVPVVPPPVVVVVVVVV",".........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGVVVVGVVVVVVVPPPPPPPPPPPVVVVVVVV",".........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGVGGGVVVVVVPPPPPPPPPPPVVVVVVVV","..........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGPPPPVVPPPPPPPPPPPPPVVVVVVV","..........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGPPPPPPPPPPPPPPPPPPPPVVVVVV","...........................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGPPPPPPPPPPPPPPPPPPPPPPVVVV","............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGPGGPPPPPPPPPPPPPPPPPPPPPPPPPP","............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","..............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGPGGGGGGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","...............................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGSSSSSGGGGGGGGGGGGGGGPGGGGGGGGGPPGGGGGGPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","...................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGSSSSSSGGGGGGGGGGGGGGPPGGGGGGGGGPPGGPPPGPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","...................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGSSSSSGGGGGGGGGGGGGPPPPGGGGGGGPPPPPPPPGPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","...................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGSSSSSSSGGGGGGGGGGGGGPPPPPGGGGGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","...................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGGGPPPPPPGGGGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","................................................................................................S..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGGGGGGGPPPPPPPPGGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","................................................................................................SS.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSGGGGGPGGGPPPPPPPPPGGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP",".................................................................................................S.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPGPPPPPPPPPPPPPPPPPGPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","...................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","..................................................................................................S.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP","....................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.",".....................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP..","...................................................................................................S..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.P.....","...................................................................................................SS..SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......","..................................................................................................SSSS.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP........","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP........","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.....","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......","...................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......","..................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......",".................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......",".................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPPPP..PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......",".................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPPP......PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.......",".................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPPPPP.........PPPPPPPPPPPPPPPPPPPPPPPPPPPPPP......",".................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPPPPPPPP...........PPPPPPPPPPPPPPPPPPPPPPPPPPPPP......",".................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPP..............PPPPPPPPPPPPPPPPPPPPPPPPPPPP.....",".................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPP.................PPPPPPPPPPPPPPPPPPPPPPPPPPP....","................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPP....................PPPPPPPPPPPPPPPPPPPPPPPIPP...","................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPPPP.....................PPPPPPPPPPPPPPPPPPPPPPIPPPP.","................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSPPPP........................PPPPPPPPPPPPPPPPPPPPPPPPPPP","................................................................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS............................PPPPPPPPPPPPPPPPPPPPPPPPPPP","..............................HHHHHH............................................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..............................PPPPPPPPPPPPPPPPPPPPPPPPPPP","............................HHHHHHHHH.............HH...........................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS................................PPPPPPPPPPPPPPPPPPPPPPPPPPP","...........................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..SSSSSSSSSSSSSSSSSSSSSSSSSSSSS.................................PPPPPPPPPPPPPPPPPPPPPPPPPPP","...........................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........HHHHH...................SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.....SSSSSSSSSSSSSSSSSSSSSSSSSS...................................PPPPPPPPPPPPPPPPPPPPPPPPPP","...........................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..HHHH........SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS.........SSS..SSSSSSSSSSSSSSSSS....................................PPPPPPPPPPPPPPPPPPPPPPPPPP",".....................H..HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..HHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..................SSSSSSSSSSSSSS......................................PPPPPPPPPPPPPPPPPPPPPPPPP","....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS....................SSSSSSSSSSSS.......................................PPPPPPPPPPPPPPPPPPPPPPPPP","..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS........................SSSSSSSS........................................PPPPPPPPPPPPPPPPPPPPPPPPP","..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..........................SSSS...........................................PPPPPPPPPPPPPPPPPPPPPPPPP","..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..........................................................................PPPPPPPPPPPPPPPPPPPPPPPPP","..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS..............................................................SS..........PPPPPPPPPPPPPPPPPPPPPPPPP","..................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS...............................................................SS............PPPPPPPPPPPPPPPPPPPPPPP","....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSHSSSSSSSSSSHHSSSSSSSSSSSSSSSSSSSSS...............................................................SS.......PP....PPPPPPPPPPPPPPPPPPPPPP","....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSHHHHHSSSSSSSSSSSSSSSSSSSS..............................................................SS......P.......PPPPPPPPPPPPPPPPPPPPP","....................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSSSSSSSSSSSSSSSSS............................................................SSSS...............PPPPPPPPPPPPPPPPPPPP","......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHWWWSSSSSSSSSSSSSS.........................................................SSSSSSS................PPPPPPPPPPPPPPPPPPP","......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHWWWSSSSSSSSSSSSSS........................................................SSSSSSSS.................PPPPPPPPPPPPPPPPPP","......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHWWHHHSSSSSSSSSSHHS.......................................................SSSSSSSS.................PPPPPPPPPPPPPPPPPP","......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHSHHHSSSHHHHH......................................................SSSSSSSSS....................PPPPPPPPPPPPPPP","......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................................................SSSSSSSS.....................PPPPPPPPPPPPPP","......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................................................SSSSSSSSSS.....................PPPPPPPPPPPPP","......................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................................................SSSSSSSSSS.....................PPPPPPPPPPPPP",".....................HHHHJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................................................SSSSSSSS.......................PPPPPPPPPPPP",".....................HHJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................................................SSSSSSSS.........................PPPPPPPPPP",".....................HJJJJJJHHHHHHHHHHJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................................................SSSSSSSS...........................PPPPPPPPP",".....................JJJJJJJHHJJJJHHHJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................................................SSSSSSS............................PPPPPPPP",".....................JJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................................SSSSSSS............................PPPPPPPP","......................JJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................................SSSSS.............................PPPPPPP","......................JJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................................SSSSS...............................PPPPPP","......................JJJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................................................SSSSS................................PPPPP","......................JJJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................................SSS.................................PPPP","......................JJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................................................S.....................................P",".......................JJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................................................................................",".......................JJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................................................................................................",".......................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................................................PP....................................",".......................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..............................................................................PPPPP...................................",".......................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................................................................P......PPPPPPP..................................",".......................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................................................................PPPPPPPP..................................",".......................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........................................................................P...PPPPPPPPPP..................................",".......................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........................................................................PPPPPPPPPPPPPPP.................................",".......................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.........................................................................PPPPPPPPPPPPPPP.................................",".......................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........................................................................PPPPPPPPPPPPPPPP................................","......................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............................................................................PPPPPPPPPPPPPPP................................","......................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................................................................PPPPPPPPPPPPPP................................","......................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................................................................PPPPPPPPPPPPPP................................","......................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................................................................PPPPPPPPPPPPP.................................",".....................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................................................................................PPPPPPPPPPP..................................",".....................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................................................PPPPPPPPPPPP.................................","......................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................................................PPPPPPPPPPPP.................................",".....................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................HHHH..........................................PPPPPPPPPPPPP.................................",".....................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................H.......HHHH.........................................PPPPPPPPPPPPP.................................","....................JJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..............................HHH.........HH..........................................PPPPPPPPPPPP.................................","....................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................HHHHH.....................................................PPPPPPPPPPPP.................................","...................JJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................HHHHHHHHH..................................................PPPPPPPPPPPP.................................","...................JJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..........................HHHHHHHHHH...................................................PPPPPPPPPPPP.................................","...................JJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...........................HHHHHHHHHH...................................................PPPPPPPPPPP..................................","..................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..............................HHHHHH...................................................PPPPPPPPPPPP..................................",".................JJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................HHHHH...................................................PPPPPPPPPPPP..................................","................JJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................................HH....................................................PPPPPPPPPPPP..................................","................JJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................................................................................PPPPPPPPPPPP..................................","................JJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................................................................................PPPPPP...PPP..................................","................JJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................H.....................................................................PPPPP........................................","................JJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............HHH....................................................................PPPPPP........................................","................JJJJJJJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............HHH.......................................................................PPPP........................................","...............JJJJ.JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.............H....................................................................................................................","...............JJJJ.JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................................................................................................................","...............JJJ.JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............H...................................................................................................................","..................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................................................................................................................................","..................JJJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................................................................................................","..................JJ...JJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................................................................................................................",".....................JJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH......................................................................................................................................","......................JJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................................................................................................................................","......................JJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.......................................................................................................................................","......................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH........................................................................................................................................","......................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................................................................................................................PP..",".....................JJJJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....................................................................................................................................PPPPP",".....................JJJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH....................................................................................................................................PPPPP","......................JJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................................................................................................................PPPPP","......................JJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................................................................................................................PPPPP","......................JJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................................................................................................................PPPPP","......................JJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.....................................................................................................................................PPPP","......................JJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH................................................................................................................................................","......................JJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................................................................................................................................................","......................JJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................................................................................................................................................",".....................JJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.................................................................................................................FF................................",".....................JJJJJJJJJJJJJJJHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...............................................................................................................FFFFF.FFF............................",".....................JJJJJJJJJJJJJJ.......HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH............................................................................................................FFFFFFFFFFFF............................","....................J........JJJJ..........HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH...................................................................................X.......XX...............FFFFFFFFFFFFF........F...................",".............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................................................................................XXXX.....XXXX............FFFFFFFFFFFFFF......FFF...................",".............................................HH.HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH..................................................................................XXXXXXXXXXXXXXXX...XXXXXFFFFFFFFFFFFFFFFF....FFFF...................","...............................................HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH.HHH.........................................................XXXXXXXXXXXXXX.........XXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFF..FFFFF.........P..........","..............................................HHHHHHHHHHHHHHHHHHHHHHHH...HHHH....HH........................................................XXXXXXXXXXXXXXXXXXXXXX.....XXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFF....................","..............................................HHHHHHHHHHHHHHHHHHH........................................................................XXXXXXXXXXXXXXXXXXXXXXXXX..XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFF.....................","...............................................HHHHHHHHHHHHHHHHH...................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFF.....................","...............................................HHHHHHHHHHHHHH.............................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFF......................","................................................HHHHHHHHHH.............................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFF........................","................................................HHHHHHHHH............................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFF.........................",".................................................HHHHHHHH..........................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFF.........................","..................................................HHHHHHH........................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFF.........................","....................................................HHH.........................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFF.........................","...............................................................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFF.........................","...............................................................................................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFF........................",".......................................................LL.................................................X...XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFF........................","...................................................LLLLLL...............................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFF......................","..................................................LLLLLLL............................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFF.....................","..................................................LLLLLLL...........................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF....................","..................................................LLLLLLLL........................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF....................",".................................................LLLLLLLLLL......................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF....................",".................................................LLLLLLLLLLL.....................................XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF....................",".................................................LLLLLLLLLLLLL.................LL..............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF...................","................................................LLLLLLLLLLLLLLLL.....LLLLLLLLLLLL.............XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF...................","................................................LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL.........XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF....................","................................................LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXFFFFFFFFFFFFFFFFFFFFFFFFFFF...................."]};
+const ROUTE = [[52.37,4.9,0],[52.46,4.6,15],[52.49,4.59,15],[52.11,4.27,45],[51.98,4.05,60],[51.76,3.85,75],[51.55,3.43,100],[51.35,3.27,115],[51.06,2.37,160],[50.97,1.85,180],[50.88,1.66,190],[50.41,1.56,225],[49.93,1.08,265],[49.71,0.2,305],[49.45,0.1,325],[49.29,-0.25,345],[49.4,-1.1,385],[49.7,-1.26,405],[49.72,-1.94,435],[49.2,-1.62,475],[48.83,-1.62,500],[48.65,-2.02,520],[48.8,-3.0,570],[48.72,-3.98,615],[48.6,-4.6,640],[48.33,-4.77,660],[48.1,-4.4,685],[48.02,-4.55,695],[47.84,-4.35,710],[47.85,-3.92,730],[47.7,-3.4,755],[47.48,-3.12,775],[47.25,-2.45,810],[47.0,-2.3,830],[46.5,-1.8,870],[46.2,-1.45,900],[45.9,-1.3,920],[45.62,-1.2,940],[45.0,-1.2,985],[44.6,-1.25,1010],[43.66,-1.44,1075],[43.48,-1.56,1090],[43.33,-1.98,1115],[43.42,-2.9,1160],[43.45,-3.73,1200],[43.55,-5.66,1300],[43.57,-7.04,1370],[43.4,-8.3,1435],[43.29,-8.7,1455],[42.9,-9.27,1495],[42.24,-8.88,1545],[41.69,-8.85,1580],[41.15,-8.68,1620],[40.15,-8.87,1690],[39.6,-9.07,1730],[39.41,-9.22,1745],[38.8,-9.48,1790],[38.73,-9.47,1795],[38.45,-9.1,1820],[37.95,-8.87,1860],[37.02,-8.99,1925],[37.1,-8.67,1940],[37.0,-7.93,1985],[37.15,-7.0,2035],[36.75,-6.43,2075],[36.53,-6.31,2095],[36.2,-6.03,2120],[36.01,-5.6,2150]];
+const HI = {"W":720,"H":841,"rle":["85.12Q68E58.79E295.34R89.","84.12Q69E57.82E293.33R90.","84.10Q71E57.84E292.32R90.","83.8Q69E2.4E56.86E291.30R33.1R57.","83.6Q71E3.3E57.86E290.29R33.4R55.","82.5Q73E3.3E57.87E289.28R34.6R53.","80.6Q75E3.2E57.88E288.27R1.8R25.8R52.","77.9Q75E4.1E57.89E285.38R27.6R39.4R9.","75.11Q74E64.89E283.40R4.1R22.5R38.9R5.","74.12Q74E64.90E279.43R1.6R21.1R40.14R1.","73.14Q31E2Q40E36.3D26.89E275.56R59.16R","72.16Q29E5Q39E34.4D27.89E274.57R13.1R43.17R","72.17Q27E7Q40E31.5D27.90E273.59R9.4R41.18R","72.18Q25E8Q40E31.5D28.90E272.61R4.7R40.19R","72.19Q24E9Q38E31.6D28.90E272.72R39.20R","38.12Q23.19Q22E10Q38E31.7D28.90E271.3R3.67R38.20R","36.16Q7.3Q11.20Q22E9Q38E30.8D29.90E277.66R37.21R","29.24Q5.10Q5.21Q21E9Q36E31.9D29.91E277.65R35.23R","28.26Q4.13Q3.20Q21E10Q32E33.9D31.91E276.64R35.24R","27.28Q2.37Q20E12Q29E34.9D33.91E275.64R34.25R","27.70Q16E14Q27E35.9D34.90E275.64R33.26R","27.3Q1.69Q12E18Q24E34.10D35.90E274.63R34.26R","27.1Q3.70Q10E20Q23E34.9D36.6E5.81E272.62R32.29R","32.70Q9E19Q23E35.8D38.4E7.81E271.61R26.36R","32.77Q1E20Q23E35.7D50.82E270.60R25.38R","32.98Q22E35.7D50.83E270.59R25.39R","32.1Q1.96Q10E4Q8E35.6D51.82E271.58R25.40R","34.96Q8E6Q2.4E41.1D52.81E272.57R25.41R","35.110Q99.80E273.58R23.42R","34.111Q99.80E273.58R22.43R","24.2Q8.107Q1.2Q100.80E273.59R6.1R13.44R","23.8Q3.106Q103.81E273.69R9.45R","25.6Q3.106Q103.82E273.71R5.46R","28.3Q2.107Q102.83E273.122R","29.2Q2.107Q101.84E274.121R","30.2Q1.107Q99.87E275.119R","33.4Q2.101Q99.87E281.113R","33.1Q9.98Q98.88E261.2R18.112R","42.100Q97.88E261.6R9.4R3.110R","42.100Q97.89E259.21R2.110R","43.99Q97.89E259.23R1.109R","40.103Q96.90E257.25R1.108R","37.106Q96.90E257.25R2.107R","35.108Q97.90E256.26R1.107R","33.110Q99.78E2.9E255.27R1.106R","33.110Q99.70E11.8E254.28R2.105R","33.111Q97.80E3.7E225.11R18.29R2.104R","33.111Q96.82E4.6E216.23R14.30R1.104R","33.111Q96.83E4.5E214.25R14.31R1.103R","34.110Q95.86E7.1E213.26R13.31R2.102R","37.108Q94.87E205.2K12.28R13.31R1.102R","34.111Q93.89E203.3K11.29R6.2R5.32R2.100R","31.115Q92.90E216.30R5.3R4.34R2.98R","27.119Q92.91E214.32R4.4R3.134R","27.119Q92.92E213.32R4.5R2.134R","27.119Q92.93E212.31R4.7R1.134R","28.118Q92.94E183.3K24.32R4.7R1.134R","28.118Q93.94E172.1K36.31R5.142R","28.118Q93.95E166.6K36.32R4.142R","27.119Q94.95E159.3K30.8K7.178R","27.119Q50.5E36.1E2.96E154.4K26.16K6.178R","36.110Q48.7E34.4E2.95E150.5K19.27K5.178R","35.111Q47.9E33.5E2.95E169.31K5.178R","34.112Q47.10E33.5E1.96E166.34K5.177R","34.112Q47.11E23.4E5.5E3.94E164.37K5.176R","42.104Q47.12E20.8E3.6E5.91E162.40K5.175R","42.104Q47.15E7.19E3.7E1.94E141.2K17.44K3.174R","43.103Q47.15E5.23E1.102E140.2K16.49K174R","43.104Q47.13E4.128E139.1K16.51K174R","59.88Q47.11E3.132E154.52K174R","61.86Q48.9E2.134E153.53K174R","62.85Q48.8E2.135E153.53K174R","61.87Q49.5E2.136E136.1K16.53K174R","59.89Q50.2E3.138E134.2K15.54K174R","56.92Q54.138E134.3K15.54K174R","52.96Q53.139E133.4K14.55K174R","51.98Q51.139E133.5K14.55K174R","50.99Q51.139E133.5K12.57K174R","50.99Q50.139E134.4K12.58K174R","49.100Q50.138E134.4K12.59K174R","48.101Q49.138E136.2K11.61K174R","48.101Q48.138E149.62K174R","47.102Q46.139E17.1E131.63K174R","46.103Q45.139E13.12E1.3E119.64K175R","47.102Q44.139E13.21E107.1K5.66K175R","48.101Q43.14E1.125E13.24E103.4K1.67K176R","48.100Q43.8E8.125E12.27E101.72K176R","48.100Q42.7E10.127E9.30E98.72K177R","47.101Q42.5E12.128E8.31E97.72K177R","46.101Q43.4E13.129E6.33E96.72K177R","46.100Q44.2E15.131E2.36E94.72K178R","45.101Q61.170E93.72K178R","44.102Q62.171E91.72K178R","43.102Q63.172E90.72K178R","42.17Q2.84Q63.172E90.71K179R","41.18Q3.83Q64.172E88.72K179R","40.18Q7.79Q65.172E88.72K179R","39.18Q9.78Q64.174E87.72K179R","38.18Q7.81Q64.174E87.72K179R","37.5Q4.8Q6.84Q64.174E87.63K188R","35.5Q17.87Q64.174E86.63K189R","34.4Q15.91Q64.174E86.63K189R","47.97Q64.174E86.64K188R","42.102Q65.173E86.63K189R","40.103Q67.172E86.63K189R","39.104Q67.172E86.63K189R","38.104Q67.173E85.64K189R","37.105Q66.174E85.65K188R","36.105Q67.174E85.67K186R","34.106Q68.174E85.73K180R","33.107Q67.175E84.74K180R","34.105Q68.174E85.75K179R","34.104Q69.174E85.75K179R","35.101Q70.175E84.76K179R","35.102Q69.174E85.76K179R","35.103Q67.175E84.77K179R","35.104Q65.176E84.77K179R","23.6Q7.103Q64.176E84.78K179R","22.9Q4.105Q62.177E84.77K180R","21.100Q1.17Q61.179E83.78K180R","19.101Q2.4Q4.7Q62.180E83.77K181R","19.101Q2.3Q72.182E82.77K182R","18.102Q3.1Q71.183E82.77K183R","18.95Q1.4Q75.185E81.77K184R","33.74Q84.187E81.76K185R","32.73Q84.188E81.75K187R","32.72Q83.190E80.75K188R","30.73Q82.191E80.75K189R","28.75Q81.191E81.75K189R","26.76Q79.193E80.78K188R","25.77Q76.195E80.80K187R","23.77Q76.195E81.82K186R","22.75Q78.192E2.1E82.82K186R","22.72Q80.193E84.82K187R","21.72Q81.194E83.82K187R","20.73Q80.195E82.81K189R","19.60Q3.10Q80.196E82.78K192R","19.21Q1.38Q4.8Q83.194E82.63K5R8K194R","19.18Q2.41Q4.5Q85.194E81.62K9R2K198R","20.14Q3.43Q5.1Q89.192E82.60K211R","23.8Q5.44Q95.183E3.4E84.59K212R","26.2Q7.45Q95.181E94.58K212R","34.46Q95.179E97.58K211R","32.47Q96.17E7.154E89.7K3.57K211R","31.47Q98.14E10.55E1.98E87.9K2.58K210R","30.45Q102.12E12.53E1.102E84.3K1.6K2.58K209R","29.10Q5.30Q105.8E18.48E2.102E89.6K2.57K209R","28.6Q9.29Q109.4E22.44E3.104E89.5K2.58K208R","27.5Q9.27Q137.45E3.105E90.1K6.58K207R","27.3Q9.28Q137.45E3.105E98.58K207R","38.28Q138.7E2.35E3.106E79.8K7.62K207R","38.25Q141.3E8.31E5.105E79.12K5.62K206R","37.22Q157.26E8.105E79.14K5.61K206R","36.10Q1.9Q162.22E9.103E82.16K5.60K205R","36.6Q8.3Q166.19E10.98E89.16K6.58K205R","35.4Q181.17E10.97E92.16K6.14K1U43K204R","221.15E10.102E89.17K3.7K1U6K3U42K204R","222.13E10.104E92.21K4U4K4U6K2U34K204R","223.11E10.105E94.4K5.10K6U1K6U4K3U34K204R","227.5E11.107E104.8K20U34K204R","243.109E79.9K9.3K4.6K21U32K205R","242.115E4.11E56.3U14K2.9K4U2K21U32K205R","241.131E54.5U25K27U32K205R","241.131E52.7U25K28U30K206R","240.132E50.9U24K30U29K206R","240.132E48.12U5K3U13K34U6K2U18K207R","239.133E46.14U3K7U10K44U17K207R","238.134E45.26U7K46U16K208R","210.15E11.136E43.30U3K49U15K208R","205.167E41.86U13K208R","204.168E40.90U12K206R","204.167E39.94U10K206R","203.166E39.97U8K207R","203.164E40.98U7K208R","202.163E40.1S99U6K209R","202.161E40.3S98U5K211R","202.159E38.7S98U4K212R","201.160E34.12S96U3K214R","198.162E30.17S96U3K214R","195.165E27.20S95U5K213R","194.165E26.23S94U7K211R","194.165E25.24S94U8K210R","194.159E29.26S94U9K209R","194.157E30.27S93U10K209R","194.94E1.61E30.28S92U11K209R","193.96E2.56E32.30S90U12K209R","193.96E8.47E35.30S90U12K209R","193.97E10.42E36.32S90U10K210R","193.95E14.11E16.12E37.33S89U10K210R","192.94E18.4E26.5E39.34S10U1S78U9K210R","191.94E5.3E85.35S7U4S82U4K210R","191.88E9.8E81.37S4U7S85U210R","190.49E7.23E16.12E80.49S86U208R","189.47E12.22E14.14E79.49S87U207R","188.45E17.20E13.1E1.11E81.50S87U206R","187.43E22.19E15.9E82.50S87U206R","186.42E25.5E5.8E17.7E82.50S88U205R","185.42E29.1E11.1E21.4E83.50S90U203R","184.42E151.51S89U203R","184.42E151.51S88U204R","183.42E152.51S87U205R","181.44E152.52S86U205R","180.45E152.57S82U204R","179.46E152.61S81U201R","179.45E153.62S81U200R","178.46E153.62S81U199R1T","177.47E153.62S81U192R5T2R1T","176.48E153.62S81U186R14T","176.27E3.17E154.63S81U184R15T","175.22E10.16E154.63S81U183R16T","174.19E16.14E154.63S2U8S71U182R17T","173.17E21.11E155.75S68U173R1T8R18T","172.16E25.8E156.76S66U174R2T6R19T","171.15E28.6E157.77S63U176R3T5R19T","170.15E30.5E157.78S61U177R4T3R20T","167.16E193.79S60U179R3T3R20T","163.19E193.80S60U179R4T1R21T","162.19E194.79S60U181R25T","161.19E194.80S55U2N3U181R25T","161.18E195.80S19U3S32U5N1U182R24T","160.18E195.82S17U4S31U6N183R24T","160.5E4.9E194.84S15U4S31U7N183R24T","161.2E8.6E194.85S15U4S31U7N184R23T","172.5E193.86S14U5S30U8N185R22T","173.2E194.86S15U5S30U8N186R21T","368.86S16U4S30U10N187R19T","366.88S14U6S30U10N188R18T","364.91S12U7S30U10N189R17T","361.113S29U12N189R16T","359.116S27U14N189R15T","356.119S27U15N188R15T","352.123S27U15N188R15T","348.127S27U16N187R15T","346.130S26U18N184R16T","345.131S26U20N182R16T","343.133S26U23N178R17T","341.140S22U22N178R17T","340.142S22U21N177R18T","338.145S21U21N177R18T","336.149S20U20N177R18T","285.6S44.152S18U19N179R17T","274.18S43.154S17U17N181R16T","274.18S43.154S17U16N183R15T","274.18S42.157S15U16N183R15T","274.18S42.157S14U16N185R14T","274.18S42.158S13U16N186R13T","275.17S41.160S12U16N186R13T","275.18S41.160S6U4S17N186R13T","275.18S41.161S2U7S16N188R12T","253.2C21.17S42.172S7N3S3N188R12T","251.3C22.18S44.4S1.165S5N6S1N189R11T","251.3C22.18S48.168S1N12S186R11T","277.18S44.185S186R10T","277.18S40.191S185R9T","278.25S30.193S186R8T","278.29S25.195S186R7T","279.38S13.197S187R6T","279.42S7.199S191R2T","280.248S191R1T","280.249S191R","263.5B13.248S191R","263.6B13.248S190R","263.7B12.249S189R","263.7B13.248S4R4S181R","283.249S2R6S180R","283.257S11R3S166R","283.258S1R2S4R7S165R","283.272S165R","283.274S163R","283.277S160R","283.282S155R","283.287S150R","283.289S148R","283.291S146R","283.291S146R","283.291S146R","283.291S146R","283.291S146R","283.290S147R","232.1S50.290S147R","227.9S47.289S148R","225.14S44.288S149R","224.17S43.286S150R","222.19S43.285S151R","220.22S43.284S151R","208.1S8.26S42.283S152R","204.39S29.2S12.281S153R","201.43S28.3S13.278S154R","197.48S11.12S3.4S10.280S155R","194.52S9.14S1.295S155R","192.55S6.16S1.295S155R","191.57S4.312S156R","189.60S1.314S156R","188.376S156R","188.376S156R","188.375S157R","187.376S157R","187.376S157R","187.376S157R","188.375S157R","188.374S158R","200.362S158R","202.360S158R","202.360S158R","193.368S159R","193.368S159R","194.366S160R","197.363S158R2V","198.361S158R3V","200.359S156R5V","200.358S156R6V","199.359S156R6V","196.362S155R7V","191.367S155R7V","190.368S155R7V","190.368S156R6V","192.366S156R6V","194.364S157R5V","196.362S158R4V","197.361S159R3V","198.360S159R3V","198.360S160R2V","199.359S161R1V","199.358S162R1V","200.7S4.346S162R1V","201.3S12.341S162R1V","219.337S162R2V","222.334S162R2V","225.331S28R5G128R3V","226.330S27R7G127R3V","231.325S27R9G1R2G101R2V22R","236.320S26R14G100R5V19R","236.320S26R14G3R7G90R7V6R2V9R","237.319S31R21G88R8V2R7V7R","239.6S2.310S28R24G86R19V6R","248.310S17R7G1R28G75R28V6R","247.310S4G10R41G10R1V57R33V7R","246.309S59G7R4V52R37V6R","246.308S61G1R3V1R7V16R9V24R39V5R","256.298S63G12V14R13V18R43V3R","257.284S4G8S65G13V12R14V15R46V2R","257.283S5G8S66G12V11R15V14R49V","256.282S8G5S68G13V10R16V12R50V","256.282S80G14V10R17V6R55V","255.282S81G14V10R78V","254.283S81G17V6R79V","255.285S77G19V4R80V","255.285S77G19V4R80V","256.12S3.268S77G20V2R82V","273.266S77G104V","267.6S2.263S78G104V","266.9S1.261S78G1O104V","265.271S79G2O103V","265.271S79G2O103V","264.271S80G2O103V","265.269S80G4O102V","266.267S81G4O102V","268.264S82G4O102V","268.263S84G3O76V2P24V","269.261S90G71V5P24V","269.261S93G65V7P25V","269.260S96G61V8P26V","268.259S99G14V1G32V21P26V","268.257S101G13V4G23V28P26V","268.255S103G13V4G21V31P25V","267.256S105G10V5G20V32P25V","267.256S106G8V7G19V33P24V","267.256S109G4V8G18V35P23V","268.255S120G7P12V36P22V","268.255S120G9P9V37P22V","268.255S120G9P9V38P21V","269.253S121G11P6V39P21V","270.252S120G58P20V","271.250S121G59P19V","272.248S122G59P19V","272.247S123G61P17V","273.245S124G64P14V","273.243S127G69P8V","274.241S120G1P7G73P4V","274.241S118G4P6G77P","275.239S118G6P5G77P","276.238S118G8P3G77P","276.237S119G88P","277.236S118G89P","279.234S95G5P18G89P","280.232S96G5P18G89P","282.230S14G2S53G2P25G5P19G88P","284.228S9G12S46G4P25G5P20G87P","285.228S7G13S46G4P25G6P19G87P","287.227S5G14S45G5P25G6P12G1P6G87P","289.224S4G16S44G6P25G7P8G6P4G87P","294.219S4G16S43G7P25G7P6G8P5G86P","296.217S4G17S40G9P25G9P2G11P4G86P","296.217S5G16S39G10P24G23P4G86P","296.216S6G16S39G11P23G24P3G86P","296.214S7G17S39G11P22G114P","296.213S7G18S39G12P21G114P","296.213S6G18S41G12P19G115P","296.213S4G20S41G13P17G116P","296.238S39G15P15G117P","296.239S37G17P13G118P","296.240S36G21P9G118P","296.240S35G24P6G119P","288.1S7.241S33G24P7G119P","288.2S7.241S32G24P6G120P","289.3S5.242S30G24P7G120P","289.3S5.243S16G1P10G27P6G120P","290.3S4.243S14G6P6G29P5G120P","290.4S3.244S11G11P1G32P5G119P","291.4S2.243S2P6G49P4G119P","292.2S3.242S58P4G119P","293.1S3.240S60P4G119P","293.1S4.238S62P1G121P","298.236S186P","298.236S186P","294.3S2.235S186P","294.240S186P","294.240S186P","295.240S185P","296.240S184P","297.240S183P","298.240S181P1.","300.238S179P3.","301.238S176P5.","303.236S175P6.","304.236S164P2.6P8.","297.2S6.235S162P3.4P11.","297.3S6.235S159P4.3P13.","297.5S4.236S157P21.","297.6S4.236S155P22.","296.8S3.237S154P22.","296.9S3.237S153P22.","296.10S2.236S153P23.","296.10S2.235S154P23.","295.12S2.234S154P23.","295.12S2.234S154P23.","295.12S2.234S154P23.","295.13S1.234S154P23.","295.13S1.232S156P23.","295.13S2.229S160P21.","294.14S2.228S161P21.","294.15S1.226S164P20.","294.15S1.220S170P20.","294.15S2.218S171P20.","294.16S1.218S172P19.","294.16S2.217S172P19.","294.17S2.217S172P18.","294.237S172P17.","294.237S173P16.","294.238S174P14.","294.238S173P15.","294.238S173P15.","293.240S172P15.","293.242S169P16.","293.246S165P16.","293.247S158P2.3P17.","293.247S158P3.1P18.","293.247S158P22.","293.2S1.244S158P22.","293.1S2.245S157P22.","293.1S3.244S157P22.","297.243S158P22.","295.244S159P22.","294.244S160P22.","294.244S160P22.","293.244S161P22.","293.243S162P22.","293.243S163P21.","292.243S164P21.","292.244S163P21.","292.244S163P21.","292.245S162P21.","292.245S162P21.","292.244S55P8.101P20.","292.244S53P12.99P20.","292.245S50P16.97P20.","291.246S49P19.96P19.","291.247S47P25.91P19.","291.248S45P27.90P19.","291.250S42P29.89P19.","291.251S40P32.88P18.","291.253S37P34.87P18.","291.255S35P36.86P17.","290.258S9P2S21P38.86P16.","290.260S3P7S19P41.85P15.","290.270S18P43.85P14.","290.270S17P46.84P13.","290.270S17P49.82P12.","290.270S16P53.80P11.","290.269S16P57.78P10.","289.269S17P58.78P9.","289.269S16P60.69P2I8P7.","289.268S16P63.66P3I10P5.","289.267S16P64.66P3I12P3.","289.266S16P66.66P1I14P2.","288.267S15P67.83P","288.267S12P70.83P","288.267S10P73.82P","288.267S7P76.82P","287.268S2P81.82P","98.2H187.264S2M1S84.82P","96.6H1.3H181.264S87.82P","94.13H180.262S89.82P","89.20H178.260S92.81P","88.22H176.259S94.81P","86.25H42.3H130.258S95.81P","84.28H38.8H128.257S96.81P","83.31H9.11H3.23H126.164S2.90S97.81P","82.35H2.49H117.162S6.88S98.81P","81.92H111.162S8.86S99.81P","82.93H46.3H60.162S9.84S101.80P","82.98H32.3H3.8H57.162S11.82S102.80P","82.103H25.17H55.162S16.77S104.79P","83.107H15.24H13.5H34.161S21.18S1.54S106.78P","81.116H4.31H9.10H26.164S25.11S5.52S108.78P","78.158H4.14H20.2H163S29.6S8.51S110.77P","76.180H16.4H162S44.49S113.76P","74.184H12.7H160S53.41S113.76P","63.215H157S55.40S114.76P","62.218H154S57.39S114.76P","61.224H147S59.39S115.75P","60.227H144S61.37S116.75P","58.230H141S64.35S117.75P","56.232H140S69.30S119.74P","55.233H139S73.25S121.74P","54.233H140S75.19S125.74P","54.233H139S77.15S128.74P","54.232H139S79.5S2.5S130.74P","53.233H4S1H134S88.1S132.74P","53.233H3S3H132S222.74P","53.241H130S221.75P","53.244H126S188.2S32.75P","53.246H124S187.4S31.75P","54.248H120S188.4S36.70P","54.253H115S188.4S37.69P","55.253H114S188.4S38.68P","56.253H112S189.4S38.68P","57.253H111S189.4S39.67P","58.253H39S4H67S189.4S27.2P10.67P","60.252H6S4H28S7H64S189.4S20.9P11.66P","62.262H26S10H62S188.4S19.10P12.65P","62.263H24S13H60S188.4S20.5P1.2P15.63P","61.265H23S15H58S188.4S44.62P","60.267H6S4H12S20H53S181.5S1.5S45.61P","60.311H51S180.12S46.60P","59.312H51S179.13S47.59P","59.6H1.306H3S2W45S176.16S48.58P","59.4H3.306H1S7W43S172.19S48.58P","60.1H5.307H9W41S170.22S48.57P","66.307H9W41S169.24S48.56P","66.307H9W42S167.25S49.55P","66.307H8W44S166.25S49.55P","66.307H7W3H42S165.26S49.55P","66.307H5W7H33S1H7S164.26S49.55P","67.306H3W11H28S8H3S163.27S48.56P","68.320H7S2H16S14H162.27S47.4P3.50P","68.321H4S8H9S17H161.28S56.48P","67.322H3S12H6S17H160.29S59.45P","66.343H1S19H160.27S60.44P","66.363H160.27S62.42P","66.363H161.26S63.41P","69.358H162.27S64.40P","68.357H163.29S63.40P","67.358H162.30S64.39P","66.359H162.30S64.39P","65.360H163.29S65.38P","65.360H163.29S66.37P","64.17H3J342H163.27S67.37P","63.14H7J343H164.25S68.36P","63.11H11J342H164.24S70.35P","63.9H14J341H164.23S72.34P","64.6H16J341H163.24S74.32P","64.5H16J342H163.23S76.31P","64.4H17J30H2J310H162.24S78.29P","64.3H17J30H14J299H162.23S80.28P","66.18J30H18J295H165.20S81.27P","65.18J31H19J293H166.20S82.26P","65.19J8H9J11H21J292H168.19S82.26P","64.20J6H13J7H23J291H168.20S83.25P","64.21J3H45J290H169.20S84.24P","64.69J288H171.20S85.23P","63.70J287H172.20S86.22P","64.69J286H174.19S87.21P","64.69J284H178.17S88.20P","67.66J282H182.14S89.20P","66.68J279H183.15S90.19P","66.74J272H184.14S92.18P","66.76J268H185.15S93.17P","66.77J265H186.15S95.16P","66.77J264H188.14S96.15P","66.77J262H191.13S97.14P","66.77J260H194.11S99.13P","66.76J259H197.10S100.12P","67.75J258H200.8S101.11P","67.74J258H203.5S104.9P","67.73J258H205.4S107.6P","67.72J258H208.1S110.4P","67.71J258H321.3P","67.69J259H323.2P","68.66J260H326.","68.65J260H327.","68.64J258H330.","68.63J255H220.1P113.","69.61J251H224.3P112.","69.60J248H228.5P110.","70.58J246H230.8P108.","70.58J244H231.11P106.","70.57J242H232.13P106.","70.56J240H212.2P19.16P105.","70.54J238H216.2P19.17P104.","70.53J237H217.2P19.18P104.","70.52J237H218.1P19.21P102.","70.52J236H219.1P18.22P102.","70.53J234H238.22P103.","70.53J234H237.23P103.","70.54J232H237.24P103.","70.54J231H221.2P13.27P102.","70.54J230H222.3P10.30P101.","70.55J227H224.5P5.34P100.","70.55J227H224.44P100.","70.55J229H222.45P99.","69.56J230H220.46P99.","69.56J231H219.46P99.","69.56J232H219.46P98.","69.56J231H220.46P98.","68.57J229H222.46P98.","68.57J228H223.47P97.","67.58J223H1.1H227.46P97.","67.58J222H230.46P97.","67.58J222H232.45P96.","66.59J221H233.45P96.","66.59J221H234.44P96.","66.59J220H236.43P96.","66.59J219H237.43P96.","65.59J220H238.41P97.","65.60J218H239.41P97.","65.60J218H239.40P98.","65.61J216H240.40P98.","65.61J215H242.38P99.","64.61J216H243.36P100.","64.60J216H244.36P100.","64.58J217H245.35P101.","64.57J218H245.35P101.","64.56J218H246.36P100.","63.56J218H247.36P100.","64.55J217H248.36P100.","65.54J217H248.36P100.","65.55J215H249.37P99.","64.57J213H250.37P99.","64.58J211H113.8H129.38P99.","63.60J209H113.12H125.39P99.","63.60J208H114.12H125.39P99.","63.60J207H115.13H124.39P99.","62.61J207H93.3H20.13H123.39P99.","62.61J206H91.5H25.9H123.39P99.","61.61J207H88.8H27.8H124.37P99.","61.61J206H87.11H28.5H126.35P100.","60.62J205H87.11H31.3H127.34P100.","60.61J206H85.13H161.34P100.","60.61J205H85.13H162.34P100.","59.61J206H84.15H4.3H154.34P100.","59.61J205H83.26H152.34P100.","58.61J206H82.27H150.1P1.34P100.","58.60J206H82.28H150.36P100.","58.48J218H80.29H151.36P100.","57.47J219H80.30H151.36P100.","57.48J217H80.30H152.35P101.","56.49J217H79.31H152.35P101.","56.50J215H80.30H152.36P101.","56.50J215H81.6H2.20H153.36P101.","55.52J213H84.3H5.18H153.36P101.","54.54J212H85.1H6.17H153.37P101.","54.56J210H93.16H153.37P101.","53.57J210H93.15H154.37P101.","52.58J210H93.15H154.37P101.","51.59J210H94.13H155.37P101.","50.61J210H96.9H156.37P101.","49.62J210H98.6H157.36P102.","49.62J210H100.2H159.36P102.","49.63J209H261.36P102.","49.63J210H260.36P102.","49.64J209H260.35P103.","49.64J209H261.19P1.3P2.9P103.","49.65J209H260.18P9.7P103.","48.66J209H261.17P11.4P104.","48.67J208H261.17P119.","48.71J204H52.3H203.1P3.16P119.","47.72J205H47.7H203.3P1.16P119.","47.16J2.55J204H46.9H202.3P2.15P119.","47.15J2.56J205H44.9H203.3P3.13P120.","47.14J1.58J205H44.9H204.1P4.13P120.","47.73J206H42.9H205.1P5.11P121.","47.13J1.58J208H40.9H212.10P122.","47.12J1.59J209H39.7H218.5P123.","46.13J1.58J211H38.6H347.","46.12J2.58J212H38.5H347.","46.12J2.57J216H387.","46.11J4.55J219H385.","46.11J4.54J220H385.","46.10J4.53J223H384.","46.10J3.54J223H37.1H346.","47.6J5.54J223H37.3H345.","56.56J222H38.6H342.","53.58J222H43.2H342.","53.58J220H389.","53.58J219H390.","53.58J218H391.","54.57J216H393.","54.56J215H395.","54.8J4.44J214H396.","54.6J8.42J212H398.","54.3J12.41J210H400.","64.3J3.40J208H402.","64.47J207H402.","65.47J205H403.","65.47J204H404.","65.48J202H405.","66.48J200H406.","66.48J200H406.","66.49J199H406.","66.50J198H406.","66.50J197H407.","66.55J191H408.","65.56J190H400.2P7.","65.55J190H400.4P6.","65.55J190H399.6P5.","65.55J190H397.8P5.","64.55J191H396.11P1.2P","64.51J195H396.14P","64.50J195H396.15P","64.49J196H396.15P","64.48J197H396.15P","65.46J197H396.16P","65.46J197H396.16P","65.45J197H397.16P","66.44J197H396.17P","66.43J197H397.17P","66.42J198H398.16P","66.41J198H399.16P","66.41J198H400.15P","66.40J200H399.15P","66.40J201H399.14P","66.40J202H399.13P","66.39J203H400.12P","65.40J202H402.11P","65.40J191H422.2P","65.40J184H430.1P","66.39J183H432.","66.39J181H434.","66.40J179H435.","66.40J177H437.","65.41J176H438.","65.41J175H439.","65.42J173H440.","64.43J172H340.4F97.","64.43J171H338.9F95.","64.43J170H336.12F95.","63.44J16H1.153H333.14F2.7F87.","63.44J15H2.152H331.17F2.9F85.","63.45J4H11.152H329.20F3.9F84.","62.43J20.150H328.21F2.10F84.","62.42J22.149H326.35F84.","61.10J2.29J25.147H326.36F84.","61.8J12.19J29.145H272.1X52.37F84.","61.3J23.11J32.144H248.3X21.6X46.38F23.3F58.","60.3J26.8J34.142H247.6X21.8X41.40F22.4F58.","92.3J38.140H246.8X20.10X38.41F20.6F58.","134.138H246.12X17.12X34.44F18.7F58.","135.137H246.15X13.14X29.49F16.8F58.","136.135H246.20X3.22X21.4X51F15.10F57.","136.4H3.127H245.48X10.15X51F11.13F57.","137.2H2.129H172.33X38.51X6.18X52F7.17F56.","138.1H1.129H171.37X32.79X52F7.15F58.","140.115H5.8H170.41X26.82X52F7.15F27.3P29.","139.113H10.5H169.44X21.85X53F7.14F28.3P29.","138.113H12.3H152.64X17.85X56F4.16F29.2P29.","138.71H12.10H12.6H167.67X15.85X59F1.16F61.","138.61H27.2H186.70X12.87X75F62.","138.59H216.72X9.88X76F62.","138.58H215.76X4.91X75F63.","139.56H215.171X76F63.","141.53H206.1X7.172X76F64.","142.51H200.186X77F64.","142.50H191.194X78F65.","142.49H181.204X79F65.","142.40H184.210X78F66.","143.36H184.215X75F67.","143.34H182.220X72F69.","143.32H183.222X69F71.","144.30H182.224X68F72.","144.29H181.227X66F73.","145.27H180.228X66F74.","145.27H178.230X66F74.","146.25H177.232X65F75.","147.24H174.235X65F75.","148.22H174.236X65F75.","148.22H172.237X65F76.","151.19H170.239X65F76.","153.14H1.1H170.240X65F76.","154.12H172.241X66F75.","155.11H170.243X66F75.","157.9H169.244X66F75.","160.4H170.244X67F75.","334.244X67F75.","333.245X68F74.","333.245X68F74.","332.246X69F73.","167.4L161.246X69F73.","166.5L160.246X71F72.","164.6L147.3X9.248X72F71.","161.9L145.8X4.250X73F70.","155.15L143.264X74F69.","152.18L141.267X75F67.","152.18L139.269X77F65.","152.18L136.272X78F64.","151.20L133.275X78F63.","151.20L131.277X80F61.","151.21L129.279X80F60.","150.22L127.281X80F60.","150.23L125.282X80F60.","150.24L122.284X80F60.","149.26L120.285X80F60.","149.27L118.286X80F60.","149.28L116.287X81F59.","148.30L114.288X81F59.","148.31L113.288X81F59.","148.32L60.1L50.289X81F59.","147.34L59.1L49.290X81F59.","147.35L57.2L47.292X81F59.","146.38L54.3L45.295X81F58.","146.39L51.6L43.296X81F58.","146.41L31.2L15.8L40.298X82F57.","145.44L20.13L10.11L39.300X81F57.","145.47L14.37L38.301X81F57.","145.52L5.42L35.302X81F58.","144.100L33.304X80F59.","144.106L25.305X81F59.","144.120L2X7.307X80F60.","143.121L315X81F60.","143.121L315X80F61.","143.122L314X79F62."]}; // detailed map for 4x and 6x zoom // [lat, lon, miles] along the coast
+
+// ---- sprites ----
+const BASE = [
+"..............","....KKKKKK....","...KHHHHHHK...","..KHHHHHHHHK..","..KHSSSSSSHK..",
+"..KSSESSESSK..","..KSSESSESSK..","..KSSSSSSSSK..","...KSSMMSSK...","....KKKKKK....",
+"..KKWWWWWWKK..",".KSWWWWWWWWSK.",".KSWAAAAAAWSK.",".KKWAAAAAAWKK.","..KWWWWWWWWK..",
+"..KWWWKKWWWK..","..KBBBKKBBBK..","..KKKKKKKKKK.."];
+const HEAD = {
+ cap:["..............","....KKKKKK....","...KCCCCCCK...","..KCCCCCCCCKKK","..KHSSSSSSHK.."],
+ beanie:["......KVK.....","....KKCCKK....","...KCCCCCCK...","..KVCVCVCVCK..","..KCCCCCCCCK.."],
+ helmet:["..............","....KKKKKK....","...KCCCCCCK...","..KCCCCCCCCK..","..KCKKKKKKCK.."]
+};
+const RASH='#0f8f96', SUIT='#15191b', HARN='#2b3236';
+const CUSTOM = {
+ dominic:{head:'swoop', acc:'hero',S:'#eab38e',H:'#9a5a2c',D:'#6e4428',beard:'stubble',W:'#1f4fd6',A:'#d52b1e',R:'#1f4fd6',L:'#1f4fd6',B:'#d52b1e'},
+ mirko:  {head:'fringe',acc:'farmer',glasses:1,gl:'#3fe0e0',S:'#f0c3a3',H:'#1e1612',D:'#3a2a20',beard:'mustache',W:'#3a6ea5',A:'#3a6ea5',R:'#c0392b',L:'#3a6ea5',B:'#5a3a1e'},
+ alia:   {head:'long', acc:'unicorn', S:'#f0bd9c',H:'#8a3f22',W:RASH,A:HARN,R:SUIT,L:SUIT,B:'#f0bd9c',smile:1},
+ evelien:{head:'long',  S:'#f3b99a',H:'#c98a4b',W:'#8fd3b4',A:HARN,R:'#8fd3b4',L:SUIT,B:'#f3b99a',smile:1},
+ simon:  {head:'curly', S:'#e0a582',H:'#1c1410',D:'#6b5040',beard:'stubble',W:'#e6e1d3',A:HARN,R:'#e6e1d3',L:SUIT,B:'#e0a582'},
+ ewout:  {head:'swoop', S:'#f2c6a8',H:'#b5481c',D:'#b5481c',beard:'full',W:'#2a2f38',A:HARN,R:'#2a2f38',L:SUIT,B:'#f2c6a8'},
+ kay:    {head:'hood',  S:'#e8b08c',H:'#8a8a5a',C:'#8a8a5a',D:'#5a4030',beard:'full',W:'#8a8a5a',A:HARN,R:'#8a8a5a',L:SUIT,B:'#e8b08c'},
+ jitske: {head:'long',  dreads:1,rainbow:1,S:'#e9b48f',H:'#b8925e',W:'#7d93b2',A:HARN,R:'#7d93b2',L:SUIT,B:'#e9b48f',smile:1},
+ wander: {head:'long',curly:1,acc:'wizard',S:'#eab996',H:'#d8c48a',D:'#a08a60',beard:'stubble',W:'#1f2430',A:HARN,R:'#1f2430',L:SUIT,B:'#eab996'},
+ marc:   {head:'hood',open:1,acc:'swiss',S:'#e6b08e',C:'#1a1d20',O:'#1a1d20',D:'#3a2a20',beard:'goatee',W:'#d52b1e',A:'#d52b1e',R:'#d52b1e',L:SUIT,B:'#e6b08e'},
+ marco:  {head:'spiky', acc:'horns', S:'#e2a986',H:'#1c1410',D:'#5a4232',beard:'stubble',W:SUIT,A:HARN,L:SUIT,B:'#e2a986'},
+ zsombor:{head:'long', acc:'viking',  S:'#d9a07c',H:'#3a2618',D:'#2a1c12',beard:'full',W:'#7f9488',A:HARN,R:'#7f9488',L:SUIT,B:'#d9a07c'},
+ pavel:  {head:'bucket',S:'#e8b593',H:'#3a2a1e',C:'#2a2c2e',D:'#3a2a1e',beard:'full',W:RASH,A:HARN,R:'#c9cdd0',L:SUIT,B:'#e8b593'},
+ roy:    {head:'swoop', glasses:1, S:'#f0c3a3',H:'#2a1d15',W:RASH,A:HARN,R:SUIT,L:SUIT,B:'#f0c3a3'},
+ jasper: {head:'swoop',acc:'cyborg',S:'#f0c0a0',H:'#111',W:SUIT,A:'#f0a81e',R:SUIT,L:SUIT,B:'#f0c0a0',smile:1},
+ wieke:  {head:'long',acc:'belgium',S:'#f0c0a0',H:'#5a3420',W:'#111',A:'#111',R:'#111',L:SUIT,B:'#f0c0a0',smile:1},
+ jorge:  {head:'fringe',acc:'matador',S:'#d9a07c',H:'#1c1410',D:'#2a1c12',beard:'stubble',W:'#e8b923',A:'#c8102e',R:'#e8b923',L:'#ff8fb0',B:'#d9a07c'},
+ giovannone:{head:'swoop',acc:'propeller',S:'#e8b896',H:'#2a1d15',D:'#4a3426',beard:'mustache',W:'#22252c',A:HARN,R:'#22252c',L:SUIT,B:'#e8b896'},
+ jan:    {head:'hood',open:1,acc:'bolt',S:'#ecbc9c',C:'#2a3466',O:'#2a3466',W:'#2a3466',A:HARN,R:'#2a3466',L:'#2a3466',B:'#ecbc9c',smile:1},
+ camille:{head:'long',  acc:'painter',S:'#e8b08c',H:'#2a1d15',W:'#f2efe6',A:'#f2efe6',R:'#f2efe6',L:SUIT,B:'#e8b08c',smile:1},
+ samuel: {head:'fringe',acc:'maracas',S:'#c98a5e',H:'#1c1410',D:'#3a2618',beard:'stubble',W:'#ffdf00',A:'#009c3b',R:'#ffdf00',L:'#1d4fd6',B:'#c98a5e',smile:1},
+ lukas:  {head:'helmet',S:'#eab896',H:'#111',C:'#9be22d',D:'#8a6a4a',beard:'stubble',W:'#1f6fa8',A:HARN,R:SUIT,L:'#d8c8a8',B:'#eab896'},
+ loi:    {head:'bald',  acc:'pilgrim',S:'#e8b896',H:'#e8b896',D:'#7a5a3a',beard:'full',W:'#7a5230',A:'#5a3a1e',R:'#7a5230',L:'#5a3a1e',B:'#5a3a1e'},
+ elizabete:{head:'helmet',cam:1,S:'#eeb090',H:'#111',C:'#e8e2d2',O:'#ff7a1a',W:'#2a9fd0',A:HARN,R:SUIT,L:SUIT,B:'#eeb090',smile:1},
+ aleksey:{head:'spiky',acc:'popstar',glasses:1,gl:'#ff4fb8',S:'#e2a986',H:'#2b8fff',D:'#2a1d15',beard:'full',W:'#9b5bff',A:'#9b5bff',R:'#9b5bff',L:'#15191b',B:'#f2f0ea'},
+ said:   {head:'bald',acc:'scientist',V:'#7dff6a',glasses:1,gl:'#8fd3ff',S:'#c98a5e',H:'#c98a5e',D:'#1c1410',beard:'mustache',W:'#f2f0ea',A:'#f2f0ea',R:'#f2f0ea',L:'#2a2f38',B:'#2a2f38',smile:1},
+ wiktor: {head:'fringe',acc:'knight',S:'#f0c0a0',H:'#c9a25c',W:'#9aa3a8',A:'#c8102e',R:'#9aa3a8',L:'#6b7378',B:'#4a4f53'},
+ steph:  {head:'long',acc:'school',S:'#f1c3a2',H:'#7a4a2a',W:'#1a1a22',A:'#1a1a22',R:'#1a1a22',L:'#1a1a22',B:'#1a1a22',smile:1},
+ loi2:   {head:'spiky', S:'#efbd9b',H:'#d8262f',D:'#b08a50',beard:'full',W:'#e0262f',A:HARN,R:'#e0262f',L:'#e0262f',B:'#efbd9b'},
+ timur:  {head:'curly', S:'#7ed957',H:'#2f6b1f',W:RASH,A:HARN,R:RASH,L:SUIT,B:'#7ed957',smile:1},
+ marthe: {head:'long',  S:'#efc0a0',H:'#ff7fbf',W:'#ff6fae',A:'#c2367c',R:'#ff6fae',L:'#ff6fae',B:'#efc0a0',smile:1},
+ james:  {head:'swoop', glasses:1, acc:'wetsuit',S:'#e6b48e',H:'#1c1410',D:'#4a3426',beard:'stubble',W:'#15191b',A:'#15191b',R:'#15191b',L:'#15191b',B:'#15191b',smile:1},
+ frank:  {head:'fringe',glasses:1,gl:'#3fbf4f',S:'#f2c4a6',H:'#c8461e',W:'#2fa84f',A:'#1f7a38',R:'#2fa84f',L:'#2fa84f',B:'#1f7a38'},
+ rob:    {head:'swoop', S:'#eebc9c',H:'#f2f2ec',D:'#d8d8d0',W:SUIT,A:HARN,R:SUIT,L:SUIT,B:'#eebc9c'},
+ rebecca:{head:'long',curly:1,S:'#f1c3a2',H:'#ecc65e',W:RASH,A:HARN,R:SUIT,L:SUIT,B:'#f1c3a2',smile:1},
+ dominicd:{head:'swoop',acc:'greaser',S:'#eab896',H:'#2a1a10',D:'#4a2e1a',beard:'full',W:'#151719',A:'#151719',R:'#151719',L:'#3a6ea5',B:'#151719'}
+};
+const SK=['#f2c29b','#d99a6c','#a8693f','#6e4127','#ffd9b8'];
+const ROSTER=[
+ {head:'cap',S:SK[0],H:'#5a3415',C:'#b6ff3b',W:'#1b1f22',A:'#2b63ff',B:'#0aa39a'},
+ {head:'beanie',S:SK[2],H:'#111',C:'#ff4f5a',V:'#ffe9e9',W:'#0aa39a',A:'#1b1f22',B:'#1b1f22'},
+ {head:'helmet',S:SK[4],H:'#111',C:'#f4f4f4',W:'#1d2b6b',A:'#b6ff3b',B:'#111',glasses:1},
+ {head:'hair',S:SK[3],H:'#1a1a1a',W:'#ff7a1a',A:'#1b1f22',B:'#1b1f22'}
+];
+const GHOST={head:'hair',S:'#0e3a37',H:'#0e3a37',W:'#0e3a37',A:'#0e3a37',B:'#0e3a37',ghost:1};
+function rows(a){
+  const r=BASE.slice();
+  if(HEAD[a.head])HEAD[a.head].forEach((l,i)=>r[i]=l);
+  if(a.head==='swoop'){r[0]="......KKKKK...";r[1]="....KKHHHHHK..";r[2]="...KHHHHHHHHK.";r[3]="..KHHHHHHHHK..";r[4]="..KHSSSSSSSK..";}
+  if(a.head==='fringe'){r[4]="..KHHSHSSSHK..";}
+  if(a.head==='long'){r[3]=".KHHHHHHHHHHK.";r[4]=".KHHSSSSSSHHK.";r[5]=".KHSSESSESSHK.";r[6]=".KHSSESSESSHK.";r[7]=".KHSSSSSSSSHK.";r[8]=".KHKSSMMSSKHK.";r[9]=".KHHKKKKKKHHK.";r[10]=".KHKWWWWWWKHK.";}
+  if(a.head==='curly'){r[0]="...KK.KK.KK...";r[1]="..KHHKHHKHHK..";r[2]=".KHHHHHHHHHHK.";r[3]=".KHHHHHHHHHHK.";r[4]=".KHHSSSSSSHHK.";}
+  if(a.head==='hood'){r[0]="....KKKKKK....";r[1]="...KCCCCCCK...";r[2]="..KCCCCCCCCK..";r[3]="..KCOOOOOOCK..";r[4]="..KCOSSSSOCK..";r[5]="..KCQQQQQQCK..";r[6]="..KCSSSSSSCK..";}
+  if(a.curly&&a.head==='long'){r[0]="...KK.KK.KK...";r[1]="..KHHKHHKHHK..";r[2]=".KHHHHHHHHHHK.";}
+  if(a.head==='hood'&&a.open){r[3]="..KCCCCCCCCK..";r[4]="..KCSSSSSSCK..";r[5]="..KCSESSESCK..";r[6]="..KCSESSESCK..";r[7]="..KCSSSSSSCK..";}
+  if(a.head==='bald'){r[0]="..............";r[1]="....KKKKKK....";r[2]="...KSSSSSSK...";r[3]="..KSSSSSSSSK..";r[4]="..KSSSSSSSSK..";}
+  if(a.cam){r[0]="......KOOK....";}
+  if(a.head==='spiky'){r[0]="....K.KK.K....";r[1]="...KHKHHKHK...";r[2]="..KHHHHHHHHK..";r[3]="..KHHHHHHHHK..";r[4]="..KHSHSSSSHK..";}
+  if(a.head==='bucket'){r[0]="..............";r[1]="....KKKKKK....";r[2]="...KCCCCCCK...";r[3]=".KKCCCCCCCCKK.";r[4]="KCCCCCCCCCCCCK";r[5]="..KHSESSESHK..";r[6]="..KHSSSSSSHK..";}
+  if(a.beard==='full'){
+    if(a.head==='long'){r[7]=".KHDSSSSSSDHK.";r[8]=".KHKDDMMDDKHK.";r[9]=".KHHKDDDDKHHK.";}
+    else{r[7]=a.head==='hood'?"..KCDSSSSDCK..":"..KDSSSSSSDK..";r[8]="...KDDMMDDK...";r[9]="....KDDDDK....";}}
+  if(a.beard==='goatee'){r[8]="...KDTTTTDK...";r[9]="....KKDDKK....";}
+  if(a.beard==='stubble'){r[7]="..KDSSSSSSDK..";r[8]="...KDDMMDDK...";}
+  if(a.beard==='mustache'){r[7]="..KSSSSSSSSK..";r[8]="...KSDDDDSK...";}
+  if(a.smile){r[8]=r[8].replace('SSMMSS','SMTTMS');}
+  if(a.shield){r[8]="...KDTTTTDK...";}
+  if(a.shield){r[5]="..KQQQQQQQQK..";r[6]="..KSSSSSSSSK..";}
+  if(a.glasses){r[5]="..KGGGGGGGGK..";r[6]="..KSGGSSGGSK..";}
+  if(a.R){[11,12].forEach(i=>r[i]=r[i].slice(0,2)+'R'+r[i].slice(3,11)+'R'+r[i].slice(12));}
+  if(a.L){r[15]=r[15].replace(/W/g,'L');}
+  const put=(y,x,ch)=>{r[y]=r[y].slice(0,x)+ch+r[y].slice(x+1);};
+  if(a.acc==='horns'){put(0,3,'X');put(0,10,'X');r.unshift("..X........X..","..XX......XX..");}
+  if(a.acc==='unicorn'){put(0,6,'U');put(0,7,'J');r.unshift("......J.......","......U.......",".....JU.......",".....UJ.......");}
+  if(a.acc==='wizard'){r[0]="....PPPPPP....";r[1]="..PPPPPPPPPP..";r[2]="...KHHHHHHK...";
+    r.unshift("......P.......",".....PP.......","....PPYP......","....PPPPP.....");}
+  if(a.acc==='viking'){r[0]="..J...KK...J..";r[1]="..JJKKNNKKJJ..";r[2]="...KNNNNNNK...";r[3]="..KNNYNNNNNK..";r[4]="..KKKKKKKKKK..";
+    r.unshift("..J........J..");}
+  if(a.acc==='swiss'){put(11,6,'J');put(11,7,'J');put(12,5,'J');put(12,6,'J');put(12,7,'J');put(12,8,'J');put(13,6,'J');put(13,7,'J');}
+  if(a.acc==='maracas'){put(8,0,'Z');put(8,1,'Z');put(9,0,'Z');put(9,1,'Y');put(10,1,'K');put(8,12,'Z');put(8,13,'Z');put(9,12,'Y');put(9,13,'Z');put(10,12,'K');}
+  if(a.acc==='propeller'){r[0]="....KKKKKK....";r[1]="...KXYPXYPK...";r[2]="..KXYPXYPXYK..";r[3]="..KKKKKKKKKK..";
+    r.unshift("...XXXKKYYY...","......KK......");}
+  if(a.acc==='popstar'){put(11,4,'Y');put(13,9,'Y');put(12,10,'Y');put(14,5,'Y');put(9,12,'N');put(9,13,'N');put(10,12,'K');}
+  if(a.acc==='school'){for(let i=4;i<=9;i++)put(10,i,i%2?'X':'Y');put(11,5,'X');put(12,5,'Y');put(13,5,'X');
+    put(8,13,'Y');put(9,13,'F');put(10,13,'F');put(11,13,'F');}
+  if(a.acc==='knight'){r[0]="....KKKKKK....";r[1]="...KNNNNNNK...";r[2]="..KNNNNNNNNK..";r[3]="..KNNNNNNNNK..";r[4]="..KKKKKKKKKK..";
+    put(5,6,'N');put(5,7,'N');put(6,6,'N');put(6,7,'N');put(12,6,'J');put(12,7,'J');put(13,6,'J');put(13,7,'J');put(12,5,'J');put(12,8,'J');
+    for(let y=4;y<=9;y++)put(y,13,'J');put(10,12,'U');put(10,13,'U');put(11,13,'U');
+    for(let y=10;y<=13;y++){put(y,0,'X');put(y,1,'X');}put(11,0,'Y');put(12,1,'Y');}
+  if(a.acc==='pilgrim'){r[0]="...FFFFFFFF...";r[1]=".FFFFFJFFFFFF.";r.unshift("....FFFFFF....");
+    for(let y=3;y<=r.length-2;y++)put(y,13,'F');put(2,13,'Y');put(3,12,'Y');}
+  if(a.acc==='greaser'){r.unshift(".....HHHH.....");r[1]="...HHHHHHH....";r[2]="..KHHHHHHHH...";
+    for(let y=11;y<=15;y++)for(let i=5;i<=8;i++)if('WA'.includes(r[y][i]))put(y,i,'J');put(11,4,'N');put(11,9,'N');}
+  if(a.acc==='scientist'){for(let y=11;y<=14;y++){put(y,6,'I');put(y,7,'I');}put(10,6,'K');put(10,7,'K');put(12,4,'N');
+    put(8,13,'N');put(9,12,'N');put(9,13,'N');put(10,12,'V');put(10,13,'V');put(7,13,'V');}
+  if(a.acc==='mexican'){r[0]="....FFFFFF....";r[1]="..FFXYXYXYFF..";r[2]="FFFFFFFFFFFFFF";r[3]="..KHHHHHHHHK..";r.unshift(".....FFFF.....");
+    for(let y=10;y<=14;y++){const off=y-10;for(let i=3;i<=10;i++)if('WA'.includes(r[y+1][i]))put(y+1,i,['X','Y','I','X','P'][off]);}}
+  if(a.acc==='farmer'){r[0]="...FFFFFFFF...";r[1]="FFFFFFFFFFFFFF";r.unshift("....FFFFFF....");}
+  if(a.acc==='bolt'){put(11,8,'Y');put(12,7,'Y');put(12,6,'Y');put(12,8,'Y');put(13,6,'Y');put(14,5,'Y');}
+  if(a.acc==='wetsuit'){put(11,2,'I');put(12,2,'I');put(11,11,'I');put(12,11,'I');put(14,3,'I');put(14,10,'I');put(11,4,'I');put(11,9,'I');}
+  if(a.acc==='painter'){r[0]="...XXXXXX.....";r[1]="..XXXXXXXXX...";r[2]=r[2].slice(0,6)+"X"+r[2].slice(7);
+    put(9,0,'F');put(9,1,'F');put(10,0,'F');put(10,1,'F');put(9,0,'X');put(10,1,'Y');
+    put(8,12,'K');put(7,13,'K');put(6,13,'X');put(12,4,'Y');put(13,8,'P');put(11,9,'X');put(14,5,'T');}
+  if(a.acc==='hero'){r[5]=r[5].slice(0,3)+"KKJKKJKK"+r[5].slice(11);
+    for(let y=10;y<=16;y++){if(r[y][1]==='.')put(y,1,'X');if(r[y][12]==='.')put(y,12,'X');}put(10,0,'.');
+    put(12,6,'Y');put(12,7,'Y');put(13,6,'Y');put(13,7,'Y');put(16,0,'X');put(16,13,'X');put(15,0,'X');put(15,13,'X');}
+  if(a.acc==='cyborg'){for(let y=1;y<=8;y++)for(let i=7;i<=11;i++)if('SHE'.includes(r[y][i]))put(y,i,'N');put(5,8,'X');put(6,8,'X');put(5,9,'X');
+    put(11,12,'N');put(12,12,'N');put(11,11,'N');put(12,11,'N');put(3,9,'Y');}
+  if(a.acc==='matador'){r[0]="..KKKKKKKKKK..";r[1]="...KKKKKKKK...";r[2]="..KHHHHHHHHK..";r.unshift("..KK......KK..");
+    put(11,6,'X');put(12,6,'X');put(13,6,'X');put(11,7,'X');put(12,7,'X');put(13,7,'X');}
+  return r;
+}
+function sprite(a){
+  const r=rows(a),c=document.createElement('canvas'),x=c.getContext('2d');
+  c.width=14;c.height=r.length;
+  const pal={K:a.ghost?'#082826':'#0a0d0d',E:a.ghost?'#0e3a37':'#0a0d0d',G:a.gl||'#0a0d0d',M:a.ghost?'#0e3a37':'#b8434a',V:a.V||'#fff',
+    S:a.S,H:a.H,C:a.C||a.H,W:a.W,A:a.A,B:a.B,D:a.D||a.H,R:a.R,L:a.L,T:'#fff4ec',O:a.O||'#ff7a1a',Q:a.shield?'#5b3fd0':'#e0314b',U:'#ffd23a',J:'#fff8ee',Y:'#ffd23a',N:'#9aa3a8',Z:'#ff6a1a',F:'#c89a5c',I:'#0aa39a',X:a.acc==='propeller'?'#e0314b':'#e0314b',P:a.acc==='propeller'?'#2b63ff':'#5b3fd0'};
+  const RB=['#ff3b3b','#ff9a1f','#ffe23a','#3fd16a','#2b8fff','#9b5bff'],off=r.length-18;
+  r.forEach((l,y)=>[...l].forEach((ch,i)=>{if(!pal[ch])return;let col=pal[ch];
+    if(a.dreads&&ch==='H')col=RB[i%6];
+    if(a.rainbow&&'WARL'.includes(ch))col=RB[(y-off-10+6)%6];
+    if(a.acc==='belgium'&&'WAR'.includes(ch)&&y-off>=10&&y-off<=14)col=i<=5?'#111':i<=8?'#fdda24':'#ef3340';
+    x.fillStyle=col;x.fillRect(i,y,1,1);
+    if(a.dreads&&ch==='H'&&i%2===0){x.fillStyle='rgba(0,0,0,.28)';x.fillRect(i,y,1,1);}}));
+  return c;
+}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---- scores ----
+const SEASON_OVER=new Date()>=new Date(2027,7,1);
+const multAt=k=>STREAK.reduce((m,s)=>k>=s.from?s.x:m,1);
+const streakBonus=p=>(p.streaks||[]).reduce((s,n)=>{for(let k=1;k<=n;k++)s+=Math.round(MI.event*(multAt(k)-1));return s;},0);
+const bestStreak=p=>Math.max(0,...(p.streaks||[]));
+const miles=p=>Math.max(0,['set','hit','event','down','first','second','third'].reduce((s,k)=>s+(p[k]||0)*MI[k],0)+streakBonus(p)
+  -(SEASON_OVER?((p.set||0)?Math.max(0,(p.set||0)-(p.hit||0))*PEN.missed:PEN.nogoal):0));
+const ranked=PLAYERS.map((p,i)=>({...p,m:miles(p),av:CUSTOM[p.avatar]||ROSTER[(+p.avatar||i)%ROSTER.length]}))
+  .sort((a,b)=>b.m-a.m||((b.event||0)+(b.down||0))-((a.event||0)+(a.down||0)));
+const END=STOPS[STOPS.length-1].mi;
+const nextStop=m=>STOPS.find(s=>s.mi>m);
+
+// host: Tito with megaphone
+function makeTito(){
+  const A={head:'cap',C:'#1b1f22',S:'#efb894',H:'#e9e4cf',D:'#b5622c',beard:'full',shield:1,W:'#f2f0ea',A:'#d8d4c8',L:'#2a2f38',B:'#2a2f38'};
+  const base=sprite(A),c=document.createElement('canvas'),x=c.getContext('2d');
+  c.width=23;c.height=18;x.drawImage(base,0,0);
+  const MEGA=["......KK","....KKRK","KKKKRRRK","KWWRRRRK","KKKKRRRK","....KKRK","......KK"];
+  const mp={K:'#0a0d0d',R:'#ff4f5a',W:'#f2f0ea'};
+  MEGA.forEach((l,y)=>[...l].forEach((ch,i)=>{if(mp[ch]){x.fillStyle=mp[ch];x.fillRect(12+i,8+y,1,1);}}));
+  x.fillStyle='#b6ff3b';[[21,8],[22,7],[21,11],[22,11],[21,14],[22,15]].forEach(([a,b])=>x.fillRect(a,b,1,1));
+  return c;
+}
+document.getElementById('tito2').appendChild(makeTito());
+// roster
+const ro=document.getElementById('roster');
+(ranked.length?ranked.slice(0,60):ROSTER.map(a=>({av:a,name:''}))).forEach(p=>{
+  const f=document.createElement('figure');f.appendChild(sprite(p.av));
+  f.insertAdjacentHTML('beforeend',`<figcaption>${esc(p.name||'')}</figcaption>`);ro.appendChild(f);
+  if(p.name){f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Show '+p.name+' on the map');
+    const go=()=>{document.getElementById('q').value=p.name;findRider(p.name);
+      document.querySelector('.map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
+    f.addEventListener('click',go);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});}
+});
+
+// clock
+const now=new Date(),s0=new Date(2026,7,1),s1=new Date(2027,7,1);
+document.getElementById('days').textContent=String(Math.max(0,Math.ceil((s1-now)/864e5))).padStart(3,'0');
+document.getElementById('prog').style.width=Math.min(100,Math.max(0,(now-s0)/(s1-s0)*100)).toFixed(1)+'%';
+
+// ---- map ----
+const {W,H,LON0,LON1,LAT0,LAT1,names,route,rows:G}=MAP;
+const my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360));
+const Y0=my(LAT1),Y1=my(LAT0);
+const px=(lat,lon)=>({x:(lon-LON0)/(LON1-LON0)*W,y:(Y0-my(lat))/(Y0-Y1)*H});
+const onRoute=new Set(route.map(n=>String.fromCharCode(65+names.indexOf(n))));
+const rp=ROUTE.map(([la,lo,m])=>({...px(la,lo),m}));
+function render(cv,G,W2,H2,k){
+  const cx=cv.getContext('2d');cv.width=W2;cv.height=H2;
+  const at=(i,j)=>(G[j]&&G[j][i])||'.';
+  for(let j=0;j<H2;j++)for(let i=0;i<W2;i++){
+    const c=at(i,j);let col;
+    if(c==='.'){
+      const coast=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>at(i+a,j+b)!=='.');
+      const wv=k>1?((i*7+j*13)%97===0||(i*3+j*5)%89===0):((i*7+j*3)%23===0||(i+j*5)%31===0);
+      col=coast?'#2b63ff':wv?'#16358a':'#0b1f4d';
+    } else {
+      const border=(at(i+1,j)!==c&&at(i+1,j)!=='.')||(at(i,j+1)!==c&&at(i,j+1)!=='.');
+      const r=onRoute.has(c),chk=(i+j)%2===0;
+      col=border?'#04201f':r?(chk?'#0aa39a':'#0b9a91'):(chk?'#2f5450':'#2b4f4b');
+    }
+    cx.fillStyle=col;cx.fillRect(i,j,1,1);
+  }
+  const sx=W2/W,sy=H2/H,d=Math.max(1,Math.round(k*.7)),gap=k>1?d*3:2;
+  for(let q=0;q<rp.length-1;q++){
+    const a=rp[q],b=rp[q+1],ax=a.x*sx,ay=a.y*sy,bx=b.x*sx,by=b.y*sy,n=Math.ceil(Math.hypot(bx-ax,by-ay));
+    for(let t=0;t<=n;t+=gap){const x=Math.round(ax+(bx-ax)*t/n-d/2),y=Math.round(ay+(by-ay)*t/n-d/2);
+      cx.fillStyle='#000';cx.fillRect(x+1,y+1,d,d);cx.fillStyle='#ffd23a';cx.fillRect(x,y,d,d);}
+  }
+}
+render(document.getElementById('eu'),G,W,H,1);
+let hiDone=false;
+function renderHi(){ if(hiDone)return; hiDone=true;
+  const rows=HI.rle.map(r=>r.replace(/(\d+)(\D)/g,(_,n,c)=>c.repeat(+n)));
+  render(document.getElementById('hi'),rows,HI.W,HI.H,HI.W/W);
+}
+const pts=STOPS.map(s=>px(s.lat,s.lon));
+// overlay stops
+const lay=document.getElementById('lay');
+const lead=ranked.length?ranked[0].m:-1;
+lay.innerHTML=STOPS.map((s,k)=>{const p=pts[k],last=k===STOPS.length-1;
+  return `<div class="stop ${s.side}${s.major?'':' minor'}${last?' fin':''}${lead>=s.mi&&!last?' hit':''}" style="left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%"><i></i><b>${esc(s.name)} <em>${s.mi}</em></b></div>`}).join('');
+// riders on the map
+const posAt=m=>{m=Math.max(0,Math.min(m,END));let k=0;while(k<rp.length-2&&m>rp[k+1].m)k++;
+  const a=rp[k],b=rp[k+1],f=b.m>a.m?(m-a.m)/(b.m-a.m):0;return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};};
+const grp={};ranked.forEach(p=>{(grp[p.m]=grp[p.m]||[]).push(p);});
+Object.values(grp).forEach(g=>g.forEach((p,k)=>{
+  // sunflower cloud around the spot: riders may overlap a little
+  const rr=k?10*Math.sqrt(k):0,an=k*2.39996,ox=Math.cos(an)*rr*1.25,oy=Math.sin(an)*rr*.8;
+  const q=posAt(p.m),d=document.createElement('div');d.className='tok';d.dataset.n=p.name.toLowerCase();
+  d.style.left=`calc(${(q.x/W*100).toFixed(2)}% + ${ox.toFixed(1)}px)`;d.style.top=`calc(${(q.y/H*100).toFixed(2)}% + ${oy.toFixed(1)}px)`;d.style.zIndex=Math.round(oy+100);
+  const c=sprite(p.av);c.style.animationDelay=(-k*.3)+'s';c.title=p.name+' · '+p.m+' km';d.appendChild(c);const tg=document.createElement('b');tg.className='tag';tg.textContent=p.name+' · '+p.m+' km';d.appendChild(tg);lay.appendChild(d);
+}));
+// zoom
+const board=document.getElementById('board'),zoom=document.getElementById('zoom');
+board.style.setProperty('--ar',W+'/'+H);
+const ZS=[1,2,4,6];let zi=0;
+function setZ(n,fx,fy){
+  const cxf=fx??(board.scrollLeft+board.clientWidth/2)/zoom.offsetWidth, cyf=fy??(board.scrollTop+board.clientHeight/2)/zoom.offsetHeight;
+  zi=Math.max(0,Math.min(ZS.length-1,n));const z=ZS[zi];
+  if(z>=4)renderHi();zoom.style.setProperty('--z',z);board.classList.toggle('z2',z===2);board.classList.toggle('z4',z>=4);
+  document.getElementById('zl').textContent=z+'x';
+  document.getElementById('zin').disabled=zi===ZS.length-1;document.getElementById('zout').disabled=zi===0;
+  board.scrollLeft=cxf*zoom.offsetWidth-board.clientWidth/2;board.scrollTop=cyf*zoom.offsetHeight-board.clientHeight/2;
+}
+document.getElementById('zin').addEventListener('click',()=>setZ(zi+1));
+document.getElementById('zout').addEventListener('click',()=>setZ(zi-1));
+document.getElementById('zfind').addEventListener('click',()=>{
+  clearHl();if(!ranked.length)return;const ms=ranked.map(p=>p.m),lo=posAt(Math.min(...ms)),hi=posAt(Math.max(...ms));
+  setZ(2,((lo.x+hi.x)/2)/W,((lo.y+hi.y)/2)/H);});
+// drag to pan with a mouse
+let drag=null;
+board.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,y:e.clientY,l:board.scrollLeft,t:board.scrollTop};board.style.cursor='grabbing';});
+addEventListener('pointermove',e=>{if(!drag)return;board.scrollLeft=drag.l-(e.clientX-drag.x);board.scrollTop=drag.t-(e.clientY-drag.y);});
+addEventListener('pointerup',()=>{drag=null;board.style.cursor='';});
+// find a rider
+document.getElementById('names').innerHTML=ranked.map(p=>`<option value="${esc(p.name)}">`).join('');
+const found=document.getElementById('found');
+let foundIdx=-1;
+function clearHl(){document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));board.classList.remove('dim');found.textContent='';foundIdx=-1;document.getElementById('fshr').hidden=true;}
+function findRider(v){
+  v=v.trim().toLowerCase();clearHl();if(!v)return;
+  const i=ranked.findIndex(p=>p.name.toLowerCase()===v),j=i>=0?i:ranked.findIndex(p=>p.name.toLowerCase().includes(v));
+  if(j<0){found.textContent='No rider called "'+document.getElementById('q').value.trim()+'"';return;}
+  const p=ranked[j],q=posAt(p.m),n=nextStop(p.m);foundIdx=j;document.getElementById('fshr').hidden=false;
+  const tok=lay.querySelector(`.tok[data-n="${CSS.escape(p.name.toLowerCase())}"]`);if(tok)tok.classList.add('hl');
+  board.classList.add('dim');
+  const row=document.querySelectorAll('#list .row')[j];if(row)row.classList.add('hl');
+  found.textContent=`${p.name}: ${ord(j+1)} place, ${p.m} km`+(n?`, ${n.mi-p.m} km to ${n.name}`:', made it to Tarifa');
+  setZ(2,q.x/W,q.y/H);
+}
+document.getElementById('find').addEventListener('submit',e=>{e.preventDefault();findRider(document.getElementById('q').value);});
+document.getElementById('q').addEventListener('change',e=>findRider(e.target.value));
+document.getElementById('q').addEventListener('search',e=>{if(!e.target.value)clearHl();});
+setZ(0);
+
+// ---- podium ----
+const pod=document.getElementById('pod');
+[[1,'p2','2'],[0,'p1','1'],[2,'p3','3']].forEach(([i,cls,n])=>{
+  const p=ranked[i],d=document.createElement('div');d.className=cls+(p?'':' empty');
+  d.appendChild(sprite(p?p.av:GHOST));
+  d.insertAdjacentHTML('beforeend',`<p class="pname">${p?esc(p.name):'INSERT COIN'}</p><p class="ppts">${p?p.m+' km':'&nbsp;'}</p><div class="block">${n}</div>`);
+  pod.appendChild(d);
+});
+
+// ---- high scores ----
+const list=document.getElementById('list');
+const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]||'th');
+for(let i=0;i<Math.max(10,ranked.length);i++){
+  const p=ranked[i],r=document.createElement('div');r.className='row'+(p?'':' void');
+  r.innerHTML=`<span class="rk">${ord(i+1)}</span>`;r.appendChild(sprite(p?p.av:GHOST));
+  let info='press start';
+  if(p){const n=nextStop(p.m),med=[['g',p.first],['s',p.second],['b',p.third]].filter(([,v])=>v>0).map(([c,v])=>`<i class="md ${c}"></i>${v}`).join(' ');
+    info=`<span class="nx">${n?`${n.mi-p.m} km to ${esc(n.name)}`:'Made it to Tarifa'}</span>`;
+    var stats=`<div class="st"><span>EVENTS <b>${p.event||0}</b></span>${p.down?`<span>DOWNWINDERS <b>${p.down}</b></span>`:''}${bestStreak(p)>=2?`<span>STREAK <b>${bestStreak(p)}🔥</b></span>`:''}<span>MEDALS <b>${med||'0'}</b></span><span>GOALS <b>${p.set||0}</b></span><span>GOALS HIT <b>${p.hit||0}</b></span><button class="shr" data-i="${i}" aria-label="Share ${esc(p.name)}'s card">SHARE ▸</button></div>`;}
+  r.insertAdjacentHTML('beforeend',`<div><div class="nm">${p?esc(p.name):'---'}</div><div class="bd">${info}</div></div><span class="pt">${p?String(p.m).padStart(4,'0'):'0000'}<small>km</small></span>`+(p?stats:''));
+  list.appendChild(r);
+}
+document.getElementById('upd').textContent='Last update: '+UPDATED;
+
+// ---- mileage table ----
+const GOALS_URL='https://docs.google.com/spreadsheets/d/1Acswcp6BMxmymwGikg4L6yw4G8dk5jle6KwFcEBed2k/edit?usp=sharing';
+document.getElementById('score').innerHTML=[
+ ['Set a season goal',MI.set,`Write your goal for the season in the <a href="${GOALS_URL}" target="_blank" rel="noopener">WĒRF goals sheet</a>: your name and the trick or skill you are going for. The km are added at the next update.`],
+ ['Hit a goal',MI.hit,'Land it, then prove it: send a video in the WĒRF group, or make sure Tito or a coach sees it at an event. Once it is confirmed, the km are yours.'],
+ ['Ride a WĒRF event',MI.event,'Sign up for any of our events, classes or TRYBE test days, and show up on the beach. Every event you ride counts.'],
+ ['Events in a row',null,`Keep the streak alive! From your ${STREAK[0].from}rd event in a row each event counts ×${STREAK[0].x} (+${Math.round(MI.event*(STREAK[0].x-1))} km), from the ${STREAK[1].from}th in a row ×${STREAK[1].x} (+${Math.round(MI.event*(STREAK[1].x-1))} km). Miss one and the streak starts again.`],
+ ['Ride a downwinder',MI.down,'Join a WĒRF downwinder from start to finish. A long ride down the coast is worth double.'],
+ ['1st place',MI.first,'Win the challenge at a WĒRF event. The judges of that event decide the podium.'],
+ ['2nd place',MI.second,'Second in the challenge at a WĒRF event.'],
+ ['3rd place',MI.third,'Third in the challenge at a WĒRF event.'],
+ ['Goal not hit',-PEN.missed,'At the end of the season, every goal you set but did not reach costs you a few km. Aim high anyway: setting a goal still pays more than it costs.'],
+ ['No goal set',-PEN.nogoal,'Finish the season without setting a single goal and you lose more km. Write at least one goal in the sheet!']
+].map(([a,v,info])=>`<details class="sc${v<0?' neg':''}"><summary><span>${a}</span><b>${v===null?'×'+STREAK[0].x+' / ×'+STREAK[1].x:(v<0?'−'+(-v):'+'+v)+' KM'}</b></summary><div>${info}</div></details>`).join('');
+
+
+// ---- how to play (dialogue) ----
+{
+const PAGES=[
+ `Hello there! Welcome to the world of <em>WĒRF</em>! My name is <em>TITO</em>.`,
+ `The season runs from <em>1 AUG 2026</em> to <em>1 AUG 2027</em>. Your quest: ride from Amsterdam all the way to <em>TARIFA</em>!`,
+ `You move down the coast in <em>KM</em>. The more you ride, the further you go.`,
+ `Write a season goal in the WĒRF goals sheet: <em>+${MI.set} KM</em>. Land it and prove it on video: <em>+${MI.hit} KM</em>!`,
+ `Show up at our events, classes and TRYBE: <em>+${MI.event} KM</em>.`,
+ `Ride a <em>DOWNWINDER</em> with us and you get double: <em>+${MI.down} KM</em>!`,
+ `Keep a <em>STREAK</em>! ${STREAK[0].from} events in a row and each one counts <em>×${STREAK[0].x}</em>. ${STREAK[1].from} in a row? <em>×${STREAK[1].x}</em>!`,
+ `Podium in an event challenge? 1st <em>+${MI.first}</em>, 2nd <em>+${MI.second}</em>, 3rd <em>+${MI.third}</em> KM!`,
+ `The first rider to reach <em>TARIFA</em> wins <em>WĒRF RIDER OF THE YEAR</em>!`,
+ `Nobody there by 1 August 2027? Then the most km wins. A tie goes to whoever rode more events.`,
+ `But watch out! At the end of the season each goal you didn't hit is <em>−${PEN.missed} KM</em>, and no goal at all is <em>−${PEN.nogoal} KM</em>!`,
+ `Your very own kite legend is about to unfold! <em>LETSSSS GOOOO!</em>`
+];
+const box=document.getElementById('dlg'),tx=document.getElementById('dtext'),pg=document.getElementById('dpg');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,timer=null;
+function show(n){
+  clearInterval(timer);i=n;pg.textContent=(i+1)+'/'+PAGES.length;
+  const html=PAGES[i];
+  if(still){tx.innerHTML=html;box.classList.remove('typing');return;}
+  // type out character by character, keeping <em> tags whole
+  const parts=html.split(/(<[^>]+>)/);let pi=0,ci=0,out='';
+  box.classList.add('typing');
+  timer=setInterval(()=>{
+    while(pi<parts.length&&parts[pi].startsWith('<')){out+=parts[pi];pi++;ci=0;}
+    if(pi>=parts.length){clearInterval(timer);timer=null;box.classList.remove('typing');tx.innerHTML=html;return;}
+    out+=parts[pi][ci++];if(ci>=parts[pi].length){pi++;ci=0;}
+    tx.innerHTML=out;
+  },28);
+}
+function next(){
+  if(timer){clearInterval(timer);timer=null;tx.innerHTML=PAGES[i];box.classList.remove('typing');return;}
+  show((i+1)%PAGES.length);
+}
+box.addEventListener('click',next);
+box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}});
+let started=false;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting&&!started){started=true;show(0);o.disconnect();}},{threshold:.3}).observe(box);
+pg.textContent='1/'+PAGES.length;
+
+// halftone shade: dots grow toward a half circle rising from the bottom
+const sec=document.getElementById('hero'),cv=document.getElementById('ht');
+function shade(){
+  const r=devicePixelRatio||1,w=sec.clientWidth,h=sec.clientHeight;
+  cv.width=Math.round(w*r);cv.height=Math.round(h*r);
+  const x=cv.getContext('2d');x.scale(r,r);
+  const step=12,cxp=w/2,cyp=h,R=Math.max(w*.6,h*.85),mx=step*.42;
+  for(let y=step/2;y<h+step;y+=step)for(let xx=(Math.round(y/step)%2)*step/2;xx<w+step;xx+=step){
+    const d=Math.hypot(xx-cxp,(y-cyp))/R,s=1-d;
+    if(s<=0)continue;
+    const rad=mx*Math.min(1,s*1.35);if(rad<.6)continue;
+    x.fillStyle=`rgba(10,163,154,${(.18+.42*s).toFixed(3)})`;
+    x.beginPath();x.arc(xx,y,rad,0,Math.PI*2);x.fill();
+  }
+}
+shade();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(shade,120);});
+}
+
+// ---- share card (1080x1350, fits Instagram feed and stories) ----
+{
+const CW=1080,CH=1350,F1='"Press Start 2P",monospace',F2='VT323,monospace';
+const C={bg:'#04201f',deep:'#021312',teal:'#0aa39a',lime:'#b6ff3b',ink:'#e9fff6',dim:'#7fbfb6',gold:'#ffd23a',red:'#ff4f5a'};
+function spaced(x,str,cx,y,sp){const w=[...str].reduce((s,c)=>s+x.measureText(c).width+sp,-sp);let px=cx-w/2;
+  for(const c of str){x.fillText(c,px,y);px+=x.measureText(c).width+sp;}return w;}
+function fitFont(x,str,font,size,maxW){let s=size;do{x.font=`${s}px ${font}`;s-=2;}while(x.measureText(str).width>maxW&&s>14);}
+async function makeCard(p,rank){
+  try{await Promise.all([document.fonts.load(`40px "Press Start 2P"`),document.fonts.load(`40px VT323`)]);}catch(e){}
+  const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  x.fillStyle=C.bg;x.fillRect(0,0,CW,CH);
+  // halftone half circle
+  for(let y=15;y<CH+30;y+=30)for(let i=(Math.round(y/30)%2)*15;i<CW+30;i+=30){
+    const s=1-Math.hypot(i-CW/2,y-CH)/1150;if(s<=0)continue;const r=13*Math.min(1,s*1.35);if(r<1.5)continue;
+    x.fillStyle=`rgba(10,163,154,${(.16+.38*s).toFixed(3)})`;x.beginPath();x.arc(i,y,r,0,7);x.fill();}
+  x.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<CH;y+=6)x.fillRect(0,y,CW,3);
+  x.strokeStyle=C.teal;x.lineWidth=8;x.strokeRect(24,24,CW-48,CH-48);
+  x.textBaseline='alphabetic';x.textAlign='left';
+  // title
+  x.font=`92px ${F1}`;const tw=x.measureText('WĒRF CUP').width,tx=(CW-tw)/2;
+  x.fillStyle=C.teal;x.fillText('WĒRF CUP',tx+9,170);x.fillStyle=C.ink;x.fillText('WĒRF CUP',tx,161);
+  x.font=`24px ${F1}`;x.fillStyle=C.lime;const sw=spaced(x,'THE ROAD TO LEGEND',CW/2,236,9);
+  x.fillStyle=C.teal;[[70,CW/2-sw/2-26],[CW/2+sw/2+26,CW-70]].forEach(([a,b])=>{x.fillRect(a,214,b-a,5);x.fillRect(a,228,b-a,5);});
+  // avatar panel
+  x.fillStyle='rgba(2,19,18,.82)';x.fillRect(80,290,380,470);x.strokeStyle=C.teal;x.lineWidth=6;x.strokeRect(80,290,380,470);
+  const sp=sprite(p.av),k=Math.floor(Math.min(320/sp.width,400/sp.height));
+  x.drawImage(sp,0,0,sp.width,sp.height,270-sp.width*k/2,740-sp.height*k,sp.width*k,sp.height*k);
+  // right column
+  const RX=510,RW=490;
+  x.fillStyle=C.dim;x.font=`38px ${F2}`;x.fillText('PLAYER',RX,330);
+  fitFont(x,p.name.toUpperCase(),F1,44,RW);x.fillStyle=C.ink;x.fillText(p.name.toUpperCase(),RX,388);
+  x.fillStyle=C.dim;x.font=`38px ${F2}`;x.fillText('RANK',RX,460);
+  x.font=`64px ${F1}`;x.fillStyle=rank===1?C.gold:C.lime;x.fillText(ord(rank).toUpperCase(),RX,536);
+  x.fillStyle=C.dim;x.font=`38px ${F2}`;x.fillText('DISTANCE',RX,608);
+  x.font=`64px ${F1}`;x.fillStyle=C.lime;const kms=String(p.m).padStart(4,'0');x.fillText(kms,RX,684);
+  const kw=x.measureText(kms).width;x.font=`30px ${F1}`;x.fillStyle=C.ink;x.fillText('KM',RX+kw+16,684);
+  const n=nextStop(p.m);x.font=`40px ${F2}`;x.fillStyle=C.ink;
+  x.fillText(n?`${n.mi-p.m} km to ${n.name}`:'Made it to Tarifa!',RX,746);
+  // mini map
+  const MX=80,MY=790,MW=920,MH=230,S=4,q=posAt(p.m),cw=MW/S,ch=MH/S;
+  let sx=Math.max(0,Math.min(W-cw,q.x-cw/2)),sy=Math.max(0,Math.min(H-ch,q.y-ch/2));
+  x.drawImage(document.getElementById('eu'),sx,sy,cw,ch,MX,MY,MW,MH);
+  x.strokeStyle=C.teal;x.lineWidth=6;x.strokeRect(MX,MY,MW,MH);
+  x.save();x.beginPath();x.rect(MX,MY,MW,MH);x.clip();
+  STOPS.forEach((s,i)=>{const pp=pts[i],X=MX+(pp.x-sx)*S,Y=MY+(pp.y-sy)*S;if(X<MX-40||X>MX+MW+40||Y<MY-40||Y>MY+MH+40)return;
+    const last=i===STOPS.length-1;x.fillStyle=last?C.gold:(p.m>=s.mi?C.lime:C.deep);x.fillRect(X-9,Y-9,18,18);x.strokeStyle=last?C.deep:C.lime;x.lineWidth=4;x.strokeRect(X-9,Y-9,18,18);
+    if(!(s.major||s===nextStop(p.m)))return;
+    x.font=`30px ${F2}`;const lw=x.measureText(s.name).width+14;const lx=Math.min(MX+MW-lw-6,X+16);x.fillStyle=C.deep;x.fillRect(lx,Y-34,lw,32);x.fillStyle=C.ink;x.fillText(s.name,lx+7,Y-10);});
+  const RXp=MX+(q.x-sx)*S,RYp=MY+(q.y-sy)*S,mk=4;
+  x.drawImage(sp,0,0,sp.width,sp.height,RXp-sp.width*mk/2,RYp-sp.height*mk,sp.width*mk,sp.height*mk);
+  x.restore();
+  // stats chips
+  const med=[[C.gold,p.first],['#cfd8dc',p.second],['#d0814a',p.third]].filter(m=>m[1]>0);
+  const chips=[['EVENTS',p.event||0]];if(p.down)chips.push(['DOWNWINDERS',p.down]);
+  if(bestStreak(p)>=2)chips.push(['STREAK',bestStreak(p)]);
+  chips.push(['MEDALS',med.length?null:0],['GOALS',p.set||0],['GOALS HIT',p.hit||0]);
+  x.font=`36px ${F2}`;
+  const cwid=chips.map(([l,v])=>x.measureText(l+' ').width+(v===null?med.reduce((s,m)=>s+30+x.measureText(String(m[1])).width+12,0):x.measureText(String(v)).width)+28);
+  let rows=[[]],rw=[0];cwid.forEach((w,i)=>{if(rw[rw.length-1]+w>920){rows.push([]);rw.push(0);}rows[rows.length-1].push(i);rw[rw.length-1]+=w+12;});
+  rows.forEach((r,ri)=>{let cx=CW/2-(rw[ri]-12)/2;const cy=1046+ri*60;r.forEach(i=>{const [l,v]=chips[i],w=cwid[i];
+    x.fillStyle='rgba(6,42,40,.95)';x.fillRect(cx,cy,w,48);x.strokeStyle='#0d6b63';x.lineWidth=3;x.strokeRect(cx,cy,w,48);
+    x.fillStyle=C.dim;x.fillText(l,cx+14,cy+35);let vx=cx+14+x.measureText(l+' ').width;x.fillStyle=C.ink;
+    if(v===null)med.forEach(([col,cnt])=>{x.fillStyle=col;x.beginPath();x.arc(vx+12,cy+24,11,0,7);x.fill();x.fillStyle=C.ink;x.fillText(String(cnt),vx+30,cy+35);vx+=30+x.measureText(String(cnt)).width+12;});
+    else x.fillText(String(v),vx,cy+35);cx+=w+12;});});
+  // progress Amsterdam -> Tarifa
+  const BY=1046+rows.length*60+30,pr=Math.min(1,p.m/END);
+  x.font=`32px ${F2}`;x.fillStyle=C.dim;x.fillText('AMSTERDAM',80,BY);x.textAlign='right';x.fillText('TARIFA',1000,BY);x.textAlign='left';
+  x.fillStyle='#011';x.fillRect(80,BY+12,920,30);x.fillStyle=C.lime;x.fillRect(84,BY+16,Math.max(0,912*pr),22);
+  x.strokeStyle=C.teal;x.lineWidth=4;x.strokeRect(80,BY+12,920,30);
+  x.fillStyle=C.lime;x.fillRect(56,CH-96,CW-112,58);x.fillStyle=C.deep;x.fillRect(56,CH-38,CW-112,6);x.textAlign='center';fitFont(x,'FOLLOW @KITEWERF ON INSTAGRAM',F1,24,CW-160);x.fillStyle=C.deep;x.fillText('FOLLOW @KITEWERF ON INSTAGRAM',CW/2,CH-54);x.textAlign='left';
+  return c;
+}
+const shm=document.getElementById('shm'),img=document.getElementById('shimg'),save=document.getElementById('shsave'),go=document.getElementById('shgo');
+let curFile=null,curText='',lastFocus=null,url=null,curName='',curBlob=null,dl=null;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d;}).catch(()=>{});
+save.addEventListener('click',async()=>{if(!dl||!curBlob)return;try{await dl.save({filename:curName,data:curBlob});}catch(e){document.getElementById('shhint').textContent='Not saved. Long-press the image to save it instead.';}});
+async function openShare(i){
+  const p=ranked[i];if(!p)return;lastFocus=document.activeElement;
+  shm.hidden=false;img.removeAttribute('src');img.alt='Making the card…';document.getElementById('shx').focus();
+  const c=await makeCard(p,i+1);
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+  const fname='werf-cup-'+p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';
+  curFile=new File([blob],fname,{type:'image/png'});
+  const n=nextStop(p.m);
+  curText=`${p.name} is ${ord(i+1)} in the WĒRF CUP with ${p.m} km`+(n?`, ${n.mi-p.m} km to ${n.name}.`:', and made it to Tarifa!')+' The road to legend: Amsterdam to Tarifa 🏄\nFollow @kitewerf on Instagram: https://www.instagram.com/kitewerf/';
+  img.src=url;img.alt=`WĒRF CUP card: ${curText}`;curName=fname;curBlob=blob;
+  save.hidden=!dl;
+  const ok=!!(navigator.canShare&&navigator.canShare({files:[curFile]}));
+  go.hidden=!ok;document.getElementById('shhint').textContent=ok?'Tap SHARE and pick Instagram or WhatsApp, or long-press the image to save it.':'Long-press the image to save it, then post it on Instagram or WhatsApp.';
+}
+function closeShare(){shm.hidden=true;if(lastFocus)lastFocus.focus();}
+go.addEventListener('click',async()=>{try{await navigator.share({files:[curFile],text:curText});}catch(e){if(e.name!=='AbortError'){document.getElementById('shhint').textContent='Sharing is blocked here. Long-press the image to save it, then post it from your gallery.';}}});
+document.getElementById('shx').addEventListener('click',closeShare);
+shm.addEventListener('click',e=>{if(e.target===shm)closeShare();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!shm.hidden)closeShare();});
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.shr');if(b)openShare(+b.dataset.i);});
+document.getElementById('fshr').addEventListener('click',()=>{if(foundIdx>=0)openShare(foundIdx);});
+}
+// ---- trophy ----
+const CUP=["..............","..KKKKKKKKKK..","KKKYYYYYYYYKKK","KYKYYWYYYYYKYK","KYKYYWYYYYYKYK","KYKYYYYYYYYKYK",".KKYYYYYYYYKK.","...KYYYYYYK...","....KYYYYK....",".....KYYK.....",".....KYYK.....","....KKYYKK....","...KTTTTTTK...","...KTLLLLTK...","...KTTTTTTK...","...KKKKKKKK..."];
+const ux=document.getElementById('cup').getContext('2d'),cp={K:'#04201f',Y:'#ffd23a',W:'#fff6c8',T:'#0aa39a',L:'#b6ff3b',D:'#e0a800'};
+const OX=6,OY=5,STARS=[[2,3],[22,1],[23,15],[1,17],[12,0]];
+function star(x,y,s){ux.fillStyle='#fffbe0';ux.fillRect(x,y,1,1);if(s>0){ux.fillStyle='#fff';[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>ux.fillRect(x+a,y+b,1,1));}
+  if(s>1){ux.fillStyle='rgba(255,246,200,.7)';[[2,0],[-2,0],[0,2],[0,-2]].forEach(([a,b])=>ux.fillRect(x+a,y+b,1,1));}}
+function drawCup(f){
+  ux.clearRect(0,0,26,24);
+  const band=f%40-8;
+  CUP.forEach((l,y)=>[...l].forEach((ch,i)=>{if(!cp[ch])return;let c=cp[ch];
+    if(ch==='Y'){const d=i+y-band;if(d===0||d===1)c='#fffbe0';else if(i>=9&&i<=10)c=cp.D;}
+    ux.fillStyle=c;ux.fillRect(OX+i,OY+y,1,1);}));
+  STARS.forEach(([x,y],k)=>{const p=(f+k*7)%24;star(x,y,p<3?p:p<6?5-p:-1);});
+}
+let cf=0;drawCup(10);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>drawCup(cf++),90);
+}
+</script>
+</body>
+</html>
