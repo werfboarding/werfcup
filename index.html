@@ -1546,7 +1546,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>drawC
 (()=>{if(location.hostname!=='cup.werfboarding.com')return;let base=null,busy=false;
 const get=()=>fetch('/?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).catch(()=>null);
 get().then(t=>{base=t;});
-const check=async()=>{if(busy||document.visibilityState!=='visible'||base===null)return;busy=true;const t=await get();busy=false;if(t&&t!==base)location.reload();};
+const check=async()=>{if(busy||document.visibilityState!=='visible'||base===null)return;busy=true;const t=await get();busy=false;if(t&&t!==base)location.replace('/?v='+Date.now());};
 document.addEventListener('visibilitychange',check);addEventListener('pageshow',e=>{if(e.persisted)check();});addEventListener('focus',check);})();
 </script>
 </body>
