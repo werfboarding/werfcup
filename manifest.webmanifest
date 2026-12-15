@@ -1,0 +1,22 @@
+{
+ "name": "WĒRF CUP – The Road to Legend",
+ "short_name": "WĒRF CUP",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#101830",
+ "theme_color": "#101830",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
