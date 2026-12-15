@@ -1200,9 +1200,10 @@ window.sharePage=async function(btn){
 // Mr. Z: blue wetsuit with a red Z on the chest
 const CHASER=(()=>{const c=sprite({head:'curly',S:'#f0c4a4',H:'#f4d468',W:'#2457c9',A:'#2457c9',R:'#2457c9',L:'#1a3a8a',B:'#f0c4a4',smile:1}),z=c.getContext('2d'),o=c.height-18;
   z.fillStyle='#e0314b';[[5,11],[6,11],[7,11],[8,11],[7,12],[6,13],[5,14],[6,14],[7,14],[8,14]].forEach(([i,j])=>z.fillRect(i,j+o,1,1));
-  // silly glasses: big pink frames, cross-eyed pupils
-  z.fillStyle='#f850a8';z.fillRect(1,4+o,5,4);z.fillRect(8,4+o,5,4);z.fillRect(6,5+o,2,1);z.fillStyle='#fff';z.fillRect(2,5+o,3,2);z.fillRect(9,5+o,3,2);
-  z.fillStyle='#0a0d0d';z.fillRect(4,6+o,1,1);z.fillRect(9,5+o,1,1);return c;})();
+  // silly oversized oakley-style wraparound shades with mirrored rainbow lens
+  z.fillStyle='#0a0d0d';z.fillRect(0,4+o,14,1);z.fillRect(0,5+o,1,1);z.fillRect(13,5+o,1,1);
+  ['#f84828','#f87828','#f8b028','#f8e048','#98e870','#48d8c8','#48a8f8','#4878f0','#6a58e0','#a058e0','#d058c8','#f05898'].forEach((c2,i)=>{z.fillStyle=c2;z.fillRect(1+i,5+o,1,2);});
+  z.fillStyle='#4878f0';z.fillRect(2,7+o,4,1);z.fillRect(8,7+o,4,1);z.fillStyle='#fff';z.fillRect(3,5+o,2,1);z.fillRect(10,5+o,1,1);return c;})();
 // final boss at the Balneario de Tarifa: giant Mr. Z charges with his kite low in front.
 // clear his lines and his board 3 times to beat him.
 const BS=3;
