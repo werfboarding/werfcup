@@ -205,6 +205,7 @@ canvas{image-rendering:pixelated;display:block}
   <div class="wrap">
     <h2>TOP RIDERS</h2>
     <div class="pod" id="pod"></div>
+    <div class="scup"><button class="shine" id="shpod">✦ SHARE PODIUM ✦</button></div>
   </div>
 </section>
 
@@ -945,6 +946,56 @@ async function openShare(i){
   go.hidden=!ok;document.getElementById('shhint').textContent=ok?'Tap SHARE and pick Instagram or WhatsApp, or long-press the image to save it.':'Long-press the image to save it, then post it on Instagram or WhatsApp.';
 }
 window.openShare=openShare;
+
+async function makePodium(){
+  try{await Promise.all([document.fonts.load(`40px "Press Start 2P"`),document.fonts.load(`40px VT323`)]);}catch(e){}
+  const c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');x.imageSmoothingEnabled=false;
+  x.fillStyle=C.bg;x.fillRect(0,0,CW,CH);
+  for(let y=15;y<CH+30;y+=30)for(let i=(Math.round(y/30)%2)*15;i<CW+30;i+=30){
+    const s=1-Math.hypot(i-CW/2,y-CH)/1150;if(s<=0)continue;const r=13*Math.min(1,s*1.35);if(r<1.5)continue;
+    x.fillStyle=`rgba(104,160,248,${(.16+.38*s).toFixed(3)})`;x.beginPath();x.arc(i,y,r,0,7);x.fill();}
+  x.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<CH;y+=6)x.fillRect(0,y,CW,3);
+  x.strokeStyle=C.teal;x.lineWidth=8;x.strokeRect(24,24,CW-48,CH-48);
+  // wordmark from the page title
+  try{const svg=document.querySelector('.wm').outerHTML.replace('class="sh"','fill="'+C.deep+'"').replace('class="fg"','fill="'+C.lime+'"').replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ');
+    const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await im.decode();
+    const w=640,h=w*im.height/im.width;x.drawImage(im,(CW-w)/2,60,w,h);}catch(e){}
+  x.textAlign='center';x.font=`30px ${F1}`;x.fillStyle=C.gold;spaced(x,'CUP',CW/2,262,18);
+  x.font=`26px ${F1}`;x.fillStyle=C.lime;const sw=spaced(x,'CURRENT PODIUM',CW/2,330,8);
+  x.fillStyle=C.teal;[[70,CW/2-sw/2-26],[CW/2+sw/2+26,CW-70]].forEach(([a,b])=>{x.fillRect(a,308,b-a,5);x.fillRect(a,322,b-a,5);});
+  x.font=`32px ${F2}`;x.fillStyle=C.dim;x.fillText(UPDATED.toUpperCase(),CW/2,376);
+  // podium blocks
+  const base=1150,slots=[{r:1,cx:CW/2,h:330,col:C.lime},{r:0,cx:CW/2-300,h:240,col:C.teal},{r:2,cx:CW/2+300,h:200,col:'#a070e0'}];
+  const order=[1,0,2];// draw 2nd,1st,3rd
+  slots.forEach(s=>{const p=ranked[s.r===1?0:s.r===0?1:2];const top=base-s.h,w=270;
+    x.fillStyle='#000';x.fillRect(s.cx-w/2+10,top+10,w,s.h);x.fillStyle=s.col;x.fillRect(s.cx-w/2,top,w,s.h);
+    x.fillStyle='rgba(0,0,0,.12)';for(let y=top;y<base;y+=8)x.fillRect(s.cx-w/2,y,w,3);
+    x.strokeStyle=C.deep;x.lineWidth=6;x.strokeRect(s.cx-w/2,top,w,s.h);
+    const place=s.r===1?1:s.r===0?2:3;x.font=`72px ${F1}`;x.fillStyle=C.deep;x.fillText(String(place),s.cx,top+96);
+    if(!p)return;
+    x.font=`38px ${F2}`;x.fillStyle=C.deep;x.fillText(p.m+' KM',s.cx,top+150);
+    const sp=sprite(p.av),k=place===1?13:11,sw2=sp.width*k,sh2=sp.height*k;
+    x.drawImage(sp,0,0,sp.width,sp.height,s.cx-sw2/2,top-sh2-62,sw2,sh2);
+    fitFont(x,p.name.toUpperCase(),F1,place===1?30:24,250);x.fillStyle=place===1?C.gold:C.ink;x.fillText(p.name.toUpperCase(),s.cx,top-22);
+    if(place===1){x.font=`44px ${F1}`;x.fillStyle=C.gold;x.fillText('♛',s.cx,top-sh2-78);}
+  });
+  x.fillStyle=C.lime;x.fillRect(56,CH-170,CW-112,58);x.fillStyle=C.deep;x.fillRect(56,CH-112,CW-112,6);
+  fitFont(x,'FOLLOW @KITEWERF ON INSTAGRAM',F1,24,CW-160);x.fillStyle=C.deep;x.fillText('FOLLOW @KITEWERF ON INSTAGRAM',CW/2,CH-128);
+  x.font=`36px ${F2}`;x.fillStyle=C.ink;x.fillText('cup.werfboarding.com',CW/2,CH-60);
+  x.textAlign='left';return c;
+}
+async function openPodium(){
+  lastFocus=document.activeElement;shm.hidden=false;img.removeAttribute('src');img.alt='Making the podium…';document.getElementById('shx').focus();
+  const c=await makePodium();const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);
+  const fname='werf-cup-podium.png';curFile=new File([blob],fname,{type:'image/png'});
+  const t3=ranked.slice(0,3).map((p,i)=>`${ord(i+1)} ${p.name} (${p.m} km)`).join(', ');
+  curText=`WĒRF CUP podium, ${UPDATED}: ${t3}. Who's next on the road to Tarifa?\nhttps://cup.werfboarding.com/\nFollow @kitewerf on Instagram`;
+  img.src=url;img.alt='WĒRF CUP podium: '+t3;curName=fname;curBlob=blob;save.hidden=!dl;
+  const ok=!!(navigator.canShare&&navigator.canShare({files:[curFile]}));
+  go.hidden=!ok;document.getElementById('shhint').textContent=ok?'Tap SHARE and pick Instagram or WhatsApp, or long-press the image to save it.':'Long-press the image to save it, then post it on Instagram or WhatsApp.';
+}
+document.getElementById('shpod').addEventListener('click',openPodium);
 function closeShare(){shm.hidden=true;if(lastFocus)lastFocus.focus();}
 go.addEventListener('click',async()=>{try{await navigator.share({files:[curFile],text:curText});}catch(e){if(e.name!=='AbortError'){document.getElementById('shhint').textContent='Sharing is blocked here. Long-press the image to save it, then post it from your gallery.';}}});
 document.getElementById('shx').addEventListener('click',closeShare);
