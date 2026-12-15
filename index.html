@@ -242,7 +242,7 @@ canvas{image-rendering:pixelated;display:block}
 <section class="hs">
   <div class="wrap">
     <h2>RANKING</h2>
-    <p class="rtip">Tap a rider to open their profile.</p>
+    <p class="rtip">Tap a rider to open their card and share it.</p>
     <div id="list"></div>
     <p class="upd" id="upd"></p>
   </div>
@@ -824,11 +824,9 @@ for(let i=0;i<Math.max(10,ranked.length);i++){
       if(!o)list.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
     list.after(b);}}
 document.getElementById('upd').textContent='Last update: '+UPDATED;
-// tap a ranking row to open that rider's profile (same as tapping them in PLAYERS)
-function openRow(r){const p=r&&ranked.find(q=>q.name===r.dataset.n);if(!p||!window.openGame)return;
-  openGame(p,()=>{document.getElementById('q').value=p.name;findRider(p.name);
-    document.querySelector('.map').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
-list.querySelectorAll('.row[data-n]').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-label','Open '+r.dataset.n+"'s profile");});
+// tap a ranking row to open that rider's share card
+function openRow(r){const i=r?ranked.findIndex(q=>q.name===r.dataset.n):-1;if(i<0||!window.openShare)return;window.openShare(i);}
+list.querySelectorAll('.row[data-n]').forEach(r=>{r.tabIndex=0;r.setAttribute('role','button');r.setAttribute('aria-label','Open '+r.dataset.n+"'s share card");});
 list.addEventListener('click',e=>{if(e.target.closest('a,button'))return;openRow(e.target.closest('.row[data-n]'));});
 list.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.row[data-n]')){e.preventDefault();openRow(e.target);}});
 
