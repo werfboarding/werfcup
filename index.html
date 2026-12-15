@@ -419,7 +419,7 @@ const CUSTOM = {
  samuel: {head:'fringe',acc:'maracas',S:'#c98a5e',H:'#1c1410',D:'#3a2618',beard:'stubble',W:'#ffdf00',A:'#009c3b',R:'#ffdf00',L:'#1d4fd6',B:'#c98a5e',smile:1},
  lukas:  {head:'swoop',acc:'trooper',S:'#eab896',H:'#111',D:'#8a6a4a',beard:'stubble',W:'#5a6a3a',A:'#4a5a2e',O:'#33401f',R:'#5a6a3a',L:'#5a6a3a',B:'#2a2a1e'},
  loi:    {head:'bald',  acc:'pilgrim',S:'#e8b896',H:'#e8b896',D:'#7a5a3a',beard:'full',W:'#7a5230',A:'#5a3a1e',R:'#7a5230',L:'#5a3a1e',B:'#5a3a1e'},
- elizabete:{head:'swoop',acc:'space',S:'#eeb090',H:'#111',W:'#e8e8f0',A:'#ff7a1a',R:'#e8e8f0',L:'#e8e8f0',B:'#9aa3a8',smile:1},
+ elizabete:{head:'swoop',acc:'space',eye:'#2f6fe0',S:'#eeb090',H:'#f0d070',W:'#e8e8f0',A:'#ff7a1a',R:'#e8e8f0',L:'#e8e8f0',B:'#9aa3a8',smile:1},
  aleksey:{head:'spiky',acc:'popstar',glasses:1,gl:'#ff4fb8',S:'#e2a986',H:'#2b8fff',D:'#2a1d15',beard:'full',W:'#9b5bff',A:'#9b5bff',R:'#9b5bff',L:'#15191b',B:'#f2f0ea'},
  said:   {head:'bald',acc:'scientist',V:'#7dff6a',glasses:1,gl:'#8fd3ff',S:'#c98a5e',H:'#c98a5e',D:'#1c1410',beard:'mustache',W:'#f2f0ea',A:'#f2f0ea',R:'#f2f0ea',L:'#2a2f38',B:'#2a2f38',smile:1},
  wiktor: {head:'fringe',acc:'knight',S:'#f0c0a0',H:'#c9a25c',W:'#9aa3a8',A:'#c8102e',R:'#9aa3a8',L:'#6b7378',B:'#4a4f53'},
@@ -529,7 +529,7 @@ function rows(a){
 function sprite(a){
   const r=rows(a),c=document.createElement('canvas'),x=c.getContext('2d');
   c.width=14;c.height=r.length;
-  const pal={K:a.ghost?'#22305a':'#0a0d0d',E:a.ghost?'#34477e':'#0a0d0d',G:a.gl||'#0a0d0d',M:a.ghost?'#34477e':'#b8434a',V:a.V||'#fff',
+  const pal={K:a.ghost?'#22305a':'#0a0d0d',E:a.ghost?'#34477e':(a.eye||'#0a0d0d'),G:a.gl||'#0a0d0d',M:a.ghost?'#34477e':'#b8434a',V:a.V||'#fff',
     S:a.S,H:a.H,C:a.C||a.H,W:a.W,A:a.A,B:a.B,D:a.D||a.H,R:a.R,L:a.L,T:'#fff4ec',O:a.O||'#ff7a1a',Q:a.shield?'#5b3fd0':'#e0314b',U:'#ffd23a',J:'#fff8ee',Y:'#ffd23a',N:'#9aa3a8',Z:'#ff6a1a',F:'#c89a5c',I:'#68a0f8',X:a.acc==='propeller'?'#e0314b':'#e0314b',P:a.acc==='propeller'?'#2b63ff':'#5b3fd0'};
   const RB=['#ff3b3b','#ff9a1f','#ffe23a','#3fd16a','#2b8fff','#9b5bff'],off=r.length-18;
   r.forEach((l,y)=>[...l].forEach((ch,i)=>{if(!pal[ch])return;let col=pal[ch];
