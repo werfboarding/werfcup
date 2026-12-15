@@ -900,8 +900,8 @@ function step(k){
   st.spark=st.spark.filter(s=>(s.t-=k)>0);
   // shark: a fin swims in, then the shark leaps out of the water
   st.sharkCD-=st.speed*k;
-  if(st.sharkCD<=0&&st.score>=5){st.sharks.push({x:GW+10,t:0,leap:0});st.sharkCD=420+Math.random()*500;}
-  st.sharks.forEach(s=>{s.x-=(st.speed+.5)*k;if(!s.leap&&s.x<84)s.leap=1;if(s.leap&&s.leap<2){s.t+=k/46;if(s.t>=1)s.leap=2;}});
+  if(st.sharkCD<=0&&st.score>=10){st.sharks.push({x:GW+10,t:0,leap:0});st.sharkCD=650+Math.random()*600;}
+  st.sharks.forEach(s=>{s.x-=st.speed*k;if(!s.leap&&s.x<95)s.leap=1;if(s.leap&&s.leap<2){s.t+=k/60;if(s.t>=1)s.leap=2;}});
   // chaser: a curly blond rider sneaks up from behind and overtakes you
   st.chaseCD-=st.speed*k;
   if(!st.chaser&&st.chaseCD<=0&&st.score>=8){st.chaser={x:-90,bob:0};st.chaseCD=700+Math.random()*700;}
@@ -910,8 +910,8 @@ function step(k){
   const rx=40,feet=SEA+st.y,RH0=rider?rider.height:18;
   const hitBox=(ax,ay,aw,ah)=>ax<rx+12&&ax+aw>rx+2&&ay<feet-2&&ay+ah>feet-RH0+3;
   const die=()=>{st.dead=true;if(st.score>st.best){st.best=st.score;setBest(pname,st.score);}};
-  for(const s of st.sharks){const sy=s.leap?SEA-Math.sin(Math.PI*Math.min(1,s.t))*42:SEA;
-    if(s.leap===1&&hitBox(s.x-11,sy-7,22,13)){die();return;}
+  for(const s of st.sharks){const sy=s.leap?SEA-Math.sin(Math.PI*Math.min(1,s.t))*20:SEA;
+    if(s.leap===1&&hitBox(s.x-7,sy-4,14,8)){die();return;}
     if(!s.done&&s.leap===2){s.done=1;st.score+=2;st.msg='SHARK DODGED! +2';st.msgT=60;}}
   st.sharks=st.sharks.filter(s=>s.x>-30);
   if(st.chaser){const c=st.chaser;if(hitBox(c.x,SEA-16,12,16)){die();return;}
@@ -966,7 +966,7 @@ function draw(){
   st.sharks.forEach(s=>{const X=Math.round(s.x);
     if(!s.leap||s.leap===2&&s.t>=1){if(s.leap===2)return;x.fillStyle='#101830';x.fillRect(X-1,SEA-8,6,8);x.fillStyle='#8898b0';x.fillRect(X,SEA-7,4,7);x.fillRect(X+4,SEA-3,2,3);
       x.fillStyle='#f8f8f8';x.fillRect(X-4,SEA,12,1);return;}
-    const p=Math.min(1,s.t),Y=SEA-Math.sin(Math.PI*p)*42;x.save();x.translate(X,Y);x.rotate((p-.5)*1.6);x.scale(1.5,1.5);
+    const p=Math.min(1,s.t),Y=SEA-Math.sin(Math.PI*p)*20;x.save();x.translate(X,Y);x.rotate((p-.5)*1.2);x.scale(1.3,1.3);
     x.fillStyle='#101830';x.fillRect(-10,-5,20,10);x.fillStyle='#8898b0';x.fillRect(-9,-4,18,8);x.fillStyle='#f0f0f0';x.fillRect(-9,1,15,3);
     x.fillStyle='#8898b0';x.fillRect(-2,-8,4,4);x.fillRect(8,-6,3,4);x.fillRect(8,2,3,4);x.fillStyle='#101830';x.fillRect(-7,-2,2,2);
     x.fillStyle='#d04848';x.fillRect(-9,1,5,2);x.fillStyle='#f8f8f8';x.fillRect(-9,1,1,1);x.fillRect(-7,1,1,1);x.fillRect(-8,2,1,1);x.fillRect(-6,2,1,1);x.restore();});
