@@ -209,6 +209,9 @@ canvas{image-rendering:pixelated;display:block}
 .st{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:17px;line-height:1.1;margin-top:-2px}
 .st span{background:#1a2650;border:2px solid #34477e;padding:2px 7px;color:var(--dim)}
 .st span{white-space:nowrap}
+.st a.gl{background:#1a2650;border:2px solid var(--gold);padding:2px 7px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.st a.gl i{font-style:normal;color:var(--gold)}
+.st a.gl:hover,.st a.gl:focus-visible{background:#34477e;outline:none}
 .st b{font-weight:400;color:var(--ink)}
 .nx{display:block;font-size:18px;color:var(--dim)}
 .md{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:3px;vertical-align:0;box-shadow:inset -2px -2px 0 rgba(0,0,0,.25)}
@@ -736,6 +739,7 @@ const pod=document.getElementById('pod');
 });
 
 // ---- high scores ----
+const GOALS_URL='https://docs.google.com/spreadsheets/d/1Acswcp6BMxmymwGikg4L6yw4G8dk5jle6KwFcEBed2k/edit?usp=sharing';
 const list=document.getElementById('list');
 const ord=n=>n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:(n%10<4?n%10:0)]||'th');
 for(let i=0;i<Math.max(10,ranked.length);i++){
@@ -744,7 +748,7 @@ for(let i=0;i<Math.max(10,ranked.length);i++){
   let info='press start';
   if(p){const n=nextStop(p.m),med=[['g',p.first],['s',p.second],['b',p.third]].filter(([,v])=>v>0).map(([c,v])=>`<i class="md ${c}"></i>${v}`).join(' ');
     info=`<span class="nx">${n?`${n.mi-p.m} km to ${esc(n.name)}`:'Made it to Tarifa'}</span>`;
-    var stats=`<div class="st"><span>EVENTS <b>${p.event||0}</b></span>${p.down?`<span>DOWNWINDERS <b>${p.down}</b></span>`:''}${bestStreak(p)>=2?`<span>STREAK <b>${bestStreak(p)}🔥</b></span>`:''}<span>MEDALS <b>${med||'0'}</b></span><span>GOALS <b>${p.set||0}</b></span><span>GOALS HIT <b>${p.hit||0}</b></span><button class="shr" data-i="${i}" aria-label="Share ${esc(p.name)}'s card">SHARE ▸</button></div>`;}
+    var stats=`<div class="st"><span>EVENTS <b>${p.event||0}</b></span>${p.down?`<span>DOWNWINDERS <b>${p.down}</b></span>`:''}${bestStreak(p)>=2?`<span>STREAK <b>${bestStreak(p)}🔥</b></span>`:''}<span>MEDALS <b>${med||'0'}</b></span><a class="gl" href="${GOALS_URL}" target="_blank" rel="noopener" aria-label="${p.set||0} goals. Set a new goal in the WĒRF goals sheet">GOALS <b>${p.set||0}</b> <i>+ SET GOAL</i></a><a class="gl" href="${GOALS_URL}" target="_blank" rel="noopener" aria-label="${p.hit||0} goals hit. Open the WĒRF goals sheet">GOALS HIT <b>${p.hit||0}</b></a><button class="shr" data-i="${i}" aria-label="Share ${esc(p.name)}'s card">SHARE ▸</button></div>`;}
   r.insertAdjacentHTML('beforeend',`<div><div class="nm">${p?esc(p.name):'---'}</div><div class="bd">${info}</div></div><span class="pt">${p?String(p.m).padStart(4,'0'):'0000'}<small>km</small></span>`+(p?stats:''));
   list.appendChild(r);
 }
@@ -757,7 +761,6 @@ for(let i=0;i<Math.max(10,ranked.length);i++){
 document.getElementById('upd').textContent='Last update: '+UPDATED;
 
 // ---- mileage table ----
-const GOALS_URL='https://docs.google.com/spreadsheets/d/1Acswcp6BMxmymwGikg4L6yw4G8dk5jle6KwFcEBed2k/edit?usp=sharing';
 document.getElementById('score').innerHTML=[
  ['Set a season goal',MI.set,`Write your goal for the season in the <a href="${GOALS_URL}" target="_blank" rel="noopener">WĒRF goals sheet</a>: your name and the trick or skill you are going for. The km are added at the next update.`],
  ['Hit a goal',MI.hit,'Land it, then prove it: send a video in the WĒRF group, or make sure Tito or a coach sees it at an event. Once it is confirmed, the km are yours.'],
