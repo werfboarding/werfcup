@@ -390,7 +390,7 @@ footer .px{font-size:11px;color:var(--teal);display:block;margin-bottom:8px;line
 const UPDATED = '18 Dec 2026';
 const MI = {set:50, hit:250, event:125, down:250, first:500, second:300, third:200};
 // end-of-season penalties (applied after 1 Aug 2027): per goal set but not hit, and for no goal set at all
-const PEN = {missed:25, nogoal:125};
+const PEN = {missed:MI.set+25, nogoal:125};
 // streak multiplier: events in a row (events, TRYBE, conditioning trainings, downwinders). From the 3rd in a row the event counts x1.5, from the 5th x2.
 // add streaks:[3,2] to a player = one run of 3 events in a row and one run of 2
 const STREAK = [{from:3, x:1.5}, {from:5, x:2}];
@@ -841,7 +841,7 @@ document.getElementById('score').innerHTML=[
  ['1st place',MI.first,'Win the challenge at a WĒRF event. The judges of that event decide the podium.'],
  ['2nd place',MI.second,'Second in the challenge at a WĒRF event.'],
  ['3rd place',MI.third,'Third in the challenge at a WĒRF event.'],
- ['Goal not hit',-PEN.missed,'At the end of the season, every goal you set but did not reach costs you a few km. Aim high anyway: setting a goal still pays more than it costs.'],
+ ['Goal not hit',-PEN.missed,'At the end of the season, every goal you set but did not reach takes back the km you got for setting it, plus 25 km more. Set goals you really go for!'],
  ['No goal set',-PEN.nogoal,'Finish the season without setting a single goal and you lose more km. Write at least one goal in the sheet!']
 ].map(([a,v,info])=>`<details class="sc${v<0?' neg':''}"><summary><span>${a}</span><b>${v===null?'×'+STREAK[0].x+' / ×'+STREAK[1].x:(v<0?'−'+(-v):'+'+v)+' KM'}</b></summary><div>${info}</div></details>`).join('');
 
