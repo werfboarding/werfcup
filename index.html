@@ -1505,7 +1505,8 @@ function openGameImpl(p,mapFn){
 window.openGame=openGameImpl;
 function closeGame(){gm.hidden=true;cancelAnimationFrame(raf);if(lastFocus)lastFocus.focus();}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();jump();});
-gm.addEventListener('pointerdown',e=>{if(gm.hidden||e.target===cv||e.target===gm||e.target.closest('button,a'))return;e.preventDefault();jump();});
+gm.addEventListener('pointerdown',e=>{if(gm.hidden||e.target===cv||e.target.closest('button,a'))return;e.preventDefault();jump();});
+['touchstart','touchend','contextmenu','selectstart'].forEach(n=>gm.addEventListener(n,e=>{if(e.target.closest('button,a'))return;if(e.cancelable)e.preventDefault();},{passive:false}));
 addEventListener('pointerup',()=>{if(st)release();});
 ['contextmenu','selectstart','touchstart','touchend'].forEach(n=>cv.addEventListener(n,e=>{if(e.cancelable)e.preventDefault();},{passive:false}));
 ['pointerup','pointercancel','pointerleave'].forEach(n=>cv.addEventListener(n,release));
@@ -1521,7 +1522,6 @@ document.getElementById('shcup').addEventListener('click',e=>{if(window.openCupS
 document.getElementById('gshare').addEventListener('click',()=>{const i=ranked.findIndex(r=>r.name===pname);closeGame();if(i>=0)openShare(i);});
 
 document.getElementById('gmap').addEventListener('click',()=>{closeGame();if(onMap)onMap();});
-gm.addEventListener('click',e=>{if(e.target===gm)closeGame();});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!gm.hidden)closeGame();});
 }
 // ---- trophy ----
