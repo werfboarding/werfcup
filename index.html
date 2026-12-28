@@ -100,7 +100,7 @@ canvas{image-rendering:pixelated;display:block}
 <div class="howto" id="howto">
   <div class="wrap">
     <div class="prof" id="tito2"></div>
-    <div class="dlg" id="dlg" role="button" tabindex="0" aria-label="Rules, tap to continue"><p id="dtext" aria-live="polite"></p><span class="pg" id="dpg"></span><span class="arw" aria-hidden="true">▼</span></div>
+    <div class="dlg" id="dlg" role="button" tabindex="0" aria-label="Rules, tap to continue"><div class="dbox"><p id="dtext" aria-live="polite"></p></div><span class="pg" id="dpg"></span><span class="arw" aria-hidden="true">▼</span></div>
     <p class="tap">Tap the box to continue.</p>
   </div>
 </div>
@@ -575,6 +575,9 @@ footer{background:var(--deep)}footer .px{color:var(--lime)}
 .party .tok,.party .stop,.party .ico,.party .city:not(.on) span{opacity:0;transition:opacity .3s}
 .city,.stop,.ico{transition:opacity .3s}.party .city:not(.on){opacity:.55}
 @keyframes dance{0%,100%{transform:rotate(-8deg)}20%{transform:translateY(-5%) rotate(6deg)}40%{transform:rotate(-8deg)}50%{transform:scaleX(.15)}60%{transform:scaleX(-1) rotate(-8deg)}80%{transform:scaleX(-1) translateY(-5%) rotate(6deg)}95%{transform:scaleX(-.15)}}
+/* Tito a little higher, and a text box that never changes height */
+#tito2{position:relative;top:-14px}
+.dlg .dbox{display:grid}.dlg .dbox p{grid-area:1/1;min-height:0;line-height:1.9;padding-bottom:14px}.dlg .gh{visibility:hidden;pointer-events:none}
 </style>
 <footer><a class="ig" href="https://www.instagram.com/kitewerf/" target="_blank" rel="noopener">FOLLOW @KITEWERF ▸</a><span class="px">GAME OVER IS NEVER</span>WĒRF crew · Amsterdam · Wijk aan Zee</footer>
 
@@ -678,7 +681,7 @@ function heroDraw(x,a){
   const A=a.acc,GL=a.GL||a.S,S=a.S,H=a.H||a.C||'#2a1d15',W=a.W,R=a.R||W,L=a.L||'#22304c',B=a.B||'#22304c',HB=[34,46,96,120];
   const wavy=a.head==='wavy';if(wavy){sh('M36 60 C22 64 20 76 25 83 C18 90 21 100 27 103 C25 111 34 117 42 112 L48 80Z',H,HB);sh('M104 60 C118 64 120 76 115 83 C122 90 119 100 113 103 C115 111 106 117 98 112 L92 80Z',H,HB);}
   const long=a.head==='long',hood=a.head==='hood',hat=['wizard','viking','propeller','fisher','trooper','space','dutch','pirate','knight','pilgrim','farmer','painter','matador'].includes(A);
-  const gold=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);[[0,'#fff0b0'],[.22,'#ffd24a'],[.5,'#f3b01e'],[.62,'#ffd968'],[1,'#c97a10']].forEach(([o,c])=>g.addColorStop(o,c));return g;},blk=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#3a3d4b');g.addColorStop(.5,'#1d1f29');g.addColorStop(1,'#101118');return g;};
+  const gold=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);[[0,'#c9ae45'],[.16,'#fbf3bd'],[.3,'#c4a637'],[.5,'#8d7318'],[.64,'#d9c062'],[.8,'#927818'],[1,'#574609']].forEach(([o,c])=>g.addColorStop(o,c));return g;},blk=(x0,y0,x1,y1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,'#3a3d4b');g.addColorStop(.5,'#1d1f29');g.addColorStop(1,'#101118');return g;};
   // --- behind the body
   if(A==='hero'||A==='king')sh('M48 122 C30 140 26 164 22 178 C44 186 96 186 118 178 C114 164 110 140 92 122Z','#d52b1e',[40,120,90,186]);
   if(long){if(a.curly){[[30,92],[28,106],[32,120],[42,130],[110,92],[112,106],[108,120],[98,130],[56,132],[84,132]].forEach(([p,q])=>el(p,q,14,14,H));}
@@ -729,24 +732,24 @@ function heroDraw(x,a){
   x.fillStyle='#1a1f5538';x.fill(E(70,116,34,12));
   x.restore();
   if(A==='knight'){sh('M20 130 H46 V148 C46 160 34 166 33 167 C32 166 20 160 20 148Z','#d63a48',[20,130,44,166]);line('M33 134 V160 M24 145 H42','#ffd23a',3.5);}
-  if(A==='poncho'){ // surf changing robe: gold shell, black panels, black fleece inside
-    const d='#8a4f08',hi='#fff3c4',F=a.F,fuzz=(p,w)=>{line(p,F,w);x.setLineDash([.1,2.700]);line(p,mix(F,'#aab2d0',.3),w*.4);x.setLineDash([]);};
+  if(A==='poncho'){ // changing robe: shiny gold all over, black zip and cords, black fleece in the hood
+    const d='#4a3a06',hi='#fffbe0',F=a.F,fuzz=(p,w)=>{line(p,F,w);x.setLineDash([.1,2.700]);line(p,mix(F,'#aab2d0',.3),w*.4);x.setLineDash([]);},fold=(p,w=1.300)=>line(p,d+'99',w),shine=(p,w=1.800)=>line(p,hi+'cc',w);
     line('M47.500 184 V180.500 M52 184.500 V180 M56.500 184.500 V180.500 M83.500 184.500 V180.500 M88 184.500 V180 M92.500 184 V180.500',mix(S,'#8a3a4a',.45),1.200);
-    const co=P('M50 114 C36 122 33 146 31 163 C42 171 98 171 109 163 C107 146 104 122 90 114Z');
-    fuzz('M34 164 C46 170.500 94 170.500 106 164',6);fill(co,gold(38,120,100,172));
+    const co=P('M50 114 C37 122 35 146 31 169 L36 172 C46 175 94 175 104 172 L109 169 C105 146 103 122 90 114Z');
+    fill(co,gold(36,116,104,176));
     x.save();x.clip(co);
-    sh('M28 112 H46 C50 130 51 142 49 157 L28 162Z M112 112 H94 C90 130 89 142 91 157 L112 162Z',blk(30,120,108,160));
-    sh('M28 153.500 C44 161 96 161 112 153.500 V172 H28Z',blk(36,154,100,172));
-    line('M46 112 C50 130 51 142 49 157 M94 112 C90 130 89 142 91 157',hi+'aa',1);line('M30 154.200 C44 161 96 161 110 154.200',hi+'aa',1);
-    x.fillStyle='#2a140030';x.fill(E(70,120,36,13));x.restore();
-    line('M70 134 V168.500','#14151d',3.600);x.setLineDash([1.400,1.600]);line('M70 135 V168','#ffd968',1.300);x.setLineDash([]);
-    [1,-1].forEach(s=>{x.save();x.translate(70,0);x.scale(s,1);line('M9 153.500 L15.500 142','#14151d',3.400);x.restore();});
-    const sl=()=>{el(31,159,7.500,7,S);fuzz('M22 153.500 C28 158 37 158 43 154',5.500);const p=P('M48 117 C31 119 20 136 18.500 151 C25 157 39 157.500 46 152.500 C47 144 49 136 52 130Z');fill(p,gold(22,120,50,156));
-      x.save();x.clip(p);sh('M14 143 C24 149 40 149.500 52 144 V162 H14Z',blk(18,143,48,158));line('M16 143.800 C24 149 40 149.500 50 144.600',hi+'aa',1);x.restore();line('M48.500 130 C46.500 138 46 144 45.500 150',d+'99',1.200);};
+    fold('M61 138 C54 146 48 148 43 158 M63 152 C56 158 50 162 46 174 M79 138 C86 146 92 149 97 158 M77 153 C84 159 90 163 94 174 M58 160 C57 165 56 169 56 175 M83 162 C84 166 84 170 84 175');
+    shine('M59 141 C53 148 47 151 44 161 M81 141 C88 148 92 152 95 160 M61 156 C55 161 51 166 50 173');shine('M79 156 C84 161 88 165 90 172 M52 135 C48 141 45 147 43 152',1.200);
+    line('M32 168.500 C46 172.500 94 172.500 108 168.500',d+'aa',1.100);
+    x.fillStyle='#2a200038';x.fill(E(70,120,36,13));x.restore();
+    line('M70 134 V174','#14151d',3.400);x.setLineDash([1.200,1.600]);line('M70 135 V173','#7d8296',1.100);x.setLineDash([]);
+    [1,-1].forEach(s=>{x.save();x.translate(70,0);x.scale(s,1);line('M15 158 L21 146',d,2.200);x.restore();});
+    const sl=()=>{el(30,161,7.500,7,S);const p=P('M48 117 C31 119 20 136 18 153 C24 160 39 160.500 46 155 C47 145 49 136 52 130Z');fill(p,gold(18,122,54,154));
+      x.save();x.clip(p);fold('M19 146 C27 150 36 149 47 143 M22 138 C29 143 38 142 48 136 M27 130 C33 134 40 134 48 129');shine('M23 142 C28 145 33 145 38 143 M27 134 C32 137 36 137 41 135');line('M16 153 C24 158 39 158 48 152',d+'cc',1.300);x.restore();line('M48.500 130 C46.500 138 46 146 45.500 153',d+'bb',1.300);};
     sl();if(!a.mega){x.save();x.translate(140,0);x.scale(-1,1);sl();x.restore();}
-    sh('M36 104 C31 103 28 108 29 114 C32 130 48 139 70 139 C92 139 108 130 111 114 C112 108 109 103 104 104Z',gold(32,104,106,138));line('M33 121 C40 132 54 137 70 137 C86 137 100 132 107 121',hi+'88',1.200);
+    sh('M36 104 C31 103 28 108 29 114 C32 130 48 139 70 139 C92 139 108 130 111 114 C112 108 109 103 104 104Z',gold(30,108,108,140));line('M37 126 C44 132 52 135 60 135.800',hi+'cc',1.600);line('M84 135 C92 133 99 129 104 124',hi+'88',1.200);
     fuzz('M36 112 C40 125 54 131.500 70 131.500 C86 131.500 100 125 104 112',7.500);
-    [63,77].forEach(p=>{line(`M${p} 134 V145`,'#14151d',2);rr(p-1.500,144.500,3,5,1.400,'#fff4e6');});}
+    [[62,154],[78,148]].forEach(([p,q])=>{line(`M${p} 134 V${q}`,'#14151d',1.700);});}
   if(A==='popstar'){rr(105,136,6,20,3,'#3a3f5a');el(109,132,7,7,'#c8d0e4');}
   if(A==='scientist'){sh('M103 136 H111 V146 L119 162 H95 L103 146Z','#d8f4ff',[96,136,116,162]);sh('M101 151 H113 L118 161 H96Z','#7dff8a',[98,150,114,162]);}
   if(A==='maracas'){[[34,1],[106,-1]].forEach(([p])=>{rr(p-2.5,138,5,20,2.5,'#c08a4a');el(p,132,10,11,'#ff7a3a');line(`M${p-8} 132 h16`,'#ffe066',3);});}
@@ -849,7 +852,7 @@ function heroDraw(x,a){
   if(A==='popstar'){star(100,62,7,'#ffe066');}
   if(a.Z){const g=x.createLinearGradient(26,0,114,0);['#ff5a4a','#ffb03a','#ffe85a','#5ae0a0','#4a9aff','#a86aff','#ff6ab0'].forEach((c,i)=>g.addColorStop(i/6,c));const v=P('M22 82 C50 76 90 76 118 82 C120 98 104 106 88 102 C80 100 74 95 70 95 C66 95 60 100 52 102 C36 106 20 98 22 82Z');x.fillStyle=g;x.fill(v);x.strokeStyle='#23284a';x.lineWidth=3.5;x.stroke(v);line('M34 88 H52','#ffffffdd',4);}
   if(a.mega){ // arm up, bullhorn at the mouth
-    x.lineCap='round';x.strokeStyle=A==='poncho'?gold(88,118,128,142):G(R,92,96,128,140);x.lineWidth=A==='poncho'?23:17;x.lineJoin='round';if(A==='poncho'){x.fillStyle=x.strokeStyle;x.fill(E(97,130,11.5));x.lineCap='butt';}x.stroke(P(A==='poncho'?'M97 130 L116 138 L123 125.750':'M97 130 L116 138 L124 124'));x.lineCap='round';if(A==='poncho'){x.lineCap='butt';x.strokeStyle=blk(106,118,130,142);x.lineWidth=23.200;x.stroke(P('M118.300 134 L123 125.750'));line('M108.600 128.300 L128.300 139.500','#fff3c4aa',1);line('M113.500 120.500 L132.500 131',a.F,6);}
+    x.lineCap='round';x.strokeStyle=A==='poncho'?gold(88,118,128,142):G(R,92,96,128,140);x.lineWidth=A==='poncho'?23:17;x.lineJoin='round';if(A==='poncho'){x.fillStyle=x.strokeStyle;x.fill(E(97,130,11.5));x.lineCap='butt';}x.stroke(P(A==='poncho'?'M97 130 L116 138 L123 125.750':'M97 130 L116 138 L124 124'));x.lineCap='round';if(A==='poncho'){line('M97 121 C102 127 104 134 103 141 M108 124 C111 130 112 137 110 144','#4a3a0699',1.300);line('M101 123.500 C105 129 107 133 106.500 139','#fffbe0cc',1.700);x.lineCap='butt';line('M113.500 120.500 L132.500 131',a.F,6);}
     x.save();x.translate(108,110);x.rotate(-.2);
     rr(-9,-7,10,14,4,'#2a3048');rr(-1,-10,20,20,5,'#f6f7fb');rr(7,8,8,20,3.5,'#2a3048');line('M15 14 q7 1 6 -5','#2a3048',2.6);
     sh('M17 -9 C32 -10 42 -17 52 -29 V29 C42 17 32 10 17 9Z','#f0364a',[24,-24,46,30]);
@@ -1079,7 +1082,7 @@ const END=STOPS[STOPS.length-1].mi;
 const nextStop=m=>STOPS.find(s=>s.mi>m);
 
 // host: Tito with megaphone
-let ROSN=1;const TITO={head:'docker',way:1,C:'#26304f',S:'#efb894',H:'#e9e4cf',D:'#b5622c',beard:'full',smile:1,acc:'poncho',F:'#262935',W:'#f3b01e',A:'#1d1f29',R:'#f3b01e',L:'#efb894',B:'#efb894'},TITOM={...TITO,mega:1};
+let ROSN=1;const TITO={head:'docker',way:1,C:'#26304f',S:'#efb894',H:'#e9e4cf',D:'#b5622c',beard:'full',smile:1,acc:'poncho',F:'#262935',W:'#b89b34',A:'#8d7318',R:'#b89b34',L:'#efb894',B:'#efb894'},TITOM={...TITO,mega:1};
 function makeTito(){return hero(TITOM);}
 document.getElementById('tito2').appendChild(makeTito());
 // roster
@@ -1427,6 +1430,8 @@ const PAGES=[
 ];
 const box=document.getElementById('dlg'),tx=document.getElementById('dtext'),pg=document.getElementById('dpg');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// every page sits invisibly in the same spot, so the box keeps the height of the longest one
+PAGES.forEach(t=>{const g=document.createElement('p');g.className='gh';g.setAttribute('aria-hidden','true');g.innerHTML=t;tx.after(g);});
 let i=0,timer=null;
 function show(n){
   clearInterval(timer);i=n;pg.textContent=(i+1)+'/'+PAGES.length;
