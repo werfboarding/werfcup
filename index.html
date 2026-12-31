@@ -49,6 +49,10 @@ canvas{image-rendering:pixelated;display:block}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+// goals Tito confirmed in the Woach app, asked for while the page is still loading: {name:{set,hit}}
+window.WOACH_LIVE=fetch('https://woach-app.werfboarding.workers.dev/api/cup-goals').then(r=>r.ok?r.json():null).catch(()=>null);
+</script>
 <script data-goatcounter="https://cupwerfboarding.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -728,7 +732,7 @@ const KITES=(()=>{
 })();
 
 </script>
-<script>
+<script type="text/plain" id="cupmain">
 {
 // ===== EDIT HERE =====
 const UPDATED = '18 Dec 2026';
@@ -803,6 +807,8 @@ const PLAYERS = [
 ];
 // goals confirmed in the Woach app, on top of the ones above: name:[goals set, goals reached]. Written by tools/woach-sync.mjs, don't edit by hand
 const WOACH = {};
+// the newest ones come from Woach itself when the page opens (see WOACH_LIVE)
+{const L=window.WOACH_GOALS||{},ok=n=>Number.isInteger(n)&&n>=0&&n<=40;for(const p of PLAYERS){const g=Object.hasOwn(L,p.name)?L[p.name]:null;if(g&&ok(g.set)&&ok(g.hit))WOACH[p.name]=[g.set,g.hit];}}
 for(const p of PLAYERS){const w=WOACH[p.name];if(w){p.set=(p.set||0)+w[0];p.hit=(p.hit||0)+w[1];}}
 // =====================
 
@@ -2812,6 +2818,12 @@ function drawCup(f){
 let cf=0;drawCup(10);
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>drawCup(cf++),90);
 }
+</script>
+<script>
+// starts the cup with the goals from Woach. No answer within 1.5 s: the ones seen last time
+(async()=>{const K='woachGoals',good=v=>v&&typeof v==='object'&&!Array.isArray(v);let g=await Promise.race([window.WOACH_LIVE,new Promise(r=>setTimeout(r,1500))]);
+try{if(good(g))localStorage.setItem(K,JSON.stringify(g));else g=JSON.parse(localStorage.getItem(K));}catch{}
+window.WOACH_GOALS=good(g)?g:{};const s=document.getElementById('cupmain'),n=document.createElement('script');n.textContent=s.textContent;s.replaceWith(n);})();
 </script>
 <script>
 // home-screen app: iOS resumes the old page instead of reloading it, so check for a newer version whenever the app comes back
